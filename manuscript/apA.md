@@ -1,21 +1,21 @@
 # Functional-Light JavaScript
-# Appendix A: Transducing
+# Apêndice A: Transduzindo
 
-Transducing is a more advanced technique than we've covered in this book. It extends many of the concepts from [Chapter 9](ch9.md) on list operations.
+Transdução é uma técnica mais avançada do que as que cobrimos neste livro. Ela amplia muitos dos conceitos do [Capítulo 9](ch9.md) sobre operações em lista.
 
-I wouldn't necessarily call this topic strictly "Functional-Light", but more like a bonus on top. I've presented this as an appendix because you might very well need to skip the discussion for now and come back to it once you feel fairly comfortable with -- and make sure you've practiced! -- the main book concepts.
+Eu não chamaria este tópico de estritamente "Functional-Light", mas sim de um bônus em cima. Apresentei como apêndice porque é bem possível que você precise pular a discussão por agora e voltar a ela quando estiver razoavelmente confortável com — e tenha certeza de que praticou! — os conceitos principais do livro.
 
-To be honest, even after teaching transducing many times, and writing this chapter, I am still trying to fully wrap my brain around this technique. So don't feel bad if it twists you up. Bookmark this appendix and come back when you're ready.
+Para ser honesto, mesmo depois de ensinar transdução várias vezes e de escrever este capítulo, ainda estou tentando fazer minha cabeça entender essa técnica por completo. Então não se sinta mal se ela te embaralhar. Marque este apêndice e volte quando estiver pronto.
 
-Transducing means transforming with reduction.
+Transdução significa transformar com redução.
 
-I know that may sound like a jumble of words that confuses more than it clarifies. But let's take a look at how powerful it can be. I actually think it's one of the best illustrations of what you can do once you grasp the principles of Functional-Light Programming.
+Sei que isso pode soar como um amontoado de palavras que confunde mais do que esclarece. Mas vamos ver o quanto isso pode ser poderoso. Na verdade, acho que é uma das melhores ilustrações do que você pode fazer quando entende os princípios do Functional-Light Programming.
 
-As with the rest of this book, my approach is to first explain *why*, then *how*, then finally boil it down to a simplified, repeatable *what*. That's often the reverse of how many teach, but I think you'll learn the topic more deeply this way.
+Como no resto deste livro, minha abordagem é primeiro explicar *por quê*, depois *como* e, por fim, resumir tudo num *o quê* simplificado e repetível. Muitas vezes é o contrário de como muita gente ensina, mas acho que você vai aprender o tópico com mais profundidade assim.
 
-## Why, First
+## Por quê, primeiro
 
-Let's start by extending a [scenario we covered back in Chapter 3](ch3.md/#user-content-shortlongenough), testing words to see if they're short enough and/or long enough:
+Vamos começar ampliando um [cenário que vimos lá no Capítulo 3](ch3.md/#user-content-shortlongenough), testando palavras para ver se são curtas o suficiente e/ou longas o suficiente:
 
 ```js
 function isLongEnough(str) {
@@ -27,7 +27,7 @@ function isShortEnough(str) {
 }
 ```
 
-In [Chapter 3, we used these predicate functions](ch3.md/#user-content-shortlongenough) to test a single word. Then in Chapter 9, we learned how to repeat such tests [using list operations like `filter(..)`](ch9.md/#filter). For example:
+No [Capítulo 3, usamos essas funções predicado](ch3.md/#user-content-shortlongenough) para testar uma única palavra. Depois, no Capítulo 9, aprendemos a repetir esses testes [usando operações em lista como `filter(..)`]ch9.md/#filtragem. Por exemplo:
 
 ```js
 var words = [ "You", "have", "written", "something", "very",
@@ -39,13 +39,13 @@ words
 // ["written","something"]
 ```
 
-It may not be obvious, but this pattern of separate adjacent list operations has some non-ideal characteristics. When we're dealing with only a single array of a small number of values, everything is fine. But if there were lots of values in the array, each `filter(..)` processing the list separately can slow down a bit more than we'd like.
+Pode não ser óbvio, mas esse padrão de operações em lista separadas e adjacentes tem características nada ideais. Quando lidamos com um único array de poucos valores, tudo bem. Mas se houvesse muitos valores no array, cada `filter(..)` processando a lista separadamente poderia ficar mais lento do que gostaríamos.
 
-A similar performance problem arises when our arrays are async/lazy (aka Observables), processing values over time in response to events (see [Chapter 10](ch10.md)). In this scenario, only a single value comes down the event stream at a time, so processing that discrete value with two separate `filter(..)`s function calls isn't really such a big deal.
+Um problema de performance parecido surge quando nossos arrays são assíncronos/preguiçosos (também conhecidos como Observables), processando valores ao longo do tempo em resposta a eventos (veja o [Capítulo 10](ch10.md)). Nesse cenário, só um valor desce pelo fluxo de eventos por vez, então processar esse valor discreto com duas chamadas separadas de `filter(..)` não é lá grande coisa.
 
-But what's not obvious is that each `filter(..)` method produces a separate observable. The overhead of pumping a value out of one observable into another can really add up. That's especially true since in these cases, it's not uncommon for thousands or millions of values to be processed; even such small overhead costs add up quickly.
+Mas o que não é óbvio é que cada método `filter(..)` produz um observable separado. O custo de bombear um valor de um observable para outro pode realmente se acumular. Isso é especialmente verdadeiro porque, nesses casos, não é incomum que milhares ou milhões de valores sejam processados; até custos de overhead pequenos assim se somam rápido.
 
-The other downside is readability, especially when we need to repeat the same series of operations against multiple lists (or Observables). For example:
+A outra desvantagem é a legibilidade, especialmente quando precisamos repetir a mesma série de operações em várias listas (ou Observables). Por exemplo:
 
 ```js
 zip(
@@ -55,9 +55,9 @@ zip(
 )
 ```
 
-Repetitive, right?
+Repetitivo, né?
 
-Wouldn't it be better (both for readability and performance) if we could combine the `isLongEnough(..)` predicate with the `isShortEnough(..)` predicate? You could do so manually:
+Não seria melhor (tanto para legibilidade quanto para performance) se pudéssemos combinar o predicado `isLongEnough(..)` com o `isShortEnough(..)`? Você poderia fazer isso manualmente:
 
 ```js
 function isCorrectLength(str) {
@@ -65,9 +65,9 @@ function isCorrectLength(str) {
 }
 ```
 
-But that's not the FP way!
+Mas esse não é o jeito FP!
 
-In [Chapter 9, we talked about fusion](ch9.md/#fusion) -- composing adjacent mapping functions. Recall:
+No [Capítulo 9, falamos sobre fusão]ch9.md/#fusão — compor funções de mapeamento adjacentes. Lembre-se:
 
 ```js
 words
@@ -76,15 +76,15 @@ words
 );
 ```
 
-Unfortunately, combining adjacent predicate functions doesn't work as easily as combining adjacent mapping functions. To understand why, think about the "shape" of the predicate function -- a sort of academic way of describing the signature of inputs and output. It takes a single value in, and it returns a `true` or a `false`.
+Infelizmente, combinar funções predicado adjacentes não funciona tão facilmente quanto combinar funções de mapeamento adjacentes. Para entender por quê, pense na "forma" da função predicado — um jeito meio acadêmico de descrever a assinatura das entradas e da saída. Ela recebe um único valor e retorna `true` ou `false`.
 
-If you tried `isShortEnough(isLongEnough(str))`, it wouldn't work properly. `isLongEnough(..)` will return `true`/`false`, not the string value that `isShortEnough(..)` is expecting. Bummer.
+Se você tentasse `isShortEnough(isLongEnough(str))`, não funcionaria direito. `isLongEnough(..)` retornaria `true`/`false`, não o valor string que `isShortEnough(..)` espera. Droga.
 
-A similar frustration exists trying to compose two adjacent reducer functions. The "shape" of a reducer is a function that receives two values as input, and returns a single combined value. The output of a reducer as a single value is not suitable for input to another reducer expecting two inputs.
+Uma frustração parecida existe ao tentar compor duas funções redutoras adjacentes. A "forma" de um redutor é uma função que recebe dois valores como entrada e retorna um único valor combinado. A saída de um redutor como valor único não serve para a entrada de outro redutor que espera duas entradas.
 
-Moreover, the `reduce(..)` helper takes an optional `initialValue` input. Sometimes this can be omitted, but sometimes it has to be passed in. That even further complicates composition, since one reduction might need one `initialValue` and the other reduction might seem like it needs a different `initialValue`. How can we possibly do that if we only make one `reduce(..)` call with some sort of composed reducer?
+Além disso, o helper `reduce(..)` recebe uma `initialValue` opcional. Às vezes ela pode ser omitida, mas às vezes precisa ser passada. Isso complica ainda mais a composição, porque uma redução pode precisar de uma `initialValue` e a outra pode parecer precisar de uma `initialValue` diferente. Como faríamos isso se só chamamos um único `reduce(..)` com algum tipo de redutor composto?
 
-Consider a chain like this:
+Considere uma cadeia como esta:
 
 ```js
 words
@@ -95,21 +95,21 @@ words
 // "WRITTENSOMETHING"
 ```
 
-Can you envision a composition that includes all of these steps: `map(strUppercase)`, `filter(isLongEnough)`, `filter(isShortEnough)`, `reduce(strConcat)`? The shape of each operator is different, so they won't directly compose together. We need to bend their shapes a little bit to fit them together.
+Você consegue imaginar uma composição que inclua todos estes passos: `map(strUppercase)`, `filter(isLongEnough)`, `filter(isShortEnough)`, `reduce(strConcat)`? A forma de cada operador é diferente, então eles não se compõem diretamente. Precisamos dobrar um pouco as formas deles para que se encaixem.
 
-Hopefully these observations have illustrated why simple fusion-style composition isn't up to the task. We need a more powerful technique, and transducing is that tool.
+Tomara que essas observações tenham ilustrado por que uma composição simples no estilo de fusão não dá conta do recado. Precisamos de uma técnica mais poderosa, e a transdução é essa ferramenta.
 
-## How, Next
+## Como, agora
 
-Let's talk about how we might derive a composition of mappers, predicates, and/or reducers.
+Vamos falar sobre como podemos derivar uma composição de mapeadores, predicados e/ou redutores.
 
-Don't get too overwhelmed: you won't have to go through all these mental steps we're about to explore in your own programming. Once you understand and can recognize the problem transducing solves, you'll be able to just jump straight to using a `transduce(..)` utility from a FP library and move on with the rest of your application!
+Não se assuste: você não vai ter que passar por todos esses passos mentais que vamos explorar na sua própria programação. Depois que entender e souber reconhecer o problema que a transdução resolve, você vai poder simplesmente partir direto para o uso de um utilitário `transduce(..)` de uma biblioteca de FP e seguir com o resto da sua aplicação!
 
-Let's jump in.
+Vamos lá.
 
-### Expressing Map/Filter as Reduce
+### Expressando map/filter como reduce
 
-The first trick we need to perform is expressing our `filter(..)` and `map(..)` calls as `reduce(..)` calls. Recall [how we did that in Chapter 9](ch9.md/#map-as-reduce):
+O primeiro truque que precisamos fazer é expressar nossas chamadas `filter(..)` e `map(..)` como chamadas `reduce(..)`. Lembre [como fizemos isso no Capítulo 9]ch9.md/#mapeamento-como-redução:
 
 ```js
 function strUppercase(str) { return str.toUpperCase(); }
@@ -138,11 +138,11 @@ words
 // "WRITTENSOMETHING"
 ```
 
-That's a decent improvement. We now have four adjacent `reduce(..)` calls instead of a mixture of three different methods all with different shapes. We still can't just `compose(..)` those four reducers, however, because they accept two arguments instead of one.
+É uma melhora decente. Agora temos quatro chamadas `reduce(..)` adjacentes em vez de uma mistura de três métodos diferentes, todos com formas diferentes. Ainda assim não podemos simplesmente `compose(..)` esses quatro redutores, porque eles aceitam dois argumentos em vez de um.
 
 <a name="cheating"></a>
 
-In [Chapter 9, we sort of cheated](ch9.md/#user-content-reducecheating) and used `list.push(..)` to mutate as a side effect rather than creating a whole new array to concatenate onto. Let's step back and be a bit more formal for now:
+No [Capítulo 9, meio que trapaceamos](ch9.md/#user-content-reducecheating) e usamos `list.push(..)` para mutar como efeito colateral, em vez de criar um array novo inteiro para concatenar. Vamos recuar e ser um pouco mais formais por ora:
 
 ```js
 function strUppercaseReducer(list,str) {
@@ -160,11 +160,11 @@ function isShortEnoughReducer(list,str) {
 }
 ```
 
-Later, we'll revisit whether creating a new array (e.g., `[...list,str]`) to concatenate onto is necessary here or not.
+Mais adiante, vamos voltar a se criar um novo array (por exemplo, `[...list,str]`) para concatenar é necessário aqui ou não.
 
-### Parameterizing the Reducers
+### Parametrizando os redutores
 
-Both filter reducers are almost identical, except they use a different predicate function. Let's parameterize that so we get one utility that can define any filter-reducer:
+Os dois redutores de filtro são quase idênticos, só usam uma função predicado diferente. Vamos parametrizar isso para ter um utilitário que define qualquer redutor de filtro:
 
 ```js
 function filterReducer(predicateFn) {
@@ -178,7 +178,7 @@ var isLongEnoughReducer = filterReducer( isLongEnough );
 var isShortEnoughReducer = filterReducer( isShortEnough );
 ```
 
-Let's do the same parameterization of the `mapperFn(..)` for a utility to produce any map-reducer:
+Vamos fazer a mesma parametrização do `mapperFn(..)` num utilitário que produz qualquer redutor de mapeamento:
 
 ```js
 function mapReducer(mapperFn) {
@@ -190,7 +190,7 @@ function mapReducer(mapperFn) {
 var strToUppercaseReducer = mapReducer( strUppercase );
 ```
 
-Our chain still looks the same:
+Nossa cadeia continua igual:
 
 ```js
 words
@@ -200,11 +200,11 @@ words
 .reduce( strConcat, "" );
 ```
 
-### Extracting Common Combination Logic
+### Extraindo a lógica de combinação comum
 
-Look very closely at the preceding `mapReducer(..)` and `filterReducer(..)` functions. Do you spot the common functionality shared in each?
+Olhe bem de perto para as funções `mapReducer(..)` e `filterReducer(..)` acima. Você percebe a funcionalidade comum compartilhada por cada uma?
 
-This part:
+Esta parte:
 
 ```js
 return [ ...list, .. ];
@@ -213,7 +213,7 @@ return [ ...list, .. ];
 return list;
 ```
 
-Let's define a helper for that common logic. But what shall we call it?
+Vamos definir um helper para essa lógica comum. Mas como vamos chamá-lo?
 
 ```js
 function WHATSITCALLED(list,val) {
@@ -221,7 +221,7 @@ function WHATSITCALLED(list,val) {
 }
 ```
 
-If you examine what that `WHATSITCALLED(..)` function does, it takes two values (an array and another value) and it "combines" them by creating a new array and concatenating the value onto the end of it. Very uncreatively, we could name this `listCombine(..)`:
+Se você examinar o que a função `WHATSITCALLED(..)` faz, ela recebe dois valores (um array e outro valor) e os "combina" criando um novo array e concatenando o valor ao final dele. De forma bem pouco criativa, poderíamos chamar isso de `listCombine(..)`:
 
 ```js
 function listCombine(list,val) {
@@ -229,7 +229,7 @@ function listCombine(list,val) {
 }
 ```
 
-Let's now re-define our reducer helpers to use `listCombine(..)`:
+Agora vamos redefinir nossos helpers de redutor para usar `listCombine(..)`:
 
 ```js
 function mapReducer(mapperFn) {
@@ -246,11 +246,11 @@ function filterReducer(predicateFn) {
 }
 ```
 
-Our chain still looks the same (so we won't repeat it).
+Nossa cadeia continua igual (então não vamos repetir).
 
-### Parameterizing the Combination
+### Parametrizando a combinação
 
-Our simple `listCombine(..)` utility is only one possible way that we might combine two values. Let's parameterize the use of it to make our reducers more generalized:
+Nosso utilitário simples `listCombine(..)` é só uma das formas possíveis de combinar dois valores. Vamos parametrizar o uso dele para deixar os redutores mais generalizados:
 
 ```js
 function mapReducer(mapperFn,combinerFn) {
@@ -267,7 +267,7 @@ function filterReducer(predicateFn,combinerFn) {
 }
 ```
 
-To use this form of our helpers:
+Para usar essa forma dos nossos helpers:
 
 ```js
 var strToUppercaseReducer = mapReducer( strUppercase, listCombine );
@@ -275,7 +275,7 @@ var isLongEnoughReducer = filterReducer( isLongEnough, listCombine );
 var isShortEnoughReducer = filterReducer( isShortEnough, listCombine );
 ```
 
-Defining these utilities to take two arguments instead of one is less convenient for composition, so let's use our `curry(..)` approach:
+Definir esses utilitários com dois argumentos em vez de um é menos conveniente para composição, então vamos usar nossa abordagem com `curry(..)`:
 
 ```js
 var curriedMapReducer =
@@ -301,15 +301,15 @@ var isShortEnoughReducer =
     curriedFilterReducer( isShortEnough )( listCombine );
 ```
 
-That looks a bit more verbose, and probably doesn't seem very useful.
+Parece um pouco mais verboso e provavelmente não parece muito útil.
 
-But this is actually necessary to get to the next step of our derivation. Remember, our ultimate goal here is to be able to `compose(..)` these reducers. We're almost there.
+Mas isso é de fato necessário para chegar ao próximo passo da nossa derivação. Lembre: nosso objetivo final aqui é conseguir `compose(..)` esses redutores. Estamos quase lá.
 
-### Composing Curried
+### Compondo as currificadas
 
-This step is the trickiest of all to visualize. So read slowly and pay close attention here.
+Este passo é o mais difícil de visualizar de todos. Então leia devagar e preste bastante atenção aqui.
 
-Let's consider the curried functions from earlier, but without the `listCombine(..)` function having been passed in to each:
+Vamos considerar as funções currificadas de antes, mas sem a função `listCombine(..)` ter sido passada para cada uma:
 
 ```js
 var x = curriedMapReducer( strUppercase );
@@ -317,9 +317,9 @@ var y = curriedFilterReducer( isLongEnough );
 var z = curriedFilterReducer( isShortEnough );
 ```
 
-Think about the shape of all three of these intermediate functions, `x(..)`, `y(..)`, and `z(..)`. Each one expects a single combination function, and produces a reducer function with it.
+Pense na forma dessas três funções intermediárias, `x(..)`, `y(..)` e `z(..)`. Cada uma espera uma única função de combinação e produz um redutor com ela.
 
-Remember, if we wanted the independent reducers from all these, we could do:
+Lembre: se quiséssemos os redutores independentes de todas elas, poderíamos fazer:
 
 ```js
 var upperReducer = x( listCombine );
@@ -327,7 +327,7 @@ var longEnoughReducer = y( listCombine );
 var shortEnoughReducer = z( listCombine );
 ```
 
-But what would you get back if you called `y(z)`, instead of `y(listCombine)`? Basically, what happens when passing `z` in as the `combinerFn(..)` for the `y(..)` call? That returned reducer function internally looks kinda like this:
+Mas o que você teria de volta se chamasse `y(z)` em vez de `y(listCombine)`? Basicamente, o que acontece ao passar `z` como o `combinerFn(..)` para a chamada `y(..)`? A função redutora retornada internamente fica mais ou menos assim:
 
 ```js
 function reducer(list,val) {
@@ -336,18 +336,18 @@ function reducer(list,val) {
 }
 ```
 
-See the `z(..)` call inside? That should look wrong to you, because the `z(..)` function is supposed to receive only a single argument (a `combinerFn(..)`), not two arguments (`list` and `val`). The shapes don't match. That won't work.
+Viu a chamada `z(..)` lá dentro? Isso deve parecer errado para você, porque a função `z(..)` deveria receber só um argumento (um `combinerFn(..)`), e não dois (`list` e `val`). As formas não batem. Assim não vai funcionar.
 
-Let's instead look at the composition `y(z(listCombine))`. We'll break that down into two separate steps:
+Vamos, em vez disso, olhar a composição `y(z(listCombine))`. Vamos decompô-la em dois passos separados:
 
 ```js
 var shortEnoughReducer = z( listCombine );
 var longAndShortEnoughReducer = y( shortEnoughReducer );
 ```
 
-We create `shortEnoughReducer(..)`, then we pass *it* in as the `combinerFn(..)` to `y(..)` instead of calling `y(listCombine)`; this new call produces `longAndShortEnoughReducer(..)`. Re-read that a few times until it clicks.
+Criamos `shortEnoughReducer(..)` e depois passamos *ele* como o `combinerFn(..)` para `y(..)`, em vez de chamar `y(listCombine)`; essa nova chamada produz `longAndShortEnoughReducer(..)`. Releia isso algumas vezes até clicar.
 
-Now consider: what do `shortEnoughReducer(..)` and `longAndShortEnoughReducer(..)` look like internally? Can you see them in your mind?
+Agora considere: como `shortEnoughReducer(..)` e `longAndShortEnoughReducer(..)` ficam internamente? Você consegue vê-las na sua mente?
 
 ```js
 // shortEnoughReducer, from calling z(..):
@@ -363,11 +363,11 @@ function reducer(list,val) {
 }
 ```
 
-Do you see how `shortEnoughReducer(..)` has taken the place of `listCombine(..)` inside `longAndShortEnoughReducer(..)`? Why does that work?
+Você vê como `shortEnoughReducer(..)` tomou o lugar de `listCombine(..)` dentro de `longAndShortEnoughReducer(..)`? Por que isso funciona?
 
-Because **the shape of a `reducer(..)` and the shape of `listCombine(..)` are the same.** In other words, a reducer can be used as a combination function for another reducer; that's how they compose! The `listCombine(..)` function makes the first reducer, then *that reducer* can be used as the combination function to make the next reducer, and so on.
+Porque **a forma de um `reducer(..)` e a forma de `listCombine(..)` são iguais.** Em outras palavras, um redutor pode ser usado como função de combinação para outro redutor; é assim que eles se compõem! A função `listCombine(..)` cria o primeiro redutor, e então *esse redutor* pode ser usado como função de combinação para criar o próximo redutor, e assim por diante.
 
-Let's test out our `longAndShortEnoughReducer(..)` with a few different values:
+Vamos testar nosso `longAndShortEnoughReducer(..)` com alguns valores diferentes:
 
 ```js
 longAndShortEnoughReducer( [], "nope" );
@@ -380,18 +380,18 @@ longAndShortEnoughReducer( [], "hello world" );
 // []
 ```
 
-The `longAndShortEnoughReducer(..)` utility is filtering out both values that are not long enough and values that are not short enough, and it's doing both these filterings in the same step. It's a composed reducer!
+O utilitário `longAndShortEnoughReducer(..)` está filtrando tanto os valores que não são longos o suficiente quanto os que não são curtos o suficiente, e faz as duas filtragens no mesmo passo. É um redutor composto!
 
-Take another moment to let that sink in. It still kinda blows my mind.
+Pare mais um instante para absorver isso. Até hoje fico meio impressionado.
 
-Now, to bring `x(..)` (the uppercase reducer producer) into the composition:
+Agora, para trazer `x(..)` (o produtor do redutor de maiúsculas) para a composição:
 
 ```js
 var longAndShortEnoughReducer = y( z( listCombine) );
 var upperLongAndShortEnoughReducer = x( longAndShortEnoughReducer );
 ```
 
-As the name `upperLongAndShortEnoughReducer(..)` implies, it does all three steps at once -- a mapping and two filters! What it kinda look likes internally:
+Como o nome `upperLongAndShortEnoughReducer(..)` sugere, ele faz os três passos de uma vez — um mapeamento e dois filtros! Ele fica mais ou menos assim internamente:
 
 ```js
 // upperLongAndShortEnoughReducer:
@@ -400,11 +400,11 @@ function reducer(list,val) {
 }
 ```
 
-A string `val` is passed in, uppercased by `strUppercase(..)` and then passed along to `longAndShortEnoughReducer(..)`. *That* function only conditionally adds this uppercased string to the `list` if it's both long enough and short enough. Otherwise, `list` will remain unchanged.
+Uma string `val` é passada, convertida para maiúsculas por `strUppercase(..)` e então repassada para `longAndShortEnoughReducer(..)`. *Essa* função só adiciona condicionalmente essa string em maiúsculas à `list` se ela for longa o suficiente e curta o suficiente. Caso contrário, `list` permanece inalterada.
 
-It took my brain weeks to fully understand the implications of that juggling. So don't worry if you need to stop here and re-read a few (dozen!) times to get it. Take your time.
+Meu cérebro levou semanas para entender plenamente as implicações desse malabarismo. Então não se preocupe se precisar parar aqui e reler algumas (dúzias de!) vezes para pegar. Sem pressa.
 
-Now let's verify:
+Agora vamos verificar:
 
 ```js
 upperLongAndShortEnoughReducer( [], "nope" );
@@ -417,9 +417,9 @@ upperLongAndShortEnoughReducer( [], "hello world" );
 // []
 ```
 
-This reducer is the composition of the map and both filters! That's amazing!
+Esse redutor é a composição do mapeamento e dos dois filtros! Incrível!
 
-Let's recap where we're at so far:
+Vamos recapitular onde estamos até agora:
 
 ```js
 var x = curriedMapReducer( strUppercase );
@@ -432,9 +432,9 @@ words.reduce( upperLongAndShortEnoughReducer, [] );
 // ["WRITTEN","SOMETHING"]
 ```
 
-That's pretty cool. But let's make it even better.
+Bem legal. Mas vamos deixar ainda melhor.
 
-`x(y(z( .. )))` is a composition. Let's skip the intermediate `x` / `y` / `z` variable names, and just express that composition directly:
+`x(y(z( .. )))` é uma composição. Vamos pular os nomes intermediários de variável `x` / `y` / `z` e simplesmente expressar essa composição diretamente:
 
 ```js
 var composition = compose(
@@ -449,13 +449,13 @@ words.reduce( upperLongAndShortEnoughReducer, [] );
 // ["WRITTEN","SOMETHING"]
 ```
 
-Think about the flow of "data" in that composed function:
+Pense no fluxo dos "dados" nessa função composta:
 
-1. `listCombine(..)` flows in as the combination function to make the filter-reducer for `isShortEnough(..)`.
-2. *That* resulting reducer function then flows in as the combination function to make the filter-reducer for `isLongEnough(..)`.
-3. Finally, *that* resulting reducer function flows in as the combination function to make the map-reducer for `strUppercase(..)`.
+1. `listCombine(..)` entra como a função de combinação para criar o redutor de filtro para `isShortEnough(..)`.
+2. *Essa* função redutora resultante então entra como a função de combinação para criar o redutor de filtro para `isLongEnough(..)`.
+3. Por fim, *essa* função redutora resultante entra como a função de combinação para criar o redutor de mapeamento para `strUppercase(..)`.
 
-In the previous snippet, `composition(..)` is a composed function expecting a combination function to make a reducer; `composition(..)` here has a special name: transducer. Providing the combination function to a transducer produces the composed reducer:
+No trecho anterior, `composition(..)` é uma função composta que espera uma função de combinação para criar um redutor; `composition(..)` aqui tem um nome especial: transdutor. Fornecer a função de combinação a um transdutor produz o redutor composto:
 
 ```js
 var transducer = compose(
@@ -469,11 +469,11 @@ words
 // ["WRITTEN","SOMETHING"]
 ```
 
-**Note:** We should make an observation about the `compose(..)` order in the previous two snippets, which may be confusing. Recall that in our original example chain, we `map(strUppercase)` and then `filter(isLongEnough)` and finally `filter(isShortEnough)`; those operations indeed happen in that order. But in [Chapter 4](ch4.md/#user-content-generalcompose), we learned that `compose(..)` typically has the effect of running its functions in reverse order of listing. So why don't we need to reverse the order *here* to get the same desired outcome? The abstraction of the `combinerFn(..)` from each reducer reverses the effective applied order of operations under the hood. So counter-intuitively, when composing a transducer, you actually want to list them in desired order of execution!
+**NOTA:** Vale fazer uma observação sobre a ordem do `compose(..)` nos dois trechos anteriores, que pode confundir. Lembre que na nossa cadeia original de exemplo, fazemos `map(strUppercase)` e depois `filter(isLongEnough)` e, por fim, `filter(isShortEnough)`; essas operações de fato acontecem nessa ordem. Mas no [Capítulo 4](ch4.md/#user-content-generalcompose), aprendemos que `compose(..)` costuma ter o efeito de executar suas funções na ordem inversa da listagem. Então por que não precisamos inverter a ordem *aqui* para chegar ao mesmo resultado desejado? A abstração do `combinerFn(..)` de cada redutor inverte a ordem efetiva das operações por baixo dos panos. Então, contra-intuitivamente, ao compor um transdutor, você na verdade quer listá-los na ordem desejada de execução!
 
-#### List Combination: Pure vs. Impure
+#### Combinação de lista: pura vs. impura
 
-As a quick aside, let's revisit our `listCombine(..)` combination function implementation:
+Como um aparte rápido, vamos revisitar nossa implementação da função de combinação `listCombine(..)`:
 
 ```js
 function listCombine(list,val) {
@@ -481,9 +481,9 @@ function listCombine(list,val) {
 }
 ```
 
-While this approach is pure, it has negative consequences for performance: for each step in the reduction, we're creating a whole new array to append the value onto, effectively throwing away the previous array. That's a lot of arrays being created and thrown away, which is not only bad for CPU but also GC memory churn.
+Apesar de essa abordagem ser pura, ela tem consequências negativas para a performance: a cada passo da redução, criamos um array novo inteiro para anexar o valor, efetivamente jogando fora o array anterior. É muito array sendo criado e descartado, o que é ruim não só para a CPU mas também para a rotatividade de memória do GC.
 
-By contrast, look again at the better-performing but impure version:
+Em contraste, olhe de novo para a versão de melhor performance, mas impura:
 
 ```js
 function listCombine(list,val) {
@@ -492,19 +492,19 @@ function listCombine(list,val) {
 }
 ```
 
-Thinking about `listCombine(..)` in isolation, there's no question it's impure and that's usually something we'd want to avoid. However, there's a bigger context we should consider.
+Pensando em `listCombine(..)` isoladamente, não há dúvida de que ela é impura, e isso geralmente é algo que gostaríamos de evitar. Porém, existe um contexto maior que devemos considerar.
 
-`listCombine(..)` is not a function we interact with at all. We don't directly use it anywhere in the program; instead, we let the transducing process use it.
+`listCombine(..)` não é uma função com a qual interagimos de forma alguma. Não a usamos diretamente em lugar nenhum do programa; em vez disso, deixamos o processo de transdução usá-la.
 
-Back in [Chapter 5](ch5.md), we asserted that our goal with reducing side effects and defining pure functions was only that we expose pure functions to the API level of functions we'll use throughout our program. We observed that under the covers, inside a pure function, it can cheat for performance sake all it wants, as long as it doesn't violate the external contract of purity.
+Lá no [Capítulo 5](ch5.md), afirmamos que nosso objetivo com a redução de efeitos colaterais e a definição de funções puras era apenas expor funções puras ao nível da API das funções que usaremos por todo o programa. Observamos que, por baixo dos panos, dentro de uma função pura, ela pode trapacear em nome da performance o quanto quiser, contanto que não viole o contrato externo de pureza.
 
-`listCombine(..)` is more an internal implementation detail of the transducing -- in fact, it'll often be provided by the transducing library for you! -- rather than a top-level method you'd interact with on a normal basis throughout your program.
+`listCombine(..)` é mais um detalhe interno de implementação da transdução — na verdade, muitas vezes será fornecida pela própria biblioteca de transdução para você! — do que um método de alto nível com o qual você interagiria normalmente pelo programa.
 
-Bottom line: I think it's perfectly acceptable, and advisable even, to use the performance-optimal impure version of `listCombine(..)`. Just make sure you document that it's impure with a code comment!
+Resumindo: acho perfeitamente aceitável, e até recomendável, usar a versão impura e otimizada para performance de `listCombine(..)`. Só documente que ela é impura com um comentário no código!
 
-### Alternative Combination
+### Combinação alternativa
 
-So far, this is what we've derived with transducing:
+Até agora, é isto que derivamos com a transdução:
 
 ```js
 words
@@ -513,11 +513,11 @@ words
 // WRITTENSOMETHING
 ```
 
-That's pretty good, but we have one final trick up our sleeve with transducing. And frankly, I think this part is what makes all this mental effort you've expended thus far, actually worth it.
+Nada mal, mas temos um último truque na manga com a transdução. E, sinceramente, acho que é essa parte que faz todo o esforço mental que você gastou até aqui valer a pena.
 
-Can we somehow "compose" these two `reduce(..)` calls to get it down to just one `reduce(..)`? Unfortunately, we can't just add `strConcat(..)` into the `compose(..)` call; because it's a reducer and not a combination-expecting function, its shape is not correct for the composition.
+Será que conseguimos, de algum jeito, "compor" essas duas chamadas `reduce(..)` para chegar a um único `reduce(..)`? Infelizmente, não dá para simplesmente adicionar `strConcat(..)` na chamada `compose(..)`; como é um redutor e não uma função que espera uma combinação, a forma dela não serve para a composição.
 
-But let's look at these two functions side by side:
+Mas vamos olhar essas duas funções lado a lado:
 
 ```js
 function strConcat(str1,str2) { return str1 + str2; }
@@ -525,26 +525,26 @@ function strConcat(str1,str2) { return str1 + str2; }
 function listCombine(list,val) { list.push( val ); return list; }
 ```
 
-If you squint your eyes, you can almost see how these two functions are interchangeable. They operate with different data types, but conceptually they do the same thing: combine two values into one.
+Se você semicerrar os olhos, quase consegue ver como essas duas funções são intercambiáveis. Elas operam com tipos de dados diferentes, mas conceitualmente fazem a mesma coisa: combinam dois valores em um.
 
-In other words, `strConcat(..)` is a combination function!
+Em outras palavras, `strConcat(..)` é uma função de combinação!
 
-That means we can use *it* instead of `listCombine(..)` if our end goal is to get a string concatenation rather than a list:
+Isso significa que podemos usar *ela* em vez de `listCombine(..)` se nosso objetivo final for obter uma concatenação de strings em vez de uma lista:
 
 ```js
 words.reduce( transducer( strConcat ), "" );
 // WRITTENSOMETHING
 ```
 
-Boom! That's transducing for you. I won't actually drop the mic here, but just gently set it down...
+Boom! Essa é a transdução para você. Não vou de fato dropar o microfone aqui, só vou colocá-lo delicadamente no chão...
 
-## What, Finally
+## O quê, por fim
 
-Take a deep breath. That was a lot to digest.
+Respire fundo. Foi muita coisa para digerir.
 
-Clearing our brains for a minute, let's turn our attention back to just using transducing in our applications without jumping through all those mental hoops to derive how it works.
+Limpando um pouco a cabeça por um minuto, vamos voltar nossa atenção para simplesmente usar a transdução nas nossas aplicações, sem passar por todos aqueles malabarismos mentais para derivar como ela funciona.
 
-Recall the helpers we defined earlier; let's rename them for clarity:
+Lembre dos helpers que definimos antes; vamos renomeá-los para ficar mais claro:
 
 ```js
 var transduceMap =
@@ -563,7 +563,7 @@ var transduceFilter =
     } );
 ```
 
-Also recall that we use them like this:
+Lembre também que os usamos assim:
 
 ```js
 var transducer = compose(
@@ -573,9 +573,9 @@ var transducer = compose(
 );
 ```
 
-`transducer(..)` still needs a combination function (like `listCombine(..)` or `strConcat(..)`) passed to it to produce a transduce-reducer function, which can then be used (along with an initial value) in `reduce(..)`.
+`transducer(..)` ainda precisa de uma função de combinação (como `listCombine(..)` ou `strConcat(..)`) passada para ela para produzir uma função redutora de transdução, que pode então ser usada (junto com um valor inicial) em `reduce(..)`.
 
-But to express all these transducing steps more declaratively, let's make a `transduce(..)` utility that does these steps for us:
+Mas, para expressar todos esses passos de transdução de forma mais declarativa, vamos criar um utilitário `transduce(..)` que faz esses passos para nós:
 
 ```js
 function transduce(transducer,combinerFn,initialValue,list) {
@@ -584,7 +584,7 @@ function transduce(transducer,combinerFn,initialValue,list) {
 }
 ```
 
-Here's our running example, cleaned up:
+Eis nosso exemplo recorrente, arrumado:
 
 ```js
 var transducer = compose(
@@ -600,11 +600,11 @@ transduce( transducer, strConcat, "", words );
 // WRITTENSOMETHING
 ```
 
-Not bad, huh!? See the `listCombine(..)` and `strConcat(..)` functions used interchangeably as combination functions?
+Nada mal, hein!? Viu as funções `listCombine(..)` e `strConcat(..)` usadas de forma intercambiável como funções de combinação?
 
 ### Transducers.js
 
-Finally, let's illustrate our running example using the [`transducers-js` library](https://github.com/cognitect-labs/transducers-js):
+Por fim, vamos ilustrar nosso exemplo recorrente usando a [biblioteca `transducers-js`](https://github.com/cognitect-labs/transducers-js):
 
 ```js
 var transformer = transducers.comp(
@@ -620,15 +620,15 @@ transducers.transduce( transformer, strConcat, "", words );
 // WRITTENSOMETHING
 ```
 
-Looks almost identical to above.
+Parece quase idêntico ao de cima.
 
-**Note:** The preceding snippet uses `transformers.comp(..)` because the library provides it, but in this case our [`compose(..)` from Chapter 4](ch4.md/#user-content-generalcompose) would produce the same outcome. In other words, composition itself isn't a transducing-sensitive operation.
+**NOTA:** O trecho anterior usa `transformers.comp(..)` porque a biblioteca fornece essa função, mas, neste caso, nosso [`compose(..)` do Capítulo 4](ch4.md/#user-content-generalcompose) produziria o mesmo resultado. Em outras palavras, a composição em si não é uma operação sensível à transdução.
 
-The composed function in this snippet is named `transformer` instead of `transducer`. That's because if we call `transformer( listCombine )` (or `transformer( strConcat )`), we won't get a straight-up transduce-reducer function as earlier.
+A função composta nesse trecho se chama `transformer` em vez de `transducer`. Isso porque, se chamarmos `transformer( listCombine )` (ou `transformer( strConcat )`), não teremos uma função redutora de transdução direta como antes.
 
-`transducers.map(..)` and `transducers.filter(..)` are special helpers that adapt regular predicate or mapper functions into functions that produce a special transform object (with the transducer function wrapped underneath); the library uses these transform objects for transducing. The extra capabilities of this transform object abstraction are beyond what we'll explore, so consult the library's documentation for more information.
+`transducers.map(..)` e `transducers.filter(..)` são helpers especiais que adaptam funções predicado ou mapeadoras comuns em funções que produzem um objeto de transformação especial (com a função transdutora embrulhada por baixo); a biblioteca usa esses objetos de transformação para fazer a transdução. As capacidades extras dessa abstração de objeto de transformação estão além do que vamos explorar, então consulte a documentação da biblioteca para mais informações.
 
-Because calling `transformer(..)` produces a transform object and not a typical binary transduce-reducer function, the library also provides `toFn(..)` to adapt the transform object to be useable by native array `reduce(..)`:
+Como chamar `transformer(..)` produz um objeto de transformação e não uma função redutora binária típica de transdução, a biblioteca também fornece `toFn(..)` para adaptar o objeto de transformação para ser utilizável pelo `reduce(..)` nativo de arrays:
 
 ```js
 words.reduce(
@@ -638,7 +638,7 @@ words.reduce(
 // WRITTENSOMETHING
 ```
 
-`into(..)` is another provided helper that automatically selects a default combination function based on the type of empty/initial value specified:
+`into(..)` é outro helper fornecido que automaticamente seleciona uma função de combinação padrão com base no tipo do valor vazio/inicial especificado:
 
 ```js
 transducers.into( [], transformer, words );
@@ -648,16 +648,16 @@ transducers.into( "", transformer, words );
 // WRITTENSOMETHING
 ```
 
-When specifying an empty `[]` array, the `transduce(..)` called under the covers uses a default implementation of a function like our `listCombine(..)` helper. But when specifying an empty `""` string, something like our `strConcat(..)` is used. Cool!
+Ao especificar um array vazio `[]`, o `transduce(..)` chamado por baixo dos panos usa uma implementação padrão de uma função como nosso helper `listCombine(..)`. Mas, ao especificar uma string vazia `""`, algo como nosso `strConcat(..)` é usado. Legal!
 
-As you can see, the `transducers-js` library makes transducing pretty straightforward. We can very effectively leverage the power of this technique without getting into the weeds of defining all those intermediate transducer-producing utilities ourselves.
+Como você pode ver, a biblioteca `transducers-js` deixa a transdução bem direta. Podemos aproveitar com muita eficácia o poder dessa técnica sem entrar nos detalhes de definir todos aqueles utilitários intermediários que produzem transdutores.
 
-## Summary
+## Resumo
 
-To transduce means to transform with a reduce. More specifically, a transducer is a composable reducer.
+Fazer transdução significa transformar com uma redução. Mais especificamente, um transdutor é um redutor que pode ser composto.
 
-We use transducing to compose adjacent `map(..)`, `filter(..)`, and `reduce(..)` operations together. We accomplish this by first expressing `map(..)`s and `filter(..)`s as `reduce(..)`s, and then abstracting out the common combination operation to create unary reducer-producing functions that are easily composed.
+Usamos transdução para compor operações adjacentes de `map(..)`, `filter(..)` e `reduce(..)` juntas. Conseguimos isso primeiro expressando `map(..)`s e `filter(..)`s como `reduce(..)`s e então abstraindo a operação de combinação comum para criar funções unárias que produzem redutores e são facilmente compostas.
 
-Transducing primarily improves performance, which is especially obvious if used on an observable.
+A transdução melhora principalmente a performance, o que é especialmente óbvio se for usada num observable.
 
-But more broadly, transducing is how we express a more declarative composition of functions that would otherwise not be directly composable. The result, if used appropriately as with all other techniques in this book, is clearer, more readable code! A single `reduce(..)` call with a transducer is easier to reason about than tracing through multiple `reduce(..)` calls.
+Mas, de modo mais amplo, a transdução é como expressamos uma composição mais declarativa de funções que de outra forma não seriam diretamente componíveis. O resultado, se usada apropriadamente como todas as outras técnicas deste livro, é um código mais claro e legível! Uma única chamada `reduce(..)` com um transdutor é mais fácil de raciocinar do que rastrear várias chamadas `reduce(..)`.

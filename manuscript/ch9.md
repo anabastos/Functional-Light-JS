@@ -1,43 +1,43 @@
 # Functional-Light JavaScript
-# Chapter 9: List Operations
+# Capítulo 9: Operações em Lista
 
-> *If you can do something awesome, keep doing it repeatedly.*
+> *Se você sabe fazer algo incrível, continue fazendo isso repetidamente.*
 
-We've already seen several brief references earlier in the text to some utilities that we now want to take a very close look at, namely `map(..)`, `filter(..)`, and `reduce(..)`. In JavaScript, these utilities are typically used as methods on the array (aka, "list") prototype, so we would naturally refer to them as array or list operations.
+Já vimos, mais cedo no texto, várias referências rápidas a alguns utilitários que agora queremos examinar bem de perto: `map(..)`, `filter(..)` e `reduce(..)`. Em JavaScript, esses utilitários costumam ser usados como métodos do protótipo de array (também chamado de "lista"), então é natural nos referirmos a eles como operações de array ou de lista.
 
-Before we talk about the specific array methods, we want to examine conceptually what these operations are used for. It's equally important in this chapter that you understand *why* list operations are important as it is to understand *how* list operations work. Make sure you approach this chapter with that detail in mind.
+Antes de falar dos métodos de array específicos, queremos examinar conceitualmente para que servem essas operações. Neste capítulo é igualmente importante entender *por que* as operações em lista importam e *como* elas funcionam. Chegue a este capítulo com esse detalhe em mente.
 
-The vast majority of common illustrations of these operations, both outside of this book and here in this chapter, depict trivial tasks performed on lists of values (like doubling each number in an array); it's a cheap and easy way to get the point across.
+A grande maioria das ilustrações comuns dessas operações, tanto fora deste livro quanto aqui no capítulo, mostra tarefas triviais feitas em listas de valores (tipo dobrar cada número de um array); é um jeito barato e fácil de passar a ideia.
 
-But don't just gloss over these simple examples and miss the deeper point. Some of the most important FP value in understanding list operations comes from being able to model a sequence of tasks -- a series of statements that wouldn't otherwise *look* like a list -- as a list operation instead of performing them individually.
+Mas não passe batido por esses exemplos simples e perca o ponto mais profundo. Parte do valor mais importante de FP em entender operações em lista vem de conseguir modelar uma sequência de tarefas — uma série de instruções que, de outra forma, não *pareceria* uma lista — como uma operação em lista, em vez de executá-las uma a uma.
 
-This isn't just a trick to write more terse code. What we're after is to move from imperative to declarative style, to make the code patterns more readily recognizable and thus more readable.
+Isso não é só um truque para escrever código mais enxuto. O que queremos é sair do estilo imperativo e ir para o declarativo, deixar os padrões de código mais facilmente reconhecíveis e, portanto, mais legíveis.
 
-But there's something **even more important to grasp**. With imperative code, each intermediate result in a set of calculations is stored in variable(s) through assignment. The more of these imperative patterns your code relies on, the harder it is to verify that there aren't mistakes -- in the logic, accidental mutation of values, or hidden side causes/effects lurking.
+Mas tem algo **ainda mais importante para captar**. Com código imperativo, cada resultado intermediário de um conjunto de cálculos fica guardado em variável(is) por atribuição. Quanto mais desses padrões imperativos o seu código usa, mais difícil fica verificar que não há erros — na lógica, na mutação acidental de valores ou em causas/efeitos colaterais escondidos à espreita.
 
-By chaining and/or composing list operations together, the intermediate results are tracked implicitly and largely protected from these hazards.
+Ao encadear e/ou compor operações em lista, os resultados intermediários são rastreados implicitamente e, em grande parte, protegidos desses perigos.
 
-**Note:** More than previous chapters, to keep the many following code snippets as brief as possible, we'll rely heavily on the ES6 `=>` form. However, my [advice on `=>` from Chapter 2](ch2.md/#functions-without-function) still applies for general coding.
+**Nota:** Mais do que nos capítulos anteriores, para manter os muitos trechos de código a seguir o mais curtos possível, vamos usar bastante a forma ES6 `=>`. Mas meu [conselho sobre `=>` do Capítulo 2]ch2.md/#funções-sem-function continua valendo para código em geral.
 
-## Non-FP List Processing
+## Processamento de listas não-FP
 
-As a quick preamble to our discussion in this chapter, I want to call out a few operations which may seem related to JavaScript arrays and FP list operations, but which aren't. These operations will not be covered here, because they are not consistent with general FP best practices:
+Como um preâmbulo rápido para a discussão deste capítulo, quero destacar algumas operações que podem parecer relacionadas a arrays de JavaScript e a operações em lista de FP, mas que não são. Elas não serão cobertas aqui, porque não são consistentes com as boas práticas gerais de FP:
 
 * `forEach(..)`
 * `some(..)`
 * `every(..)`
 
-`forEach(..)` is an iteration helper, but it's designed for each function call to operate with side effects; you can probably guess why that's not an endorsed FP list operation for our discussion!
+`forEach(..)` é um auxiliar de iteração, mas foi projetado para que cada chamada de função opere com efeitos colaterais; você provavelmente já imagina por que isso não é uma operação em lista de FP endossada para a nossa discussão!
 
-`some(..)` and `every(..)` do encourage the use of pure functions (specifically, predicate functions like `filter(..)` expects), but they inevitably reduce a list to a `true`/`false` result, essentially like a search or matching. These two utilities don't really fit the mold of how we want to model our code with FP, so we're going to skip covering them here.
+`some(..)` e `every(..)` até incentivam o uso de funções puras (especificamente, funções predicado como `filter(..)` espera), mas inevitavelmente reduzem uma lista a um resultado `true`/`false`, essencialmente como uma busca ou casamento. Esses dois utilitários não se encaixam bem no molde de como queremos modelar nosso código com FP, então vamos deixá-los de fora aqui.
 
-## Map
+## Mapeamento
 
-We'll start our exploration of FP list operations with one of the most basic and fundamental: `map(..)`.
+Vamos começar nossa exploração das operações em lista de FP com uma das mais básicas e fundamentais: `map(..)`.
 
-A mapping is a transformation from one value to another value. For example, if you start with the number `2` and you multiply it by `3`, you have mapped it to `6`. It's important to note that we're not talking about mapping transformation as implying *in-place* mutation or reassignment; instead, we're looking at how mapping transformation projects a new value from one location to the other.
+Um mapeamento é uma transformação de um valor para outro valor. Por exemplo, se você começa com o número `2` e multiplica por `3`, você o mapeou para `6`. É importante notar que não estamos falando de transformação de mapeamento implicando mutação *no próprio lugar* nem reatribuição; em vez disso, estamos olhando para como a transformação de mapeamento projeta um novo valor de um lugar para o outro.
 
-In other words:
+Em outras palavras:
 
 ```js
 var x = 2, y;
@@ -49,7 +49,7 @@ y = x * 3;
 x = x * 3;
 ```
 
-If we define a function for this multiplying by `3`, that function acts as a mapping (transformer) function:
+Se definirmos uma função para essa multiplicação por `3`, essa função age como uma função de mapeamento (transformadora):
 
 ```js
 var multipleBy3 = v => v * 3;
@@ -60,13 +60,13 @@ var x = 2, y;
 y = multiplyBy3( x );
 ```
 
-We can naturally extend mapping from a single value transformation to a collection of values. `map(..)` is an operation that transforms all the values of a list as it projects them to a new list:
+Podemos estender naturalmente o mapeamento de uma transformação de valor único para uma coleção de valores. `map(..)` é uma operação que transforma todos os valores de uma lista enquanto os projeta para uma nova lista:
 
 <p align="center">
     <img src="images/fig9.png" width="50%">
 </p>
 
-To implement `map(..)`:
+Para implementar `map(..)`:
 
 ```js
 function map(mapperFn,arr) {
@@ -82,22 +82,22 @@ function map(mapperFn,arr) {
 }
 ```
 
-**Note:** The parameter order `mapperFn, arr` may feel backwards at first, but this convention is much more common in FP libraries because it makes these utilities easier to compose (with currying).
+**Nota:** A ordem dos parâmetros `mapperFn, arr` pode parecer invertida no começo, mas essa convenção é bem mais comum em bibliotecas de FP porque torna esses utilitários mais fáceis de compor (com currying).
 
-The `mapperFn(..)` is naturally passed the list item to map/transform, but also an `idx` and `arr`. We're doing that to keep consistency with the built-in array `map(..)`. These extra pieces of information can be very useful in some cases.
+A `mapperFn(..)` recebe naturalmente o item da lista a mapear/transformar, mas também um `idx` e o `arr`. Fazemos isso para manter consistência com o `map(..)` nativo de array. Essas informações extras podem ser muito úteis em alguns casos.
 
-But in other cases, you may want to use a `mapperFn(..)` that only the list item should be passed to, because the extra arguments might change its behavior. In [Chapter 3, "All For One"](ch3.md/#all-for-one), we introduced `unary(..)`, which limits a function to only accept a single argument (no matter how many are passed).
+Mas em outros casos você pode querer usar uma `mapperFn(..)` que receba só o item da lista, porque os argumentos extras podem mudar o comportamento dela. No [Capítulo 3, "Tudo por um"]ch3.md/#todos-por-um, apresentamos `unary(..)`, que limita uma função a aceitar um único argumento (não importa quantos sejam passados).
 
-Recall [the example from Chapter 3](ch3.md/#user-content-mapunary) about limiting `parseInt(..)` to a single argument to be used safely as a `mapperFn(..)`, which we can also utilize with the standalone `map(..)`:
+Lembre do [exemplo do Capítulo 3](ch3.md/#user-content-mapunary) sobre limitar `parseInt(..)` a um único argumento para usá-lo com segurança como `mapperFn(..)`, que também podemos usar com o `map(..)` independente:
 
 ```js
 map( ["1","2","3"], unary( parseInt ) );
 // [1,2,3]
 ```
 
-**Note:** The JavaScript array prototype operations (`map(..)`, `filter(..)`, and `reduce(..)`) all accept an optional last argument to use for `this` binding of the function. As we discussed in [Chapter 2, "What's This?"](ch2.md/#whats-this), `this`-based coding should generally be avoided wherever possible in terms of being consistent with the best practices of FP. As such, our example implementations in this chapter do not support such a `this`-binding feature.
+**Nota:** As operações do protótipo de array do JavaScript (`map(..)`, `filter(..)` e `reduce(..)`) aceitam todas um último argumento opcional para servir de vínculo `this` da função. Como discutimos no [Capítulo 2, "O que é this?"]ch2.md/#o-que-é-this, código baseado em `this` deve em geral ser evitado sempre que possível, para ficar consistente com as boas práticas de FP. Por isso, nossas implementações de exemplo neste capítulo não dão suporte a esse recurso de vínculo de `this`.
 
-Beyond the obvious numeric or string operations you could perform against a list of those respective value types, here are some other examples of mapping operations. We can use `map(..)` to transform a list of functions into a list of their return values:
+Além das óbvias operações numéricas ou de string que você poderia fazer numa lista desses respectivos tipos de valor, aqui vão outros exemplos de operações de mapeamento. Podemos usar `map(..)` para transformar uma lista de funções numa lista dos valores de retorno delas:
 
 ```js
 var one = () => 1;
@@ -108,7 +108,7 @@ var three = () => 3;
 // [1,2,3]
 ```
 
-Or we can first transform a list of functions by composing each of them with another function, and then execute them:
+Ou podemos primeiro transformar uma lista de funções compondo cada uma delas com outra função, e depois executá-las:
 
 ```js
 var increment = v => ++v;
@@ -123,17 +123,17 @@ var double = v => v * 2;
 // [7,5,36]
 ```
 
-Something interesting to observe about `map(..)`: we typically would assume that the list is processed left-to-right, but there's nothing about the concept of `map(..)` that really requires that. Each transformation is supposed to be independent of every other transformation.
+Algo interessante de observar sobre `map(..)`: normalmente assumiríamos que a lista é processada da esquerda para a direita, mas não há nada no conceito de `map(..)` que realmente exija isso. Cada transformação deve ser independente de todas as outras transformações.
 
-Mapping in a general sense could even been parallelized in an environment that supports that, which for a large list could drastically improve performance. We don't see JavaScript actually doing that because there's nothing that requires you to pass a pure function as `mapperFn(..)`, even though you **really ought to**. If you were to pass an impure function and JS were to run different calls in different orders, it would quickly cause havoc.
+Mapeamento em sentido geral poderia até ser paralelizado num ambiente que dê suporte a isso, o que, para uma lista grande, poderia melhorar drasticamente o desempenho. Não vemos o JavaScript fazer isso de fato porque nada exige que você passe uma função pura como `mapperFn(..)`, mesmo que você **devesse**. Se você passasse uma função impura e o JS executasse chamadas diferentes em ordens diferentes, isso viraria uma bagunça rapidinho.
 
-Even though theoretically, individual mapping operations are independent, JS has to assume that they're not. That's a bummer.
+Mesmo que, teoricamente, as operações de mapeamento individuais sejam independentes, o JS tem que assumir que não são. Uma pena.
 
-### Sync vs. Async
+### Síncrono vs. assíncrono
 
-The list operations we're discussing in this chapter all operate synchronously on a list of values that are all already present; `map(..)` as conceived here is an eager operation. But another way of thinking about the mapper function is as an event handler which is invoked for each new value encountered in the list.
+As operações em lista que discutimos neste capítulo operam todas de forma síncrona sobre uma lista de valores que já estão todos presentes; o `map(..)` como concebido aqui é uma operação *eager* (imediata). Mas outra forma de pensar na função de mapeamento é como um handler de evento que é invocado a cada novo valor encontrado na lista.
 
-Imagine something fictional like this:
+Imagine algo fictício como isto:
 
 ```js
 var newArr = arr.map();
@@ -141,13 +141,13 @@ var newArr = arr.map();
 arr.addEventListener( "value", multiplyBy3 );
 ```
 
-Now, any time a value is added to `arr`, the `multiplyBy3(..)` event handler -- mapper function -- is called with the value, and its transformation is added to `newArr`.
+Agora, sempre que um valor é adicionado a `arr`, o handler de evento `multiplyBy3(..)` — a função de mapeamento — é chamado com o valor, e sua transformação é adicionada a `newArr`.
 
-What we're hinting at is that arrays, and the array operations we perform on them, are the eager synchronous versions, whereas these same operations can also be modeled on a "lazy list" (aka, stream) that receives its values over time. We'll dive into this topic in [Chapter 10](ch10.md).
+O que estamos insinuando é que arrays, e as operações de array que fazemos neles, são as versões síncronas e imediatas, enquanto essas mesmas operações também podem ser modeladas numa "lista preguiçosa" (também chamada de stream) que recebe seus valores ao longo do tempo. Vamos mergulhar nesse assunto no [Capítulo 10](ch10.md).
 
-### Mapping vs. Eaching
+### Mapear vs. percorrer
 
-Some advocate using `map(..)` as a general form of `forEach(..)`-iteration, where essentially the value received is passed through untouched, but then some side effect can be performed:
+Alguns defendem usar `map(..)` como uma forma geral de iteração `forEach(..)`, em que essencialmente o valor recebido passa intacto, mas aí algum efeito colateral pode ser executado:
 
 ```js
 [1,2,3,4,5]
@@ -158,25 +158,25 @@ Some advocate using `map(..)` as a general form of `forEach(..)`-iteration, wher
 ..
 ```
 
-The reason this technique can seem useful is that the `map(..)` returns the array so you can keep chaining more operations after it; the return value of `forEach(..)` is `undefined`. However, I think you should avoid using `map(..)` in this way, because it's a net confusion to use a core FP operation in a decidedly un-FP way.
+A razão pela qual essa técnica pode parecer útil é que `map(..)` devolve o array, então você pode continuar encadeando mais operações depois dele; já o valor de retorno de `forEach(..)` é `undefined`. Ainda assim, acho que você deve evitar usar `map(..)` desse jeito, porque usar uma operação central de FP de um jeito decididamente não-FP só cria confusão.
 
-You've heard the old adage about using the right tool for the right job, right? Hammer for a nail, screwdriver for a screw... This is slightly different: it's use the right tool *in the right way*.
+Você já ouviu o velho ditado sobre usar a ferramenta certa para o trabalho certo, né? Martelo para prego, chave de fenda para parafuso... Aqui é um pouco diferente: é usar a ferramenta certa *do jeito certo*.
 
-A hammer is meant to be held in your hand; if you instead hold it in your mouth and try to hammer the nail, you're not gonna be very effective. `map(..)` is intended to map values, not create side effects.
+Um martelo foi feito para ser segurado na mão; se você segurar ele na boca e tentar martelar o prego, não vai ser muito eficaz. `map(..)` existe para mapear valores, não para criar efeitos colaterais.
 
-### A Word: Functors
+### Uma palavra: functors
 
-We've mostly tried to stay away from invented terminology in FP as much as possible in this book. We have used official terms at times, but mostly when we can derive some sense of meaning from them in regular everyday conversation.
+Neste livro, tentamos ao máximo ficar longe da terminologia inventada de FP. Às vezes usamos termos oficiais, mas geralmente quando conseguimos extrair algum sentido deles na conversa do dia a dia.
 
-I'm going to very briefly break that pattern and use a word that might be a little intimidating: functor. The reason I want to talk about functors here is because we now already understand what they do, and because that term is used heavily throughout the rest of FP literature; indeed, functors are foundational ideas in FP that come straight from the mathematical principles (category theory). You being at least familiar with and not scared by this term will be beneficial.
+Vou quebrar esse padrão bem rapidinho e usar uma palavra que pode ser um pouco intimidadora: functor. A razão para falar de functors aqui é que agora já entendemos o que eles fazem, e porque esse termo é usado à beça no resto da literatura de FP; de fato, functors são ideias fundacionais de FP que vêm direto dos princípios matemáticos (teoria das categorias). Você estar pelo menos familiarizado com o termo, e não assustado com ele, vai te fazer bem.
 
-A functor is a value that has a utility for using an operator function on that value, which preserves composition.
+Um functor é um valor que tem um utilitário para aplicar uma função operadora nesse valor, preservando a composição.
 
-If the value in question is compound, meaning it's comprised of individual values -- as is the case with arrays, for example! -- a functor uses the operator function on each individual value. Moreover, the functor utility creates a new compound value holding the results of all the individual operator function calls.
+Se o valor em questão é composto, ou seja, é formado por valores individuais — como é o caso dos arrays, por exemplo! —, um functor usa a função operadora em cada valor individual. Além disso, o utilitário do functor cria um novo valor composto que guarda os resultados de todas as chamadas individuais da função operadora.
 
-This is all a fancy way of describing what we just looked at with `map(..)`. The `map(..)` function takes its associated value (an array) and a mapping function (the operator function), and executes the mapping function for each individual value in the array. Finally, it returns a new array with all the newly mapped values in it.
+Tudo isso é um jeito chique de descrever o que acabamos de ver com `map(..)`. A função `map(..)` pega o valor associado a ela (um array) e uma função de mapeamento (a função operadora), e executa a função de mapeamento para cada valor individual do array. Por fim, devolve um novo array com todos os valores recém-mapeados dentro.
 
-Another example: a string functor would be a string plus a utility that executes some operator function across all the characters in the string, returning a new string with the processed letters. Consider this highly contrived example:
+Outro exemplo: um functor de string seria uma string mais um utilitário que executa alguma função operadora sobre todos os caracteres da string, devolvendo uma nova string com as letras processadas. Considere este exemplo altamente forçado:
 
 ```js
 function uppercaseLetter(c) {
@@ -199,41 +199,41 @@ stringMap( uppercaseLetter, "Hello World!" );
 // HELLO WORLD!
 ```
 
-`stringMap(..)` allows a string to be a functor. You can define a mapping function for any data structure; as long as the utility follows these rules, the data structure is a functor.
+`stringMap(..)` permite que uma string seja um functor. Você pode definir uma função de mapeamento para qualquer estrutura de dados; desde que o utilitário siga essas regras, a estrutura de dados é um functor.
 
-## Filter
+## Filtragem
 
-Imagine I bring an empty basket with me to the grocery store to visit the fruit section; there's a big display of fruit (apples, oranges, and bananas). I'm really hungry so I want to get as much fruit as they have available, but I really only prefer the round fruits (apples and oranges). So I sift through each fruit one by one, and I walk away with a basket full of just the apples and oranges.
+Imagine que eu levo uma cesta vazia ao supermercado e passo pela seção de frutas; tem uma banca enorme de frutas (maçãs, laranjas e bananas). Estou com muita fome, então quero levar o máximo de fruta que tiverem, mas na verdade só prefiro as frutas redondas (maçãs e laranjas). Então eu examino cada fruta, uma a uma, e saio com uma cesta cheia só de maçãs e laranjas.
 
-Let's say we call this process *filtering*. Would you more naturally describe my shopping as starting with an empty basket and **filtering in** (selecting, including) only the apples and oranges, or starting with the full display of fruits and **filtering out** (skipping, excluding) the bananas as my basket is filled with fruit?
+Digamos que chamemos esse processo de *filtragem*. Você descreveria minhas compras mais naturalmente como começar com uma cesta vazia e **filtrar para dentro** (selecionar, incluir) apenas as maçãs e laranjas, ou como começar com a banca cheia de frutas e **filtrar para fora** (pular, excluir) as bananas enquanto a cesta enche?
 
-If you cook spaghetti in a pot of water, and then pour it into a strainer (aka filter) over the sink, are you filtering in the spaghetti or filtering out the water? If you put coffee grounds into a filter and make a cup of coffee, did you filter in the coffee into your cup, or filter out the coffee grounds?
+Se você cozinha espaguete numa panela com água e depois despeja num escorredor (também chamado de filtro) sobre a pia, você está filtrando para dentro o espaguete ou filtrando para fora a água? Se você põe pó de café num filtro e faz uma xícara de café, você filtrou para dentro o café na xícara, ou filtrou para fora o pó de café?
 
-Does your view of filtering depend on whether the stuff you want is "kept" in the filter or passes through the filter?
+Sua visão da filtragem depende de o que você quer ficar "retido" no filtro ou passar pelo filtro?
 
-What about on airline/hotel websites, when you specify options to "filter your results"? Are you filtering in the results that match your criteria, or are you filtering out everything that doesn't match? Think carefully: this example might have a different semantic than the previous ones.
+E em sites de companhias aéreas/hotéis, quando você escolhe opções para "filtrar seus resultados"? Você está filtrando para dentro os resultados que atendem ao seu critério, ou filtrando para fora tudo o que não atende? Pense com cuidado: esse exemplo talvez tenha uma semântica diferente dos anteriores.
 
-### Filtering Confusion
+### A confusão do filtro
 
-Depending on your perspective, filtering is either exclusionary or inclusionary. This conceptual conflation is unfortunate.
+Dependendo da sua perspectiva, filtrar é excludente ou includente. Essa confusão conceitual é uma pena.
 
-I think the most common interpretation of filtering -- outside of programming, anyway -- is that you filter out unwanted stuff. Unfortunately, in programming, we have essentially flipped this semantic to be more like filtering in wanted stuff.
+Acho que a interpretação mais comum de filtragem — fora da programação, pelo menos — é que você filtra para fora o que não quer. Infelizmente, na programação, basicamente invertemos essa semântica para algo mais parecido com filtrar para dentro o que se quer.
 
-The `filter(..)` list operation takes a function to decide if each value in the original array should be in the new array or not. This function needs to return `true` if a value should make it, and `false` if it should be skipped. A function that returns `true`/`false` for this kind of decision making goes by the special name: predicate function.
+A operação em lista `filter(..)` recebe uma função para decidir se cada valor do array original deve ou não estar no novo array. Essa função precisa devolver `true` se um valor deve passar, e `false` se deve ser pulado. Uma função que devolve `true`/`false` para esse tipo de decisão tem um nome especial: função predicado.
 
-If you think of `true` as indicating a positive signal, the definition of `filter(..)` is that you are saying "keep" (to filter in) a value rather than saying "discard" (to filter out) a value.
+Se você pensa em `true` como um sinal positivo, a definição de `filter(..)` é que você está dizendo "manter" (filtrar para dentro) um valor, em vez de dizer "descartar" (filtrar para fora) um valor.
 
-To use `filter(..)` as an exclusionary action, you have to twist your brain to think of positively signaling an exclusion by returning `false`, and passively letting a value pass through by returning `true`.
+Para usar `filter(..)` como ação excludente, você tem que virar o cérebro do avesso para pensar em sinalizar positivamente uma exclusão devolvendo `false`, e deixar passivamente um valor passar devolvendo `true`.
 
-The reason this semantic mismatch matters is because of how you will likely name the function used as `predicateFn(..)`, and what that means for the readability of code. We'll come back to this point shortly.
+A razão pela qual esse descompasso semântico importa é como você provavelmente vai nomear a função usada como `predicateFn(..)`, e o que isso significa para a legibilidade do código. Voltamos a esse ponto em instantes.
 
-Here's how to visualize a `filter(..)` operation across a list of values:
+Veja como visualizar uma operação `filter(..)` numa lista de valores:
 
 <p align="center">
     <img src="images/fig10.png" width="50%">
 </p>
 
-To implement `filter(..)`:
+Para implementar `filter(..)`:
 
 ```js
 function filter(predicateFn,arr) {
@@ -249,23 +249,23 @@ function filter(predicateFn,arr) {
 }
 ```
 
-Notice that just like `mapperFn(..)` before, `predicateFn(..)` is passed not only the value but also the `idx` and `arr`. Use `unary(..)` to limit its arguments as necessary.
+Repare que, assim como `mapperFn(..)` antes, `predicateFn(..)` recebe não só o valor mas também o `idx` e o `arr`. Use `unary(..)` para limitar os argumentos conforme necessário.
 
-Just as with `map(..)`, `filter(..)` is provided as a built-in utility on JS arrays.
+Assim como `map(..)`, `filter(..)` é fornecido como utilitário nativo nos arrays de JS.
 
-Let's consider a predicate function like this:
+Vamos considerar uma função predicado assim:
 
 ```js
 var whatToCallIt = v => v % 2 == 1;
 ```
 
-This function uses `v % 2 == 1` to return `true` or `false`. The effect here is that an odd number will return `true`, and an even number will return `false`. So, what should we call this function? A natural name might be:
+Essa função usa `v % 2 == 1` para devolver `true` ou `false`. O efeito aqui é que um número ímpar devolve `true`, e um número par devolve `false`. Então, como deveríamos chamar essa função? Um nome natural seria:
 
 ```js
 var isOdd = v => v % 2 == 1;
 ```
 
-Consider how you might use `isOdd(..)` with a simple value check somewhere in your code:
+Considere como você usaria `isOdd(..)` numa verificação simples de valor em algum lugar do seu código:
 
 ```js
 var midIdx;
@@ -278,18 +278,18 @@ else {
 }
 ```
 
-Makes sense, right? But, let's consider using it with the built-in array `filter(..)` to filter a list of values:
+Faz sentido, né? Mas vamos considerar usá-la com o `filter(..)` nativo de array para filtrar uma lista de valores:
 
 ```js
 [1,2,3,4,5].filter( isOdd );
 // [1,3,5]
 ```
 
-If you described the `[1,3,5]` result, would you say, "I filtered out the even numbers", or would you say "I filtered in the odd numbers"? I think the former is a more natural way of describing it. But the code reads the opposite. The code reads, almost literally, that we "filtered (in) each number that is odd".
+Se você descrevesse o resultado `[1,3,5]`, diria "eu filtrei para fora os números pares" ou "eu filtrei para dentro os números ímpares"? Acho que a primeira forma é mais natural. Mas o código lê o contrário. O código lê, quase literalmente, que nós "filtramos (para dentro) cada número que é ímpar".
 
-I personally find this semantic confusing. There's no question there's plenty of precedent for experienced developers. But if you just start with a fresh slate, this expression of the logic seems kinda like not speaking without a double negative -- aka, speaking with a double negative.
+Pessoalmente, acho essa semântica confusa. Não há dúvida de que existe muito precedente entre desenvolvedores experientes. Mas se você começar com a mente limpa, essa expressão da lógica parece meio que não falar sem uma negativa dupla — ou seja, falar com negativa dupla.
 
-We could make this easier by renaming `isOdd(..)` to `isEven(..)`:
+Poderíamos facilitar renomeando `isOdd(..)` para `isEven(..)`:
 
 ```js
 var isEven = v => v % 2 == 1;
@@ -298,15 +298,15 @@ var isEven = v => v % 2 == 1;
 // [1,3,5]
 ```
 
-Yay! But that function makes no sense with its name, in that it returns `false` when it's even:
+Eba! Mas essa função não faz sentido nenhum com o nome dela, já que devolve `false` quando é par:
 
 ```js
 isEven( 2 );        // false
 ```
 
-Yuck.
+Eca.
 
-Recall that in [Chapter 3, "No Points"](ch3.md/#no-points), we defined a `not(..)` operator that negates a predicate function. Consider:
+Lembre que no [Capítulo 3, "Sem pontos"]ch3.md/#sem-pontos, definimos um operador `not(..)` que nega uma função predicado. Considere:
 
 ```js
 var isEven = not( isOdd );
@@ -314,18 +314,18 @@ var isEven = not( isOdd );
 isEven( 2 );        // true
 ```
 
-But we can't use *this* `isEven(..)` with `filter(..)` the way it's currently defined, because our logic will be reversed; we'll end up with evens, not odds. We'd need to do:
+Mas não podemos usar *esse* `isEven(..)` com `filter(..)` do jeito que está definido agora, porque nossa lógica ficaria invertida; acabaríamos com os pares, não os ímpares. Teríamos que fazer:
 
 ```js
 [1,2,3,4,5].filter( not( isEven ) );
 // [1,3,5]
 ```
 
-That defeats the whole purpose, though, so let's not do that. We're just going in circles.
+Mas isso acaba com o propósito todo, então não vamos fazer isso. A gente só está andando em círculos.
 
-### Filtering-Out & Filtering-In
+### Filtrar para fora e filtrar para dentro
 
-To clear up all this confusion, let's define a `filterOut(..)` that actually **filters out** values by internally negating the predicate check. While we're at it, we'll alias `filterIn(..)` to the existing `filter(..)`:
+Para esclarecer toda essa confusão, vamos definir um `filterOut(..)` que de fato **filtra para fora** valores, negando internamente a checagem do predicado. Já que estamos nisso, vamos criar o alias `filterIn(..)` para o `filter(..)` existente:
 
 ```js
 var filterIn = filter;
@@ -335,7 +335,7 @@ function filterOut(predicateFn,arr) {
 }
 ```
 
-Now we can use whichever filtering makes most sense at any point in our code:
+Agora podemos usar a filtragem que fizer mais sentido em cada ponto do código:
 
 ```js
 isOdd( 3 );                             // true
@@ -345,46 +345,46 @@ filterIn( isOdd, [1,2,3,4,5] );         // [1,3,5]
 filterOut( isEven, [1,2,3,4,5] );       // [1,3,5]
 ```
 
-I think using `filterIn(..)` and `filterOut(..)` (known as `reject(..)` in Ramda) will make your code a lot more readable than just using `filter(..)` and leaving the semantics conflated and confusing for the reader.
+Acho que usar `filterIn(..)` e `filterOut(..)` (conhecido como `reject(..)` no Ramda) deixa seu código bem mais legível do que só usar `filter(..)` e deixar a semântica confusa e misturada para o leitor.
 
-## Reduce
+## Redução
 
-While `map(..)` and `filter(..)` produce new lists, typically this third operator (`reduce(..)`) combines (aka "reduces") the values of a list down to a single finite (non-list) value, like a number or string. However, later in this chapter, we'll look at how you can push `reduce(..)` to use it in more advanced ways. `reduce(..)` is one of the most important FP tools; it's like a Swiss Army all-in-one knife with all its usefulness.
+Enquanto `map(..)` e `filter(..)` produzem novas listas, tipicamente esse terceiro operador (`reduce(..)`) combina (ou "reduz") os valores de uma lista a um único valor finito (não-lista), como um número ou uma string. Mas, mais adiante neste capítulo, veremos como levar `reduce(..)` a usos mais avançados. `reduce(..)` é uma das ferramentas mais importantes de FP; é tipo um canivete suíço com todos os acessórios.
 
-A combination/reduction is abstractly defined as taking two values and making them into one value. Some FP contexts refer to this as "folding", as if you're folding two values together into one value. That's a helpful visualization, I think.
+Uma combinação/redução é definida abstratamente como pegar dois valores e transformá-los em um valor. Alguns contextos de FP chamam isso de "folding" (dobrar), como se você estivesse dobrando dois valores num só. Acho essa visualização útil.
 
-Just like with mapping and filtering, the manner of the combination is entirely up to you, and generally dependent on the types of values in the list. For example, numbers will typically be combined through arithmetic, strings through concatenation, and functions through composition.
+Assim como no mapeamento e na filtragem, o modo da combinação é totalmente por sua conta, e geralmente depende dos tipos de valores da lista. Por exemplo, números normalmente são combinados por aritmética, strings por concatenação, e funções por composição.
 
-Sometimes a reduction will specify an `initialValue` and start its work by combining it with the first value in the list, cascading down through each of the rest of the values in the list. That looks like this:
+Às vezes uma redução especifica um `initialValue` e começa o trabalho combinando-o com o primeiro valor da lista, cascateando pelos demais valores da lista. Fica assim:
 
 <p align="center">
     <img src="images/fig11.png" width="50%">
 </p>
 
-Alternatively, you can omit the `initialValue` in which case the first value of the list will act in place of the `initialValue` and the combining will start with the second value in the list, like this:
+Alternativamente, você pode omitir o `initialValue`, e nesse caso o primeiro valor da lista faz o papel de `initialValue` e a combinação começa no segundo valor da lista, assim:
 
 <p align="center">
     <img src="images/fig12.png" width="50%">
 </p>
 
-**Warning:** In JavaScript, if there's not at least one value in the reduction (either in the array or specified as `initialValue`), an error is thrown. Be careful not to omit the `initialValue` if the list for the reduction could possibly be empty under any circumstance.
+**Atenção:** Em JavaScript, se não houver pelo menos um valor na redução (seja no array, seja especificado como `initialValue`), um erro é lançado. Cuidado para não omitir o `initialValue` se a lista da redução puder estar vazia em qualquer circunstância.
 
-The function you pass to `reduce(..)` to perform the reduction is typically called a reducer. A reducer has a different signature from the mapper and predicate functions we looked at earlier. Reducers primarily receive the current reduction result as well as the next value to reduce it with. The current result at each step of the reduction is often referred to as the accumulator.
+A função que você passa para `reduce(..)` para executar a redução costuma ser chamada de redutor (reducer). Um redutor tem assinatura diferente das funções de mapeamento e predicado que vimos antes. Redutores recebem primariamente o resultado atual da redução e o próximo valor com que reduzir. O resultado atual em cada passo da redução costuma ser chamado de acumulador.
 
-For example, consider the steps involved in multiply-reducing the numbers `5`, `10`, and `15`, with an `initialValue` of `3`:
+Por exemplo, considere os passos de multiplicar-reduzir os números `5`, `10` e `15`, com um `initialValue` de `3`:
 
 1. `3` * `5` = `15`
 2. `15` * `10` = `150`
 3. `150` * `15` = `2250`
 
-Expressed in JavaScript using the built-in `reduce(..)` method on arrays:
+Expresso em JavaScript com o método nativo `reduce(..)` dos arrays:
 
 ```js
 [5,10,15].reduce( (product,v) => product * v, 3 );
 // 2250
 ```
 
-But a standalone implementation of `reduce(..)` might look like this:
+Mas uma implementação independente de `reduce(..)` poderia ser assim:
 
 ```js
 function reduce(reducerFn,initialValue,arr) {
@@ -410,9 +410,9 @@ function reduce(reducerFn,initialValue,arr) {
 }
 ```
 
-Just as with `map(..)` and `filter(..)`, the reducer function is also passed the lesser-common `idx` and `arr` arguments in case that's useful to the reduction. I would say I don't typically use these, but I guess it's nice to have them available.
+Assim como em `map(..)` e `filter(..)`, a função redutora também recebe os argumentos menos comuns `idx` e `arr`, caso sejam úteis para a redução. Eu diria que normalmente não uso esses, mas acho legal tê-los disponíveis.
 
-Recall in [Chapter 4, we discussed the `compose(..)` utility](ch4.md/#user-content-composereduce) and showed an implementation with `reduce(..)`:
+Lembre que no [Capítulo 4 discutimos o utilitário `compose(..)`](ch4.md/#user-content-composereduce) e mostramos uma implementação com `reduce(..)`:
 
 ```js
 function compose(...fns) {
@@ -424,7 +424,7 @@ function compose(...fns) {
 }
 ```
 
-To illustrate `reduce(..)`-based composition differently, consider a reducer that will compose functions left-to-right (like `pipe(..)` does), to use in an array chain:
+Para ilustrar a composição baseada em `reduce(..)` de outro jeito, considere um redutor que compõe funções da esquerda para a direita (como `pipe(..)` faz), para usar numa cadeia de array:
 
 ```js
 var pipeReducer = (composedFn,fn) => pipe( composedFn, fn );
@@ -438,9 +438,9 @@ fn( 9 );            // 11016  (9 * 3 * 17 * 6 * 4)
 fn( 10 );           // 12240  (10 * 3 * 17 * 6 * 4)
 ```
 
-`pipeReducer(..)` is unfortunately not point-free (see [Chapter 3, "No Points"](ch3.md/#no-points)), but we can't just pass `pipe(..)` as the reducer itself, because it's variadic; the extra arguments (`idx` and `arr`) that `reduce(..)` passes to its reducer function would be problematic.
+`pipeReducer(..)` infelizmente não é point-free (veja [Capítulo 3, "Sem pontos"]ch3.md/#sem-pontos), mas não podemos simplesmente passar `pipe(..)` como o próprio redutor, porque ela é variádica; os argumentos extras (`idx` e `arr`) que `reduce(..)` passa para a função redutora seriam um problema.
 
-Earlier we talked about using `unary(..)` to limit a `mapperFn(..)` or `predicateFn(..)` to just a single argument. It might be handy to have a `binary(..)` that does something similar but limits to two arguments, for a `reducerFn(..)` function:
+Antes falamos de usar `unary(..)` para limitar uma `mapperFn(..)` ou `predicateFn(..)` a um único argumento. Pode ser útil ter um `binary(..)` que faça algo parecido mas limite a dois argumentos, para uma função `reducerFn(..)`:
 
 ```js
 var binary =
@@ -449,7 +449,7 @@ var binary =
             fn( arg1, arg2 );
 ```
 
-Using `binary(..)`, our previous example is a little cleaner:
+Usando `binary(..)`, nosso exemplo anterior fica um pouco mais limpo:
 
 ```js
 var pipeReducer = binary( pipe );
@@ -463,7 +463,7 @@ fn( 9 );            // 11016  (9 * 3 * 17 * 6 * 4)
 fn( 10 );           // 12240  (10 * 3 * 17 * 6 * 4)
 ```
 
-Unlike `map(..)` and `filter(..)` whose order of passing through the array wouldn't actually matter, `reduce(..)` definitely uses left-to-right processing. If you want to reduce right-to-left, JavaScript provides a `reduceRight(..)`, with all other behaviors the same as `reduce(..)`:
+Diferente de `map(..)` e `filter(..)`, cuja ordem de passagem pelo array na verdade não importaria, `reduce(..)` definitivamente processa da esquerda para a direita. Se você quer reduzir da direita para a esquerda, o JavaScript oferece `reduceRight(..)`, com todos os outros comportamentos iguais aos de `reduce(..)`:
 
 ```js
 var hyphenate = (str,char) => `${str}-${char}`;
@@ -477,7 +477,7 @@ var hyphenate = (str,char) => `${str}-${char}`;
 
 <a name="composereduceright"></a>
 
-Where `reduce(..)` works left-to-right and thus acts naturally like `pipe(..)` in composing functions, `reduceRight(..)`'s right-to-left ordering is natural for performing a `compose(..)`-like operation. So, let's revisit [`compose(..)` from Chapter 4](ch4.md/#user-content-composereduce), but implement it using `reduceRight(..)`:
+Onde `reduce(..)` funciona da esquerda para a direita e, portanto, age naturalmente como `pipe(..)` na composição de funções, a ordenação da direita para a esquerda de `reduceRight(..)` é natural para uma operação parecida com `compose(..)`. Então vamos revisitar o [`compose(..)` do Capítulo 4](ch4.md/#user-content-composereduce), mas implementá-lo com `reduceRight(..)`:
 
 ```js
 function compose(...fns) {
@@ -489,11 +489,11 @@ function compose(...fns) {
 }
 ```
 
-Now, we don't need to do `[...fns].reverse()`; we just reduce from the other direction!
+Agora não precisamos fazer `[...fns].reverse()`; é só reduzir na outra direção!
 
-### Map as Reduce
+### Mapeamento como redução
 
-The `map(..)` operation is iterative in its nature, so it can also be represented as a reduction (`reduce(..)`). The trick is to realize that the `initialValue` of `reduce(..)` can be itself an (empty) array, in which case the result of a reduction can be another list!
+A operação `map(..)` é iterativa por natureza, então também pode ser representada como uma redução (`reduce(..)`). O truque é perceber que o `initialValue` de `reduce(..)` pode ser ele próprio um array (vazio), e nesse caso o resultado de uma redução pode ser outra lista!
 
 ```js
 var double = v => v * 2;
@@ -512,13 +512,13 @@ var double = v => v * 2;
 
 <a name="reducecheating"></a>
 
-**Note:** We're cheating with this reducer: using a side effect by allowing `list.push(..)` to mutate the list that was passed in. In general, that's not a good idea, obviously, but since we know the `[]` list is being created and passed in, it's less dangerous. You could be more formal -- yet less performant! -- by creating a new list with the val `concat(..)`d onto the end. We'll come back to [this cheat in Appendix A](apA.md/#user-content-cheating).
+**Nota:** Estamos trapaceando com este redutor: usando um efeito colateral ao deixar `list.push(..)` mutar a lista que foi passada. Em geral isso obviamente não é uma boa ideia, mas como sabemos que a lista `[]` está sendo criada e passada ali, é menos perigoso. Você poderia ser mais formal — e menos performático! — criando uma nova lista com o valor `concat(..)`ado no final. Voltamos a [essa trapaça no Apêndice A](apA.md/#user-content-cheating).
 
-Implementing `map(..)` with `reduce(..)` is not on its surface an obvious step or even an improvement. However, this ability will be a crucial recognition for more advanced techniques like those we'll cover in [Appendix A](apA.md).
+Implementar `map(..)` com `reduce(..)` não é, na superfície, um passo óbvio nem uma melhoria. Mas essa capacidade será um reconhecimento crucial para técnicas mais avançadas, como as que veremos no [Apêndice A](apA.md).
 
-### Filter as Reduce
+### Filtragem como redução
 
-Just as `map(..)` can be done with `reduce(..)`, so can `filter(..)`:
+Assim como `map(..)` pode ser feito com `reduce(..)`, `filter(..)` também:
 
 ```js
 var isOdd = v => v % 2 == 1;
@@ -535,15 +535,15 @@ var isOdd = v => v % 2 == 1;
 // [1,3,5]
 ```
 
-**Note:** More impure reducer cheating here. Instead of `list.push(..)`, we could have done `list.concat(..)` and returned the new list. We'll come back to this [cheat in Appendix A](apA.md/#user-content-cheating).
+**Nota:** Mais trapaça impura de redutor aqui. Em vez de `list.push(..)`, poderíamos ter feito `list.concat(..)` e devolvido a nova lista. Voltamos a [essa trapaça no Apêndice A](apA.md/#user-content-cheating).
 
-## Advanced List Operations
+## Operações em lista avançadas
 
-Now that we feel somewhat comfortable with the foundational list operations `map(..)`, `filter(..)`, and `reduce(..)`, let's look at a few more-sophisticated operations you may find useful in various situations. These are generally utilities you'll find in various FP libraries.
+Agora que estamos razoavelmente confortáveis com as operações fundamentais `map(..)`, `filter(..)` e `reduce(..)`, vamos ver mais algumas operações mais sofisticadas que podem ser úteis em várias situações. Em geral são utilitários que você encontra em diversas bibliotecas de FP.
 
-### Unique
+### Únicos
 
-Filtering a list to include only unique values, based on `indexOf(..)` searching (which uses `===` strict equality comparison):
+Filtrar uma lista para incluir apenas valores únicos, com base na busca por `indexOf(..)` (que usa comparação de igualdade estrita `===`):
 
 ```js
 var unique =
@@ -554,9 +554,9 @@ var unique =
         );
 ```
 
-This technique works by observing that we should only include the first occurrence of an item from `arr` into the new list; when running left-to-right, this will only be true if its `idx` position is the same as the `indexOf(..)` found position.
+Essa técnica funciona observando que devemos incluir apenas a primeira ocorrência de um item de `arr` na nova lista; ao rodar da esquerda para a direita, isso só será verdade se a posição `idx` for igual à posição encontrada por `indexOf(..)`.
 
-Another way to implement `unique(..)` is to run through `arr` and include an item into a new (initially empty) list if that item cannot already be found in the new list. For that processing, we use `reduce(..)`:
+Outro jeito de implementar `unique(..)` é percorrer `arr` e incluir um item numa nova lista (inicialmente vazia) se esse item ainda não estiver nela. Para esse processamento, usamos `reduce(..)`:
 
 ```js
 var unique =
@@ -568,30 +568,30 @@ var unique =
         , [] );
 ```
 
-**Note:** There are many other ways to implement this algorithm using more imperative approaches like loops, and many of them are likely "more efficient" performance-wise. However, the advantage of either of these presented approaches is that they use existing built-in list operations, which makes them easier to chain/compose alongside other list operations. We'll talk more about those concerns later in this chapter.
+**Nota:** Há muitas outras formas de implementar esse algoritmo com abordagens mais imperativas, como laços, e muitas delas provavelmente são "mais eficientes" em desempenho. No entanto, a vantagem de qualquer uma das abordagens apresentadas é usar operações em lista nativas existentes, o que as torna mais fáceis de encadear/compor junto com outras operações em lista. Falamos mais sobre essas preocupações ainda neste capítulo.
 
-`unique(..)` nicely produces a new list with no duplicates:
+`unique(..)` gera uma nova lista sem duplicatas, bonitinho:
 
 ```js
 unique( [1,4,7,1,3,1,7,9,2,6,4,0,5,3] );
 // [1, 4, 7, 3, 9, 2, 6, 0, 5]
 ```
 
-### Flatten
+### Achatar
 
-From time to time, you may have (or produce through some other operations) an array that's not just a flat list of values -- for instance, it might include nested arrays, as shown here:
+De vez em quando você tem (ou produz através de outras operações) um array que não é só uma lista plana de valores — por exemplo, ele pode incluir arrays aninhados, como aqui:
 
 ```js
 [ [1, 2, 3], 4, 5, [6, [7, 8]] ]
 ```
 
-What if you'd like to transform it as follows?
+E se você quisesse transformá-lo assim?
 
 ```js
 [ 1, 2, 3, 4, 5, 6, 7, 8 ]
 ```
 
-The operation we're looking for is typically called `flatten(..)`, and it could be implemented like this using our Swiss Army knife `reduce(..)`:
+A operação que procuramos costuma se chamar `flatten(..)`, e poderia ser implementada assim usando nosso canivete suíço `reduce(..)`:
 
 ```js
 var flatten =
@@ -602,16 +602,16 @@ var flatten =
         , [] );
 ```
 
-**Note:** This implementation choice relies on recursion as we saw in [Chapter 8](ch8.md).
+**Nota:** Essa escolha de implementação depende de recursão, como vimos no [Capítulo 8](ch8.md).
 
-To use `flatten(..)` with an array of arrays (of any nested depth):
+Para usar `flatten(..)` com um array de arrays (de qualquer profundidade aninhada):
 
 ```js
 flatten( [[0,1],2,3,[4,[5,6,7],[8,[9,[10,[11,12],13]]]]] );
 // [0,1,2,3,4,5,6,7,8,9,10,11,12,13]
 ```
 
-You might like to limit the recursive flattening to a certain depth. We can handle this by adding an optional `depth` limit argument to the implementation:
+Talvez você queira limitar o achatamento recursivo a uma certa profundidade. Podemos fazer isso adicionando um argumento opcional `depth` de limite à implementação:
 
 ```js
 var flatten =
@@ -629,7 +629,7 @@ var flatten =
         , [] );
 ```
 
-Illustrating the results with different flattening depths:
+Ilustrando os resultados com diferentes profundidades de achatamento:
 
 ```js
 flatten( [[0,1],2,3,[4,[5,6,7],[8,[9,[10,[11,12],13]]]]], 0 );
@@ -651,9 +651,9 @@ flatten( [[0,1],2,3,[4,[5,6,7],[8,[9,[10,[11,12],13]]]]], 5 );
 // [0,1,2,3,4,5,6,7,8,9,10,11,12,13]
 ```
 
-#### Mapping, Then Flattening
+#### Mapear e depois achatar
 
-One of the most common usages of `flatten(..)` behavior is when you've mapped a list of elements where each transformed value from the original list is now itself a list of values. For example:
+Um dos usos mais comuns do comportamento de `flatten(..)` é quando você mapeou uma lista de elementos em que cada valor transformado da lista original agora é, ele próprio, uma lista de valores. Por exemplo:
 
 ```js
 var firstNames = [
@@ -668,7 +668,7 @@ firstNames
 //   ["Frederick","Fred","Freddy"] ]
 ```
 
-The return value is an array of arrays, which might be more awkward to work with. If we want a single dimension list with all the names, we can then `flatten(..)` that result:
+O valor de retorno é um array de arrays, o que pode ser mais chato de trabalhar. Se queremos uma lista de uma dimensão só com todos os nomes, podemos então aplicar `flatten(..)` nesse resultado:
 
 ```js
 flatten(
@@ -679,9 +679,9 @@ flatten(
 //  "Frederick","Fred","Freddy"]
 ```
 
-Besides being slightly more verbose, the disadvantage of doing the `map(..)` and `flatten(..)` as separate steps is primarily around performance; this approach processes the list twice, and creates an intermediate list that's then thrown away.
+Além de ficar um pouco mais verboso, a desvantagem de fazer o `map(..)` e o `flatten(..)` como passos separados está principalmente no desempenho; essa abordagem processa a lista duas vezes, e cria uma lista intermediária que depois é jogada fora.
 
-FP libraries typically define a `flatMap(..)` (often also called `chain(..)`) that does the mapping-then-flattening combined. For consistency and ease of composition (via currying), the `flatMap(..)` (aka `chain(..)`) utility typically matches the `mapperFn, arr` parameter order that we saw earlier with the standalone `map(..)`, `filter(..)`, and `reduce(..)` utilities:
+Bibliotecas de FP normalmente definem um `flatMap(..)` (muitas vezes também chamado de `chain(..)`) que faz o mapeamento e o achatamento combinados. Por consistência e facilidade de composição (via currying), o utilitário `flatMap(..)` (ou `chain(..)`) normalmente segue a ordem de parâmetros `mapperFn, arr` que vimos antes nos utilitários independentes `map(..)`, `filter(..)` e `reduce(..)`:
 
 ```js
 flatMap( entry => [ entry.name, ...entry.variations ], firstNames );
@@ -689,7 +689,7 @@ flatMap( entry => [ entry.name, ...entry.variations ], firstNames );
 //  "Frederick","Fred","Freddy"]
 ```
 
-The naive implementation of `flatMap(..)` with both steps done separately:
+A implementação ingênua de `flatMap(..)`, com os dois passos feitos separadamente:
 
 <a name="flatmap"></a>
 
@@ -699,9 +699,9 @@ var flatMap =
         flatten( arr.map( mapperFn ), 1 );
 ```
 
-**Note:** We use `1` for the flattening-depth because the typical definition of `flatMap(..)` is that the flattening is shallow on just the first level.
+**Nota:** Usamos `1` para a profundidade de achatamento porque a definição típica de `flatMap(..)` é que o achatamento é raso, só no primeiro nível.
 
-Since this approach still processes the list twice resulting in worse performance, we can combine the operations manually, using `reduce(..)`:
+Como essa abordagem ainda processa a lista duas vezes, com desempenho pior, podemos combinar as operações manualmente, usando `reduce(..)`:
 
 ```js
 var flatMap =
@@ -714,20 +714,20 @@ var flatMap =
         , [] );
 ```
 
-While there's some convenience and performance gained with a `flatMap(..)` utility, there may very well be times when you need other operations like `filter(..)`ing mixed in. If that's the case, doing the `map(..)` and `flatten(..)` separately might still be more appropriate.
+Embora haja alguma conveniência e ganho de desempenho com um utilitário `flatMap(..)`, pode muito bem haver momentos em que você precise de outras operações misturadas, como `filter(..)`. Nesse caso, fazer o `map(..)` e o `flatten(..)` separadamente ainda pode ser mais apropriado.
 
 ### Zip
 
-So far, the list operations we've examined have operated on a single list. But some cases will need to process multiple lists. One well-known operation alternates selection of values from each of two input lists into sub-lists, called `zip(..)`:
+Até agora, as operações em lista que examinamos operaram sobre uma única lista. Mas alguns casos precisam processar múltiplas listas. Uma operação bem conhecida alterna a seleção de valores de cada uma de duas listas de entrada em sublistas, chamada `zip(..)`:
 
 ```js
 zip( [1,3,5,7,9], [2,4,6,8,10] );
 // [ [1,2], [3,4], [5,6], [7,8], [9,10] ]
 ```
 
-Values `1` and `2` were selected into the sub-list `[1,2]`, then `3` and `4` into `[3,4]`, and so on. The definition of `zip(..)` requires a value from each of the two lists. If the two lists are of different lengths, the selection of values will continue until the shorter list has been exhausted, with the extra values in the other list ignored.
+Os valores `1` e `2` foram selecionados para a sublista `[1,2]`, depois `3` e `4` para `[3,4]`, e assim por diante. A definição de `zip(..)` exige um valor de cada uma das duas listas. Se as duas listas tiverem tamanhos diferentes, a seleção de valores continua até a lista mais curta se esgotar, com os valores extras da outra lista sendo ignorados.
 
-An implementation of `zip(..)`:
+Uma implementação de `zip(..)`:
 
 ```js
 function zip(arr1,arr2) {
@@ -743,20 +743,20 @@ function zip(arr1,arr2) {
 }
 ```
 
-The `[...arr1]` and `[...arr2]` copies ensure `zip(..)` is pure by not causing side effects on the received array references.
+As cópias `[...arr1]` e `[...arr2]` garantem que `zip(..)` seja pura, não causando efeitos colaterais nas referências de array recebidas.
 
-**Note:** There are some decidedly un-FP things going on in this implementation. There's an imperative `while`-loop and mutations of lists with both `shift()` and `push(..)`. Earlier in the book, I asserted that it's reasonable for pure functions to use impure behavior inside them (usually for performance), as long as the effects are fully self-contained. This implementation is safely pure.
+**Nota:** Tem algumas coisas decididamente não-FP acontecendo nesta implementação. Tem um laço `while` imperativo e mutações de listas com `shift()` e `push(..)`. Mais cedo no livro, afirmei que é razoável que funções puras usem comportamento impuro por dentro (geralmente por desempenho), desde que os efeitos sejam totalmente autocontidos. Esta implementação é seguramente pura.
 
-### Merge
+### Mesclar
 
-Merging two lists by interleaving values from each source looks like this:
+Mesclar duas listas intercalando valores de cada fonte fica assim:
 
 ```js
 mergeLists( [1,3,5,7,9], [2,4,6,8,10] );
 // [1,2,3,4,5,6,7,8,9,10]
 ```
 
-It may not be obvious, but this result seems similar to what we get if we compose `flatten(..)` and `zip(..)`:
+Pode não ser óbvio, mas esse resultado parece similar ao que obtemos se compusermos `flatten(..)` e `zip(..)`:
 
 ```js
 zip( [1,3,5,7,9], [2,4,6,8,10] );
@@ -770,9 +770,9 @@ flatten( zip( [1,3,5,7,9], [2,4,6,8,10] ) );
 // [1,2,3,4,5,6,7,8,9,10]
 ```
 
-However, recall that `zip(..)` only selects values until the shorter of two lists is exhausted, ignoring the leftover values; merging two lists would most naturally retain those extra values. Also, `flatten(..)` works recursively on nested lists, but you might expect list-merging to only work shallowly, keeping nested lists.
+No entanto, lembre que `zip(..)` só seleciona valores até a mais curta das duas listas se esgotar, ignorando os valores restantes; mesclar duas listas naturalmente reteria esses valores extras. Além disso, `flatten(..)` funciona recursivamente em listas aninhadas, mas você talvez esperasse que a mesclagem de listas funcionasse só superficialmente, mantendo as listas aninhadas.
 
-So, let's define a `mergeLists(..)` that works more like we'd expect:
+Então vamos definir um `mergeLists(..)` que funciona mais como esperaríamos:
 
 ```js
 function mergeLists(arr1,arr2) {
@@ -793,9 +793,9 @@ function mergeLists(arr1,arr2) {
 }
 ```
 
-**Note:** Various FP libraries don't define a `mergeLists(..)` but instead define a `merge(..)` that merges properties of two objects; the results of such a `merge(..)` will differ from our `mergeLists(..)`.
+**Nota:** Várias bibliotecas de FP não definem um `mergeLists(..)`, mas sim um `merge(..)` que mescla propriedades de dois objetos; os resultados de um `merge(..)` assim serão diferentes do nosso `mergeLists(..)`.
 
-Alternatively, here are a couple of options to implement the list merging as a reducer:
+Alternativamente, aqui vão duas opções para implementar a mesclagem de listas como um redutor:
 
 ```js
 // via @rwaldron
@@ -812,7 +812,7 @@ var mergeReducer =
             .concat( v, merged.slice( idx * 2 ) );
 ```
 
-And using a `mergeReducer(..)`:
+E usando um `mergeReducer(..)`:
 
 ```js
 [1,3,5,7,9]
@@ -820,13 +820,13 @@ And using a `mergeReducer(..)`:
 // [1,2,3,4,5,6,7,8,9,10]
 ```
 
-**Tip:** We'll use the `mergeReducer(..)` trick later in the chapter.
+**Dica:** Vamos usar o truque do `mergeReducer(..)` mais adiante no capítulo.
 
-## Method vs. Standalone
+## Método vs. utilitário independente
 
-A common source of frustration for FPers in JavaScript is unifying their strategy for working with utilities when some of them are provided as standalone functions (think about the various FP utilities we've derived in previous chapters) and others are methods of the array prototype (like the ones we've seen in this chapter).
+Uma fonte comum de frustração para quem faz FP em JavaScript é unificar a estratégia de trabalho com utilitários quando alguns deles são fornecidos como funções independentes (pense nos vários utilitários de FP que derivamos nos capítulos anteriores) e outros são métodos do protótipo de array (como os que vimos neste capítulo).
 
-The pain of this problem becomes more evident when you consider combining multiple operations:
+A dor desse problema fica mais evidente quando você considera combinar várias operações:
 
 ```js
 [1,2,3,4,5]
@@ -846,15 +846,15 @@ reduce(
 );                                  // 18
 ```
 
-Both API styles accomplish the same task, but they have very different ergonomics. Many FPers will prefer the latter to the former, but the former is unquestionably more common in JavaScript. One thing specifically that's disliked about the latter is the nesting of the calls. The preference for the method chain style -- typically called a fluent API style, as in jQuery and other tools -- is that it's compact/concise and it reads in declarative top-down order.
+Os dois estilos de API realizam a mesma tarefa, mas têm ergonomias bem diferentes. Muitos praticantes de FP preferem o segundo ao primeiro, mas o primeiro é inegavelmente mais comum em JavaScript. Uma coisa especificamente de que não gostam no segundo é o aninhamento das chamadas. A preferência pelo estilo de cadeia de métodos — normalmente chamado de estilo de API fluente, como no jQuery e outras ferramentas — é que ele é compacto/conciso e lê em ordem declarativa de cima para baixo.
 
-The visual order for that manual composition of the standalone style is neither strictly left-to-right (top-to-bottom) nor right-to-left (bottom-to-top); it's inner-to-outer, which harms the readability.
+A ordem visual dessa composição manual no estilo independente não é estritamente da esquerda para a direita (de cima para baixo) nem da direita para a esquerda (de baixo para cima); é de dentro para fora, o que prejudica a legibilidade.
 
-Automatic composition normalizes the reading order as right-to-left (bottom-to-top) for both styles. So, to explore the implications of the style differences, let's examine composition specifically; it seems like it should be straightforward, but it's a little awkward in both cases.
+A composição automática normaliza a ordem de leitura como da direita para a esquerda (de baixo para cima) nos dois estilos. Então, para explorar as implicações das diferenças de estilo, vamos examinar a composição especificamente; parece que deveria ser direto, mas é um pouco esquisito nos dois casos.
 
-### Composing Method Chains
+### Compondo cadeias de métodos
 
-The array methods receive the implicit `this` argument, so despite their appearance, they can't be treated as unary; that makes composition more awkward. To cope, we'll first need a `this`-aware version of `partial(..)`:
+Os métodos de array recebem o argumento implícito `this`, então, apesar da aparência, não podem ser tratados como unários; isso torna a composição mais esquisita. Para lidar com isso, primeiro precisamos de uma versão de `partial(..)` ciente de `this`:
 
 ```js
 var partialThis =
@@ -865,7 +865,7 @@ var partialThis =
         };
 ```
 
-We'll also need a version of `compose(..)` that calls each of the partially applied methods in the context of the chain -- the input value it's being "passed" (via implicit `this`) from the previous step:
+Também vamos precisar de uma versão de `compose(..)` que chame cada um dos métodos parcialmente aplicados no contexto da cadeia — o valor de entrada que está sendo "passado" (via `this` implícito) pelo passo anterior:
 
 ```js
 var composeChainedMethods =
@@ -878,7 +878,7 @@ var composeChainedMethods =
             );
 ```
 
-And using these two `this`-aware utilities together:
+E usando esses dois utilitários cientes de `this` juntos:
 
 ```js
 composeChainedMethods(
@@ -889,11 +889,11 @@ composeChainedMethods(
 ( [1,2,3,4,5] );                    // 18
 ```
 
-**Note:** The three `Array.prototype.XXX`-style references are grabbing references to the built-in `Array.prototype.*` methods so that we can reuse them with our own arrays.
+**Nota:** As três referências no estilo `Array.prototype.XXX` estão pegando referências aos métodos nativos `Array.prototype.*` para que possamos reutilizá-los com nossos próprios arrays.
 
-### Composing Standalone Utilities
+### Compondo utilitários independentes
 
-Standalone `compose(..)`-style composition of these utilities doesn't need all the `this` contortions, which is its most favorable argument. For example, we could define standalones as:
+A composição no estilo `compose(..)` independente desses utilitários não precisa de todas as contorções de `this`, o que é seu argumento mais favorável. Por exemplo, poderíamos definir os independentes assim:
 
 ```js
 var filter = (arr,predicateFn) => arr.filter( predicateFn );
@@ -904,7 +904,7 @@ var reduce = (arr,reducerFn,initialValue) =>
     arr.reduce( reducerFn, initialValue );
 ```
 
-But this particular standalone approach, with the `arr` as the first parameter, suffers from its own awkwardness; the cascading array context is the first argument rather than the last, so we have to use right-partial application to compose them:
+Mas essa abordagem independente em particular, com o `arr` como primeiro parâmetro, sofre da própria esquisitice; o contexto de array em cascata é o primeiro argumento em vez do último, então temos que usar aplicação parcial pela direita para compô-los:
 
 ```js
 compose(
@@ -915,7 +915,7 @@ compose(
 ( [1,2,3,4,5] );                    // 18
 ```
 
-That's why FP libraries typically define `filter(..)`, `map(..)`, and `reduce(..)` to instead receive the array last, not first. They also typically automatically curry the utilities:
+É por isso que bibliotecas de FP normalmente definem `filter(..)`, `map(..)` e `reduce(..)` para receberem o array por último, e não primeiro. Elas também costumam currificar os utilitários automaticamente:
 
 ```js
 var filter = curry(
@@ -934,7 +934,7 @@ var reduce = curry(
 );
 ```
 
-Working with the utilities defined in this way, the composition flow is a bit nicer:
+Trabalhando com os utilitários definidos desse jeito, o fluxo de composição fica um pouco mais agradável:
 
 ```js
 compose(
@@ -945,11 +945,11 @@ compose(
 ( [1,2,3,4,5] );                    // 18
 ```
 
-The cleanliness of this approach is in part why FPers prefer the standalone utility style instead of instance methods. But your mileage may vary.
+A limpeza dessa abordagem é em parte o motivo pelo qual praticantes de FP preferem o estilo de utilitário independente em vez de métodos de instância. Mas sua experiência pode variar.
 
-### Adapting Methods to Standalones
+### Adaptando métodos para uso independente
 
-In the previous definition of `filter(..)`/`map(..)`/`reduce(..)`, you might have spotted the common pattern across all three: they all dispatch to the corresponding native array method. So, can we generate these standalone adaptations with a utility? Yes! Let's make a utility called `unboundMethod(..)` to do just that:
+Na definição anterior de `filter(..)`/`map(..)`/`reduce(..)`, você talvez tenha notado o padrão comum aos três: todos despacham para o método de array nativo correspondente. Então, podemos gerar essas adaptações independentes com um utilitário? Sim! Vamos criar um utilitário chamado `unboundMethod(..)` para fazer exatamente isso:
 
 ```js
 var unboundMethod =
@@ -963,7 +963,7 @@ var unboundMethod =
         );
 ```
 
-And to use this utility:
+E para usar esse utilitário:
 
 ```js
 var filter = unboundMethod( "filter", 2 );
@@ -978,18 +978,18 @@ compose(
 ( [1,2,3,4,5] );                    // 18
 ```
 
-**Note:** `unboundMethod(..)` is called `invoker(..)` in Ramda.
+**Nota:** `unboundMethod(..)` se chama `invoker(..)` no Ramda.
 
-### Adapting Standalones to Methods
+### Adaptando utilitários independentes para métodos
 
-If you prefer to work with only array methods (fluent chain style), you have two choices. You can:
+Se você prefere trabalhar só com métodos de array (estilo de cadeia fluente), tem duas escolhas. Você pode:
 
-1. Extend the built-in `Array.prototype` with additional methods.
-2. Adapt a standalone utility to work as a reducer function and pass it to the `reduce(..)` instance method.
+1. Estender o `Array.prototype` nativo com métodos adicionais.
+2. Adaptar um utilitário independente para funcionar como função redutora e passá-lo ao método de instância `reduce(..)`.
 
-**Don't do (1).** It's never a good idea to extend built-in natives like `Array.prototype` -- unless you define a subclass of `Array`, but that's beyond our discussion scope here. In an effort to discourage bad practices, we won't go any further into this approach.
+**Não faça (1).** Nunca é uma boa ideia estender nativos embutidos como `Array.prototype` — a menos que você defina uma subclasse de `Array`, mas isso está além do escopo da nossa discussão aqui. Na tentativa de desencorajar más práticas, não vamos mais longe nessa abordagem.
 
-Let's **focus on (2)** instead. To illustrate this point, we'll convert the recursive `flatten(..)` standalone utility from earlier:
+Vamos **focar em (2)**. Para ilustrar esse ponto, vamos converter o utilitário independente recursivo `flatten(..)` de antes:
 
 ```js
 var flatten =
@@ -1002,7 +1002,7 @@ var flatten =
         , [] );
 ```
 
-Let's pull out the inner `reducer(..)` function as the standalone utility (and adapt it to work without the outer `flatten(..)`):
+Vamos extrair a função interna `reducer(..)` como utilitário independente (e adaptá-la para funcionar sem o `flatten(..)` externo):
 
 ```js
 // intentionally a function to allow recursion by name
@@ -1015,7 +1015,7 @@ function flattenReducer(list,v) {
 }
 ```
 
-Now, we can use this utility in an array method chain via `reduce(..)`:
+Agora podemos usar esse utilitário numa cadeia de métodos de array via `reduce(..)`:
 
 ```js
 [ [1, 2, 3], 4, 5, [6, [7, 8]] ]
@@ -1023,11 +1023,11 @@ Now, we can use this utility in an array method chain via `reduce(..)`:
 // ..
 ```
 
-## Looking for Lists
+## Procurando listas
 
-So far, most of the examples have been rather trivial, based on simple lists of numbers or strings. Let's now talk about where list operations can start to shine: modeling an imperative series of statements declaratively.
+Até agora, a maioria dos exemplos foi bem trivial, baseada em listas simples de números ou strings. Vamos falar agora de onde as operações em lista começam a brilhar: modelar uma série imperativa de instruções de forma declarativa.
 
-Consider this base example:
+Considere este exemplo base:
 
 ```js
 var getSessionId = partial( prop, "sessId" );
@@ -1043,9 +1043,9 @@ if (userId != null) orders = lookupOrders( userId );
 if (orders != null) processOrders( orders );
 ```
 
-First, let's observe that the five variable declarations and the running series of `if` conditionals guarding the function calls are effectively one big composition of these six calls `getCurrentSession()`, `getSessionId(..)`, `lookupUser(..)`, `getUserId(..)`, `lookupOrders(..)`, and `processOrders(..)`. Ideally, we'd like to get rid of all these variable declarations and imperative conditionals.
+Primeiro, observe que as cinco declarações de variáveis e a série de condicionais `if` guardando as chamadas de função são efetivamente uma grande composição dessas seis chamadas `getCurrentSession()`, `getSessionId(..)`, `lookupUser(..)`, `getUserId(..)`, `lookupOrders(..)` e `processOrders(..)`. Idealmente, gostaríamos de nos livrar de todas essas declarações de variáveis e condicionais imperativas.
 
-Unfortunately, the `compose(..)`/`pipe(..)` utilities we explored in [Chapter 4](ch4.md) don't by themselves offer a convenient way to express the `!= null` conditionals in the composition. Let's define a utility to help:
+Infelizmente, os utilitários `compose(..)`/`pipe(..)` que exploramos no [Capítulo 4](ch4.md) não oferecem por si só um jeito conveniente de expressar as condicionais `!= null` na composição. Vamos definir um utilitário para ajudar:
 
 ```js
 var guard =
@@ -1054,14 +1054,14 @@ var guard =
             arg != null ? fn( arg ) : arg;
 ```
 
-This `guard(..)` utility lets us map the five conditional-guarded functions:
+Esse utilitário `guard(..)` nos permite mapear as cinco funções guardadas por condicional:
 
 ```js
 [ getSessionId, lookupUser, getUserId, lookupOrders, processOrders ]
 .map( guard )
 ```
 
-The result of this mapping is an array of functions that are ready to compose (actually, pipe, in this listed order). We could spread this array to `pipe(..)`, but because we're already doing list operations, let's do it with a `reduce(..)`, using the session value from `getCurrentSession()` as the initial value:
+O resultado desse mapeamento é um array de funções prontas para compor (na verdade, para pipe, nessa ordem listada). Poderíamos espalhar esse array em `pipe(..)`, mas como já estamos fazendo operações em lista, vamos fazer com um `reduce(..)`, usando o valor de sessão de `getCurrentSession()` como valor inicial:
 
 ```js
 .reduce(
@@ -1070,15 +1070,15 @@ The result of this mapping is an array of functions that are ready to compose (a
 )
 ```
 
-Next, let's observe that `getSessionId(..)` and `getUserId(..)` can be expressed as a mapping from the respective values `"sessId"` and `"uId"`:
+A seguir, observe que `getSessionId(..)` e `getUserId(..)` podem ser expressas como um mapeamento dos respectivos valores `"sessId"` e `"uId"`:
 
 ```js
 [ "sessId", "uId" ].map( propName => partial( prop, propName ) )
 ```
 
-But to use these, we'll need to interleave them with the other three functions (`lookupUser(..)`, `lookupOrders(..)`, and `processOrders(..)`) to get the array of five functions to guard/compose as discussed before.
+Mas para usá-las, vamos precisar intercalá-las com as outras três funções (`lookupUser(..)`, `lookupOrders(..)` e `processOrders(..)`) para obter o array de cinco funções a guardar/compor como discutido antes.
 
-To do the interleaving, we can model this as list merging. Recall `mergeReducer(..)` from earlier in the chapter:
+Para fazer a intercalação, podemos modelar isso como mesclagem de listas. Lembre do `mergeReducer(..)` de antes neste capítulo:
 
 ```js
 var mergeReducer =
@@ -1086,19 +1086,19 @@ var mergeReducer =
         (merged.splice( idx * 2, 0, v ), merged);
 ```
 
-We can use `reduce(..)` (our Swiss Army knife, remember!?) to "insert" `lookupUser(..)` in the array between the generated functions `getSessionId(..)` and `getUserId(..)`, by merging two lists:
+Podemos usar `reduce(..)` (nosso canivete suíço, lembra!?) para "inserir" `lookupUser(..)` no array entre as funções geradas `getSessionId(..)` e `getUserId(..)`, mesclando duas listas:
 
 ```js
 .reduce( mergeReducer, [ lookupUser ] )
 ```
 
-Then we'll concatenate `lookupOrders(..)` and `processOrders(..)` onto the end of the running functions array:
+Depois concatenamos `lookupOrders(..)` e `processOrders(..)` no fim do array de funções em construção:
 
 ```js
 .concat( lookupOrders, processOrders )
 ```
 
-To review, the generated list of five functions is expressed as:
+Recapitulando, a lista gerada de cinco funções é expressa como:
 
 ```js
 [ "sessId", "uId" ].map( propName => partial( prop, propName ) )
@@ -1106,7 +1106,7 @@ To review, the generated list of five functions is expressed as:
 .concat( lookupOrders, processOrders )
 ```
 
-Finally, to put it all together, take this list of functions and tack on the guarding and composition from earlier:
+Por fim, para juntar tudo, pegue essa lista de funções e acrescente a guarda e a composição de antes:
 
 ```js
 [ "sessId", "uId" ].map( propName => partial( prop, propName ) )
@@ -1119,17 +1119,17 @@ Finally, to put it all together, take this list of functions and tack on the gua
 );
 ```
 
-Gone are all the imperative variable declarations and conditionals, and in their place we have clean and declarative list operations chained together.
+Foram-se todas as declarações imperativas de variáveis e condicionais, e no lugar delas temos operações em lista limpas e declarativas encadeadas.
 
-I know this version is likely harder for most readers to understand right now than the original. Don't worry, that's natural. The original imperative form is one you're probably much more familiar with.
+Sei que essa versão provavelmente é mais difícil de entender para a maioria dos leitores agora do que a original. Não se preocupe, isso é natural. A forma imperativa original é uma com a qual você provavelmente está muito mais familiarizado.
 
-Part of your evolution to become a functional programmer is to develop a recognition of FP patterns such as list operations, and that takes lots of exposure and practice. Over time, these will jump out of the code more readily as your sense of code readability shifts to declarative style.
+Parte da sua evolução para se tornar um programador funcional é desenvolver o reconhecimento de padrões de FP como as operações em lista, e isso exige muita exposição e prática. Com o tempo, eles vão saltar do código mais facilmente, à medida que seu senso de legibilidade for se deslocando para o estilo declarativo.
 
-Before we move on from this topic, let's take a reality check: the example here is heavily contrived. Not all code segments will be straightforwardly modeled as list operations. The pragmatic take-away is to develop the instinct to look for these opportunities, but not get too hung up on code acrobatics; some improvement is better than none. Always step back and ask if you're **improving or harming** code readability.
+Antes de sairmos desse assunto, vamos fazer um teste de realidade: o exemplo aqui é muito forçado. Nem todo trecho de código será modelado de forma direta como operações em lista. A lição pragmática é desenvolver o instinto de procurar essas oportunidades, mas não se enroscar demais em acrobacias de código; alguma melhoria é melhor que nenhuma. Sempre dê um passo atrás e pergunte se você está **melhorando ou prejudicando** a legibilidade do código.
 
-## Fusion
+## Fusão
 
-As FP list operations permeate the way you think about code, you'll very likely start recognizing chains of combined behavior, like:
+À medida que as operações em lista de FP permeiam o seu jeito de pensar código, é bem provável que você comece a reconhecer cadeias de comportamento combinado, como:
 
 ```js
 ..
@@ -1138,7 +1138,7 @@ As FP list operations permeate the way you think about code, you'll very likely 
 .reduce(..);
 ```
 
-And more often than not, you're also probably going to end up with chains with multiple adjacent instances of each operation, like:
+E, mais frequentemente do que não, você também vai acabar com cadeias com múltiplas instâncias adjacentes de cada operação, tipo:
 
 ```js
 someList
@@ -1150,9 +1150,9 @@ someList
 .reduce(..);
 ```
 
-The good news is the chain-style is declarative and it's easy to read the specific steps that will happen, in order. The downside is that each of these operations loops over the entire list, meaning performance can suffer unnecessarily, especially if the list is longer.
+A boa notícia é que o estilo de cadeia é declarativo e é fácil ler os passos específicos que vão acontecer, em ordem. O lado ruim é que cada uma dessas operações percorre a lista inteira, o que significa que o desempenho pode sofrer desnecessariamente, especialmente se a lista for maior.
 
-With the alternative standalone style, you might see code like this:
+Com o estilo independente alternativo, você talvez veja um código assim:
 
 ```js
 map(
@@ -1164,11 +1164,11 @@ map(
 );
 ```
 
-With this style, the operations are listed from bottom-to-top, and we still loop over the list three times.
+Nesse estilo, as operações são listadas de baixo para cima, e ainda percorremos a lista três vezes.
 
-Fusion deals with combining adjacent operators to reduce the number of times the list is iterated over. We'll focus here on collapsing adjacent `map(..)`s as it's the most straightforward to explain.
+Fusão trata de combinar operadores adjacentes para reduzir o número de vezes que a lista é iterada. Vamos focar aqui em colapsar `map(..)`s adjacentes, porque é o mais direto de explicar.
 
-Imagine this scenario:
+Imagine este cenário:
 
 ```js
 var removeInvalidChars = str => str.replace( /[^\w]*/g, "" );
@@ -1193,9 +1193,9 @@ words
 // ["MR","JONES","ISNT","RESPONS...","FOR","THIS","DISASTER"]
 ```
 
-Think about each value that goes through this flow of transformations. The first value in the `words` list starts out as `"Mr."`, becomes `"Mr"`, then `"MR"`, and then passes through `elide(..)` unchanged. Another piece of data flows: `"responsible"` -> `"responsible"` -> `"RESPONSIBLE"` -> `"RESPONS..."`.
+Pense em cada valor que passa por esse fluxo de transformações. O primeiro valor da lista `words` começa como `"Mr."`, vira `"Mr"`, depois `"MR"`, e então passa por `elide(..)` sem mudança. Outro dado flui: `"responsible"` -> `"responsible"` -> `"RESPONSIBLE"` -> `"RESPONS..."`.
 
-In other words, you could think of these data transformations like this:
+Em outras palavras, você poderia pensar nessas transformações de dados assim:
 
 ```js
 elide( upper( removeInvalidChars( "Mr." ) ) );
@@ -1205,7 +1205,7 @@ elide( upper( removeInvalidChars( "responsible" ) ) );
 // "RESPONS..."
 ```
 
-Did you catch the point? We can express the three separate steps of the adjacent `map(..)` calls as a composition of the transformers, since they are all unary functions and each returns the value that's suitable as input to the next. We can fuse the mapper functions using `compose(..)`, and then pass the composed function to a single `map(..)` call:
+Pegou o ponto? Podemos expressar os três passos separados das chamadas `map(..)` adjacentes como uma composição das transformadoras, já que todas são funções unárias e cada uma devolve o valor adequado como entrada para a próxima. Podemos fundir as funções de mapeamento usando `compose(..)`, e então passar a função composta para uma única chamada `map(..)`:
 
 ```js
 words
@@ -1215,7 +1215,7 @@ words
 // ["MR","JONES","ISNT","RESPONS...","FOR","THIS","DISASTER"]
 ```
 
-This is another case where `pipe(..)` can be a more convenient form of composition, for its ordering readability:
+Esse é outro caso em que `pipe(..)` pode ser uma forma mais conveniente de composição, pela legibilidade da ordem:
 
 ```js
 words
@@ -1225,34 +1225,34 @@ words
 // ["MR","JONES","ISNT","RESPONS...","FOR","THIS","DISASTER"]
 ```
 
-What about fusing two or more `filter(..)` predicate functions? Typically treated as unary functions, they seem suitable for composition. But the wrinkle is they each return a different kind of value (`boolean`) than the next one would want as input. Fusing adjacent `reduce(..)` calls is also possible, but reducers are not unary so that's a bit more challenging; we need more sophisticated tricks to pull this kind of fusion off. We'll cover these advanced techniques in [Appendix A](apA.md).
+E quanto a fundir duas ou mais funções predicado de `filter(..)`? Tipicamente tratadas como funções unárias, elas parecem adequadas para composição. Mas o detalhe é que cada uma devolve um tipo de valor (`boolean`) diferente do que a próxima gostaria como entrada. Fundir chamadas `reduce(..)` adjacentes também é possível, mas redutores não são unários, então isso é um pouco mais desafiador; precisamos de truques mais sofisticados para conseguir esse tipo de fusão. Vamos cobrir essas técnicas avançadas no [Apêndice A](apA.md).
 
-## Beyond Lists
+## Além das listas
 
-So far we've been discussing operations in the context of the list (array) data structure; it's by far the most common scenario where you'll encounter them. But in a more general sense, these operations can be performed against any collection of values.
+Até agora estivemos discutindo operações no contexto da estrutura de dados lista (array); é de longe o cenário mais comum em que você as encontra. Mas, num sentido mais geral, essas operações podem ser feitas em qualquer coleção de valores.
 
-Just as we said earlier that array's `map(..)` adapts a single-value operation to all its values, any data structure can provide a `map(..)` operation to do the same. Likewise, it can implement `filter(..)`, `reduce(..)`, or any other operation that makes sense for working with the data structure's values.
+Assim como dissemos antes que o `map(..)` de array adapta uma operação de valor único para todos os seus valores, qualquer estrutura de dados pode fornecer uma operação `map(..)` para fazer o mesmo. Da mesma forma, ela pode implementar `filter(..)`, `reduce(..)` ou qualquer outra operação que faça sentido para trabalhar com os valores da estrutura.
 
-The important part to maintain in the spirit of FP is that these operators must behave according to value immutability, meaning that they must return a new data structure rather than mutating the existing one.
+A parte importante a manter, no espírito de FP, é que esses operadores devem se comportar de acordo com a imutabilidade de valor, ou seja, devem devolver uma nova estrutura de dados em vez de mutar a existente.
 
 <img src="images/fig7.png" align="left" width="20%" hspace="20" vspace="20">
 
-Let's illustrate with a well-known data structure: the binary tree. A binary tree is a node (just an object!) that has at most two references to other nodes (themselves binary trees), typically referred to as *left* and *right* child trees. Each node in the tree holds one value of the overall data structure.
+Vamos ilustrar com uma estrutura de dados bem conhecida: a árvore binária. Uma árvore binária é um nó (só um objeto!) que tem no máximo duas referências a outros nós (que também são árvores binárias), normalmente chamadas de árvores filhas *esquerda* e *direita*. Cada nó da árvore guarda um valor da estrutura de dados como um todo.
 
-For ease of illustration, we'll make our binary tree a binary search tree (BST). However, the operations we'll identify work the same for any regular non-BST binary tree.
+Para facilitar a ilustração, vamos fazer da nossa árvore binária uma árvore binária de busca (BST). Mas as operações que vamos identificar funcionam igual para qualquer árvore binária comum que não seja BST.
 
-**Note:** A binary search tree is a general binary tree with a special constraint on the relationship of values in the tree to each other. Each value of nodes on the left side of a tree is less than the value of the node at the root of that tree, which in turn is less than each value of nodes in the right side of the tree. The notion of "less than" is relative to the kind of data stored; it can be numerical for numbers, lexicographic for strings, and so on. BSTs by definition must remain balanced, which makes searching for a value in the tree more efficient, using a recursive binary search algorithm.
+**Nota:** Uma árvore binária de busca é uma árvore binária geral com uma restrição especial sobre a relação dos valores da árvore entre si. Cada valor dos nós do lado esquerdo de uma árvore é menor que o valor do nó na raiz dessa árvore, que por sua vez é menor que cada valor dos nós do lado direito da árvore. A noção de "menor que" é relativa ao tipo de dado guardado; pode ser numérica para números, lexicográfica para strings, e assim por diante. BSTs por definição precisam permanecer balanceadas, o que torna a busca por um valor na árvore mais eficiente, usando um algoritmo recursivo de busca binária.
 
-To make a binary tree node object, let's use this factory function:
+Para criar um objeto de nó de árvore binária, vamos usar esta função fábrica:
 
 ```js
 var BinaryTree =
     (value,parent,left,right) => ({ value, parent, left, right });
 ```
 
-For convenience, we make each node store the `left` and `right` child trees as well as a reference to its own `parent` node.
+Por conveniência, fazemos cada nó guardar as árvores filhas `left` e `right`, além de uma referência ao seu próprio nó `parent`.
 
-Let's now define a BST of names of common produce (fruits, vegetables):
+Vamos agora definir uma BST de nomes de produtos agrícolas comuns (frutas, legumes):
 
 ```js
 var banana = BinaryTree( "banana" );
@@ -1265,17 +1265,17 @@ var cucumber = cherry.right = BinaryTree( "cucumber", cherry );
 var grape = cucumber.right = BinaryTree( "grape", cucumber );
 ```
 
-In this particular tree structure, `banana` is the root node; this tree could have been set up with nodes in different locations, but still had a BST with the same traversal.
+Nessa estrutura de árvore específica, `banana` é o nó raiz; essa árvore poderia ter sido montada com nós em posições diferentes, mas ainda seria uma BST com a mesma travessia.
 
-Our tree looks like:
+Nossa árvore fica assim:
 
 <p align="center">
     <img src="images/fig8.png" width="60%">
 </p>
 
-There are multiple ways to traverse a binary tree to process its values. If it's a BST (ours is!) and we do an *in-order* traversal -- always visit the left child tree first, then the node itself, then the right child tree -- we'll visit the values in ascending (sorted) order.
+Há várias formas de percorrer uma árvore binária para processar seus valores. Se for uma BST (a nossa é!) e fizermos uma travessia *em ordem* — sempre visitar a árvore filha esquerda primeiro, depois o próprio nó, depois a árvore filha direita —, vamos visitar os valores em ordem crescente (ordenada).
 
-Because you can't just easily `console.log(..)` a binary tree like you can with an array, let's first define a convenience method, mostly to use for printing. `forEach(..)` will visit the nodes of a binary tree in the same manner as an array:
+Como você não consegue simplesmente fazer `console.log(..)` de uma árvore binária como faz com um array, vamos primeiro definir um método de conveniência, mais para usar na impressão. `forEach(..)` vai visitar os nós de uma árvore binária do mesmo jeito que um array:
 
 ```js
 // in-order traversal
@@ -1294,11 +1294,11 @@ BinaryTree.forEach = function forEach(visitFn,node){
 };
 ```
 
-**Note:** Working with binary trees lends itself most naturally to recursive processing. Our `forEach(..)` utility recursively calls itself to process both the left and right child trees. We already discussed recursion in [Chapter 8](ch8.md), where we covered recursion in the chapter on recursion.
+**Nota:** Trabalhar com árvores binárias se presta mais naturalmente a processamento recursivo. Nosso utilitário `forEach(..)` se chama recursivamente para processar as árvores filhas esquerda e direita. Já discutimos recursão no [Capítulo 8](ch8.md), onde cobrimos recursão no capítulo sobre recursão.
 
-Recall `forEach(..)` was described at the beginning of this chapter as only being useful for side effects, which is not very typically desired in FP. In this case, we'll use `forEach(..)` only for the side effect of I/O, so it's perfectly reasonable as a helper.
+Lembre que `forEach(..)` foi descrito no começo deste capítulo como útil apenas para efeitos colaterais, o que não é muito desejado em FP. Neste caso, vamos usar `forEach(..)` só para o efeito colateral de I/O, então é perfeitamente razoável como auxiliar.
 
-Use `forEach(..)` to print out values from the tree:
+Use `forEach(..)` para imprimir os valores da árvore:
 
 ```js
 BinaryTree.forEach( node => console.log( node.value ), banana );
@@ -1309,7 +1309,7 @@ BinaryTree.forEach( node => console.log( node.value ), cherry );
 // cantaloupe cherry cucumber grape
 ```
 
-To operate on our binary tree data structure using FP patterns, let's start by defining a `map(..)`:
+Para operar na nossa estrutura de árvore binária usando padrões de FP, vamos começar definindo um `map(..)`:
 
 ```js
 BinaryTree.map = function map(mapperFn,node){
@@ -1333,9 +1333,9 @@ BinaryTree.map = function map(mapperFn,node){
 };
 ```
 
-You might have assumed we'd `map(..)` only the node `value` properties, but in general we might actually want to map the tree nodes themselves. So, the `mapperFn(..)` is passed the whole node being visited, and it expects to receive a new `BinaryTree(..)` node back, with the transformation applied. If you just return the same node, this operation will mutate your tree and quite possibly cause unexpected results!
+Você talvez tenha assumido que faríamos `map(..)` só nas propriedades `value` dos nós, mas em geral podemos de fato querer mapear os próprios nós da árvore. Então a `mapperFn(..)` recebe o nó inteiro sendo visitado, e espera receber de volta um novo nó `BinaryTree(..)`, com a transformação aplicada. Se você simplesmente devolver o mesmo nó, essa operação vai mutar sua árvore e muito provavelmente causar resultados inesperados!
 
-Let's map our tree to a list of produce with all uppercase names:
+Vamos mapear nossa árvore para uma lista de produtos com todos os nomes em maiúsculas:
 
 ```js
 var BANANA = BinaryTree.map(
@@ -1347,11 +1347,11 @@ BinaryTree.forEach( node => console.log( node.value ), BANANA );
 // APPLE APRICOT AVOCADO BANANA CANTALOUPE CHERRY CUCUMBER GRAPE
 ```
 
-`BANANA` is a different tree (with all different nodes) than `banana`, just like calling `map(..)` on an array returns a new array. Just like arrays of other objects/arrays, if `node.value` itself references some object/array, you'll also need to handle manually copying it in the mapper function if you want deeper immutability.
+`BANANA` é uma árvore diferente (com todos os nós diferentes) de `banana`, assim como chamar `map(..)` num array devolve um novo array. Assim como em arrays de outros objetos/arrays, se `node.value` em si referencia algum objeto/array, você também vai precisar cuidar manualmente de copiá-lo na função de mapeamento se quiser imutabilidade mais profunda.
 
-How about `reduce(..)`? Same basic process: do an in-order traversal of the tree nodes. One usage would be to `reduce(..)` our tree to an array of its values, which would be useful in further adapting other typical list operations. Or we can `reduce(..)` our tree to a string concatenation of all its produce names.
+E o `reduce(..)`? Mesmo processo básico: fazer uma travessia em ordem dos nós da árvore. Um uso seria reduzir nossa árvore a um array dos seus valores, o que seria útil para adaptar outras operações típicas de lista. Ou podemos reduzir nossa árvore a uma concatenação de string com todos os nomes de produtos.
 
-We'll mimic the behavior of the array `reduce(..)`, which makes passing the `initialValue` argument optional. This algorithm is a little trickier, but still manageable:
+Vamos imitar o comportamento do `reduce(..)` de array, que torna o argumento `initialValue` opcional. Esse algoritmo é um pouco mais complicado, mas ainda administrável:
 
 ```js
 BinaryTree.reduce = function reduce(reducerFn,initialValue,node){
@@ -1389,7 +1389,7 @@ BinaryTree.reduce = function reduce(reducerFn,initialValue,node){
 };
 ```
 
-Let's use `reduce(..)` to make our shopping list (an array):
+Vamos usar `reduce(..)` para montar nossa lista de compras (um array):
 
 ```js
 BinaryTree.reduce(
@@ -1401,7 +1401,7 @@ BinaryTree.reduce(
 //   "cherry","cucumber","grape"]
 ```
 
-Finally, let's consider `filter(..)` for our tree. This algorithm is trickiest so far because it effectively (not actually) involves removing nodes from the tree, which requires handling several corner cases. Don't get intimidated by the implementation, though. Just skip over it for now, if you prefer, and focus on how we use it instead.
+Por fim, vamos considerar `filter(..)` para a nossa árvore. Esse algoritmo é o mais complicado até agora porque efetivamente (não de fato) envolve remover nós da árvore, o que exige tratar vários casos de borda. Mas não se intimide com a implementação. Só passe por cima dela por enquanto, se preferir, e foque em como a usamos.
 
 ```js
 BinaryTree.filter = function filter(predicateFn,node){
@@ -1480,9 +1480,9 @@ BinaryTree.filter = function filter(predicateFn,node){
 };
 ```
 
-The majority of this code listing is dedicated to handling the shifting of a node's parent/child references if it's "removed" (filtered out) of the duplicated tree structure.
+A maior parte desta listagem de código é dedicada a tratar o deslocamento das referências de pai/filho de um nó quando ele é "removido" (filtrado para fora) da estrutura de árvore duplicada.
 
-As an example to illustrate using `filter(..)`, let's narrow our produce tree down to only vegetables:
+Como exemplo para ilustrar o uso de `filter(..)`, vamos restringir nossa árvore de produtos só aos legumes:
 
 ```js
 var vegetables = [ "asparagus", "avocado", "broccoli", "carrot",
@@ -1504,20 +1504,20 @@ BinaryTree.reduce(
 // ["avocado","cucumber"]
 ```
 
-**Note:** We aren't making any effort to rebalance a tree after any of the `map`/`reduce`/`filter` operations on BSTs. Technically, this means the results are not themselves binary *search* trees. Most JS values have a reasonable less-than comparison operation (`<`) by which we could rebalance such a tree, but some values (like promises) wouldn't have any such definition. For the sake of keeping this chapter practical in length, we'll punt on handling this complication.
+**Nota:** Não estamos fazendo nenhum esforço para rebalancear uma árvore depois de qualquer uma das operações `map`/`reduce`/`filter` em BSTs. Tecnicamente, isso significa que os resultados não são eles próprios árvores binárias de *busca*. A maioria dos valores de JS tem uma operação razoável de comparação menor-que (`<`) com a qual poderíamos rebalancear essa árvore, mas alguns valores (como promises) não teriam tal definição. Para manter este capítulo com um tamanho prático, vamos deixar essa complicação de lado.
 
-You will likely use most of the list operations from this chapter in the context of simple arrays. But now we've seen that the concepts apply to whatever data structures and operations you might need. That's a powerful expression of how FP can be widely applied to many different application scenarios!
+Você provavelmente vai usar a maioria das operações em lista deste capítulo no contexto de arrays simples. Mas agora vimos que os conceitos se aplicam a quaisquer estruturas de dados e operações de que você precise. Essa é uma expressão poderosa de como FP pode ser amplamente aplicado a muitos cenários diferentes de aplicação!
 
-## Summary
+## Resumo
 
-Three common and powerful list operations we looked at:
+Três operações em lista comuns e poderosas que vimos:
 
-* `map(..)`: Transforms values as it projects them to a new list.
-* `filter(..)`: Selects or excludes values as it projects them to a new list.
-* `reduce(..)`: Combines values in a list to produce some other (usually but not always non-list) value.
+* `map(..)`: Transforma valores enquanto os projeta para uma nova lista.
+* `filter(..)`: Seleciona ou exclui valores enquanto os projeta para uma nova lista.
+* `reduce(..)`: Combina valores de uma lista para produzir algum outro valor (normalmente, mas nem sempre, não-lista).
 
-Other more advanced operations that are useful in processing lists: `unique(..)`, `flatten(..)`, and `merge(..)`.
+Outras operações mais avançadas úteis no processamento de listas: `unique(..)`, `flatten(..)` e `merge(..)`.
 
-Fusion uses function composition to consolidate multiple adjacent `map(..)` calls. This is mostly a performance optimization, but it also improves the declarative nature of your list operations.
+Fusão usa composição de funções para consolidar múltiplas chamadas `map(..)` adjacentes. É principalmente uma otimização de desempenho, mas também melhora a natureza declarativa das suas operações em lista.
 
-Lists are typically visualized as arrays, but can be generalized as any data structure that represents/produces an ordered collection of values. As such, all these "list operations" are actually "data structure operations".
+Listas normalmente são visualizadas como arrays, mas podem ser generalizadas como qualquer estrutura de dados que represente/produza uma coleção ordenada de valores. Assim, todas essas "operações em lista" são na verdade "operações em estrutura de dados".

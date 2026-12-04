@@ -1,57 +1,57 @@
 # Functional-Light JavaScript
-# Appendix B: The Humble Monad
+# Apêndice B: A humilde mônada
 
-Let me just start off this appendix by admitting: I did not know much about what a monad was before starting to write this appendix. And it took a lot of mistakes to get something sensible. If you don't believe me, go look at the commit history of this appendix in the [Github repository for this book](https://github.com/getify/Functional-Light-JS)!
+Vou começar este apêndice admitindo logo de cara: eu não sabia quase nada sobre o que era uma mônada antes de começar a escrever este apêndice. E foram muitos erros até chegar em algo que fizesse sentido. Se você não acredita em mim, dá uma olhada no histórico de commits deste apêndice no [repositório do livro no Github](https://github.com/getify/Functional-Light-JS)!
 
-I am including the topic of monads in the book because it's part of the journey that every developer will encounter while learning FP, just as I have in this book writing.
+Incluí o tema das mônadas neste livro porque ele faz parte da jornada que todo desenvolvedor vai encontrar ao aprender FP — assim como eu encontrei escrevendo este livro.
 
-We're basically ending this book with a brief glimpse at monads, whereas most other FP literature kinda almost starts with monads! I do not encounter in my "Functional-Light" programming much of a need to think explicitly in terms of monads, so that's why this material is more bonus than main core. But that's not to say monads aren't useful or prevalent -- they very much are.
+Estamos basicamente terminando o livro com um vislumbre rápido de mônadas, enquanto quase toda a literatura de FP praticamente começa com elas! Na minha programação "Functional-Light", eu quase nunca sinto necessidade de pensar explicitamente em termos de mônadas, e é por isso que este material é mais um bônus do que parte do núcleo. Mas isso não quer dizer que mônadas não sejam úteis ou pouco comuns — são muito.
 
-There's a bit of a joke around the JavaScript FP world that pretty much everybody has to write their own tutorial or blog post on what a monad is, like the writing of it alone is some rite of passage. Over the years, monads have variously been depicted as burritos, onions, and all sorts of other wacky conceptual abstractions. I hope there's none of that silly business going on here!
+Rola por aí uma piadinha no mundo do FP em JavaScript de que praticamente todo mundo tem que escrever seu próprio tutorial ou post de blog sobre o que é uma mônada, como se só escrever sobre isso já fosse um rito de passagem. Ao longo dos anos, mônadas já foram retratadas como burritos, cebolas e todo tipo de abstração conceitual maluca. Espero que não tenha nada dessa besteira aqui!
 
-> A monad is just a monoid in the category of endofunctors.
+> Uma mônada é só um monoide na categoria dos endofuntores.
 
-We started the preface with this quote, so it seems fitting we come back to it here. But no, we won't be talking about monoids, endofunctors, or category theory. That quote is not only condescending, but totally unhelpful.
+Começamos o prefácio com esta citação, então parece apropriado voltarmos a ela aqui. Mas não, não vamos falar de monoides, endofuntores ou teoria das categorias. Essa citação não é só condescendente, é totalmente inútil.
 
-My only hope for what you get out of this discussion is to not be scared of the term monad or the concept anymore -- I have been, for years! -- and to be able to recognize them when you see them. You might, just maybe, even use them on occasion.
+Minha única esperança sobre o que você vai tirar desta discussão é que você deixe de ter medo do termo mônada e do conceito — eu tive por anos! — e que consiga reconhecê-las quando as vir. Talvez, só talvez, você até use uma de vez em quando.
 
-## Type
+## Tipo
 
-There's a huge area of interest in FP that we've basically stayed entirely away from throughout this book: type theory. I'm not going to get very deep into type theory, because quite frankly I'm not qualified to do so. And you wouldn't appreciate it even if I did.
+Existe uma área gigantesca de interesse em FP da qual basicamente passamos longe o livro inteiro: a teoria dos tipos. Não vou entrar muito fundo em teoria dos tipos, porque, sendo bem sincero, não tenho qualificação para isso. E você não ia aproveitar nem se eu tivesse.
 
-But what I will say is that a monad is basically a value type.
+Mas o que eu vou dizer é que uma mônada é, basicamente, um tipo de valor.
 
-The number `42` has a value type (number!) that brings with it certain characteristics and capabilities that we rely on. The string `"42"` may look very similar, but it has a different purpose in our program.
+O número `42` tem um tipo de valor (number!) que traz consigo certas características e capacidades nas quais confiamos. A string `"42"` pode parecer muito parecida, mas tem um propósito diferente no nosso programa.
 
-In object-oriented programming, when you have a set of data (even a single discrete value) and you have some behavior you want to bundle with it, you create an object/class to represent that "type". Instances are then members of that type. This practice generally goes by the name "data structures".
+Na programação orientada a objetos, quando você tem um conjunto de dados (até um único valor discreto) e tem algum comportamento que quer empacotar junto com ele, você cria um objeto/classe para representar esse "tipo". As instâncias passam a ser membros desse tipo. Essa prática costuma atender pelo nome de "estruturas de dados".
 
-I'm going to use the notion of data structures very loosely here, and assert that we may find it useful in a program to define a set of behaviors and constraints for a certain value, and bundle them together with that value into a single abstraction. That way, as we work with one or more of those kinds of values in our program, their behaviors come along for free and will make working with them more convenient. And by convenient, I mean more declarative and approachable for the reader of your code!
+Vou usar a noção de estrutura de dados de forma bem solta aqui, e afirmar que pode ser útil num programa definir um conjunto de comportamentos e restrições para um certo valor, e empacotar tudo isso junto com o valor numa única abstração. Assim, conforme trabalhamos com um ou mais desses tipos de valor no programa, os comportamentos vêm de graça junto e tornam o trabalho mais conveniente. E por conveniente eu quero dizer mais declarativo e mais acessível para quem lê o seu código!
 
-A monad is a data structure. It's a type. It's a set of behaviors that are specifically designed to make working with a value predictable.
+Uma mônada é uma estrutura de dados. É um tipo. É um conjunto de comportamentos projetados especificamente para tornar previsível o trabalho com um valor.
 
-Recall in [Chapter 9 that we talked about functors](ch9.md/#a-word-functors): a value along with a map-like utility to perform an operation on all its constitute data members. A monad is a functor that includes some additional behavior.
+Lembra que no [Capítulo 9 falamos sobre functors]ch9.md/#uma-palavra-functors: um valor junto com um utilitário parecido com `map` para realizar uma operação em todos os seus membros de dados constituintes. Uma mônada é um functor que inclui um comportamento adicional.
 
-## Loose Interface
+## Interface frouxa
 
-Actually, a monad isn't a single data type, it's really more like a related collection of data types. It's kind of an interface that's implemented differently depending on the needs of different values. Each implementation is a different type of monad.
+Na verdade, uma mônada não é um único tipo de dado; é mais como uma coleção relacionada de tipos de dados. É meio que uma interface implementada de formas diferentes conforme as necessidades de valores diferentes. Cada implementação é um tipo diferente de mônada.
 
-For example, you may read about the "Identity Monad", the "IO Monad", the "Maybe Monad", the "Either Monad", or a variety of others. Each of these has the basic monad behavior defined, but it extends or overrides the interactions according to the use cases for each different type of monad.
+Por exemplo, você pode ler sobre a "Identity Monad", a "IO Monad", a "Maybe Monad", a "Either Monad" ou uma porção de outras. Cada uma delas tem o comportamento básico de mônada definido, mas estende ou sobrescreve as interações de acordo com os casos de uso de cada tipo diferente de mônada.
 
-It's a little more than an interface though, because it's not just the presence of certain API methods that makes an object a monad. There's a certain set of guarantees about the interactions of these methods that is necessary, to be monadic. These well-known invariants are critical to usage of monads improving readability by familiarity; otherwise, it's just an ad hoc data structure that must be fully read to be understood by the reader.
+Mas é um pouco mais que uma interface, porque não é só a presença de certos métodos de API que faz um objeto ser uma mônada. Existe um certo conjunto de garantias sobre a interação desses métodos que é necessário para ser monádico. Essas invariantes bem conhecidas são essenciais para que o uso de mônadas melhore a legibilidade por familiaridade; sem elas, é só uma estrutura de dados ad hoc que precisa ser lida por inteiro para que o leitor a entenda.
 
-As a matter of fact, there's not even just one single unified agreement on the names of these monadic methods, the way a true interface would mandate; a monad is more like a loose interface. Some people call a certain method `bind(..)`, some call it `chain(..)`, some call it `flatMap(..)`, and so on.
+Aliás, nem sequer existe um único acordo unificado sobre os nomes desses métodos monádicos, do jeito que uma interface de verdade exigiria; uma mônada é mais como uma interface frouxa. Tem gente que chama um certo método de `bind(..)`, tem gente que chama de `chain(..)`, tem gente que chama de `flatMap(..)`, e por aí vai.
 
-So a monad is an object data structure with sufficient methods (of practically any name or sort) that at a minimum satisfy the main behavioral requirements of the monad definition. Each kind of monad has a different kind of extension above the minimum. But, because they all have an overlap in behavior, using two different kinds of monads together is still straightforward and predictable.
+Então uma mônada é uma estrutura de dados do tipo objeto, com métodos suficientes (de praticamente qualquer nome ou tipo) que satisfaçam no mínimo os requisitos comportamentais centrais da definição de mônada. Cada tipo de mônada tem um tipo diferente de extensão acima do mínimo. Mas, como todas têm uma sobreposição de comportamento, usar dois tipos diferentes de mônada juntos continua sendo direto e previsível.
 
-It's in that sense that monads are sort of like an interface.
+É nesse sentido que mônadas são meio que uma interface.
 
-## Just a Monad
+## Apenas uma mônada
 
-A basic primitive monad underlying many other monads you will run across is called Just. It's *just* a simple monadic wrapper for any regular (aka, non-empty) value.
+Uma mônada primitiva básica que está por baixo de muitas outras mônadas que você vai encontrar se chama Just. É *só* um embrulho monádico simples para qualquer valor comum (ou seja, não vazio).
 
-Since a monad is a type, you might think we'd define `Just` as a class to be instantiated. That's a valid way of doing it, but it introduces `this`-binding issues in the methods that I don't want to juggle; instead, I'm going to stick with just a simple function approach.
+Como uma mônada é um tipo, você talvez pense que a gente fosse definir `Just` como uma classe a ser instanciada. É uma forma válida de fazer, mas ela introduz problemas de vinculação de `this` nos métodos com os quais eu não quero me preocupar; então vou ficar com uma abordagem de função simples.
 
-Here's a basic implementation:
+Eis uma implementação básica:
 
 ```js
 function Just(val) {
@@ -72,17 +72,17 @@ function Just(val) {
 }
 ```
 
-**Note:** The `inspect(..)` method is included here only for our demonstration purposes. It serves no direct role in the monadic sense.
+**Nota:** O método `inspect(..)` está incluído aqui só para fins de demonstração. Ele não tem papel direto no sentido monádico.
 
-You'll notice that whatever `val` value a `Just(..)` instance holds, it's never changed. All monad methods create new monad instances instead of mutating the monad's value itself.
+Você vai notar que, seja qual for o valor de `val` que uma instância de `Just(..)` carregue, ele nunca muda. Todos os métodos da mônada criam novas instâncias de mônada em vez de mutar o valor da mônada em si.
 
-Don't worry if most of this doesn't make sense right now. We're not gonna obsess too much over the details or the math/theory behind the design of the monad. Instead, we'll focus more on illustrating what we can do with them.
+Não se preocupe se a maior parte disso não fizer sentido agora. Não vamos nos obcecar demais com os detalhes nem com a matemática/teoria por trás do design da mônada. Em vez disso, vamos focar mais em ilustrar o que dá para fazer com elas.
 
-### Working with Monad Methods
+### Trabalhando com métodos de mônada
 
-All monad instances will have `map(..)`, `chain(..)` (also called `bind(..)` or `flatMap(..)`), and `ap(..)` methods. The purpose of these methods and their behavior is to provide a standardized way of multiple monad instances interacting with each other.
+Todas as instâncias de mônada terão os métodos `map(..)`, `chain(..)` (também chamado de `bind(..)` ou `flatMap(..)`) e `ap(..)`. O propósito desses métodos e do comportamento deles é fornecer uma forma padronizada de múltiplas instâncias de mônada interagirem entre si.
 
-Let's look first at the monadic `map(..)` function. Like `map(..)` on an array (see [Chapter 9](ch9.md/#map)) that calls a mapper function with its value(s) and produces a new array, a monad's `map(..)` calls a mapper function with the monad's value, and whatever is returned is wrapped in a new Just monad instance:
+Vamos ver primeiro a função monádica `map(..)`. Assim como `map(..)` num array (veja o [Capítulo 9]ch9.md/#mapeamento), que chama uma função de mapeamento com o(s) seu(s) valor(es) e produz um novo array, o `map(..)` de uma mônada chama uma função de mapeamento com o valor da mônada, e o que quer que seja retornado é embrulhado numa nova instância da mônada Just:
 
 ```js
 var A = Just( 10 );
@@ -91,7 +91,7 @@ var B = A.map( v => v * 2 );
 B.inspect();                // Just(20)
 ```
 
-Monadic `chain(..)` kinda does the same thing as `map(..)`, but then it sort of unwraps the resulting value from its new monad. However, instead of thinking informally about "unwrapping" a monad, the more formal explanation would be that `chain(..)` flattens the monad. Consider:
+O `chain(..)` monádico faz mais ou menos a mesma coisa que `map(..)`, mas aí ele meio que desembrulha o valor resultante da nova mônada. Só que, em vez de pensar informalmente em "desembrulhar" uma mônada, a explicação mais formal seria que `chain(..)` achata a mônada. Considere:
 
 ```js
 var A = Just( 10 );
@@ -101,9 +101,9 @@ eleven;                     // 11
 typeof eleven;              // "number"
 ```
 
-`eleven` is the actual primitive number `11`, not a monad holding that value.
+`eleven` é o número primitivo `11` de verdade, não uma mônada carregando esse valor.
 
-To connect this `chain(..)` method conceptually to stuff we've already learned, we'll point out that many monad implementations name this method `flatMap(..)`. Now, recall from [Chapter 9 what `flatMap(..)`](ch9.md/#user-content-flatmap) does (as compared to `map(..)`) with an array:
+Para ligar esse método `chain(..)` conceitualmente ao que já aprendemos, vamos apontar que muitas implementações de mônada dão a esse método o nome de `flatMap(..)`. Agora, lembre do que o [`flatMap(..)` do Capítulo 9](ch9.md/#user-content-flatmap) faz (em comparação com `map(..)`) com um array:
 
 ```js
 var x = [3];
@@ -112,11 +112,11 @@ map( v => [v,v+1], x );         // [[3,4]]
 flatMap( v => [v,v+1], x );     // [3,4]
 ```
 
-See the difference? The mapper function `v => [v,v+1]` results in a `[3,4]` array, which ends up in the single first position of the outer array, so we get `[[3,4]]`. But `flatMap(..)` flattens out the inner array into the outer array, so we get just `[3,4]` instead.
+Viu a diferença? A função de mapeamento `v => [v,v+1]` resulta num array `[3,4]`, que acaba na primeira posição única do array externo, então obtemos `[[3,4]]`. Já `flatMap(..)` achata o array interno para dentro do array externo, então obtemos apenas `[3,4]`.
 
-That's the same kind of thing going on with a monad's `chain(..)` (often referred to as `flatMap(..)`). Instead of getting a monad holding the value as `map(..)` does, `chain(..)` additionally flattens the monad into the underlying value. Actually, instead of creating that intermediate monad only to immediately flatten it, `chain(..)` is generally implemented more performantly to just take a shortcut and not create the monad in the first place. Either way, the end result is the same.
+É o mesmo tipo de coisa que acontece com o `chain(..)` de uma mônada (frequentemente chamado de `flatMap(..)`). Em vez de obter uma mônada carregando o valor, como `map(..)` faz, `chain(..)` achata adicionalmente a mônada no valor subjacente. Na verdade, em vez de criar essa mônada intermediária só para achatá-la imediatamente, `chain(..)` costuma ser implementado de forma mais performática, pegando um atalho e nem criando a mônada. De um jeito ou de outro, o resultado final é o mesmo.
 
-One way to illustrate `chain(..)` in this manner is in combination with the `identity(..)` utility (see [Chapter 3](ch3.md/#one-on-one)), to effectively extract a value from a monad:
+Uma forma de ilustrar `chain(..)` desse modo é em combinação com o utilitário `identity(..)` (veja o [Capítulo 3]ch3.md/#um-a-um), para efetivamente extrair um valor de uma mônada:
 
 ```js
 var identity = v => v;
@@ -124,19 +124,19 @@ var identity = v => v;
 A.chain( identity );        // 10
 ```
 
-`A.chain(..)` calls `identity(..)` with the value in `A`, and whatever value `identity(..)` returns (`10` in this case) just comes right out without any intervening monad. In other words, from that earlier `Just(..)` code listing, we wouldn't actually need to include that optional `inspect(..)` helper, as `chain(identity)` accomplishes the same goal; it's purely for ease of debugging as we learn monads.
+`A.chain(..)` chama `identity(..)` com o valor em `A`, e o que quer que `identity(..)` retorne (`10` neste caso) simplesmente sai direto, sem nenhuma mônada no meio. Em outras palavras, daquele trecho anterior de `Just(..)`, a gente nem precisaria incluir o auxiliar opcional `inspect(..)`, já que `chain(identity)` cumpre o mesmo objetivo; ele existe puramente para facilitar a depuração enquanto aprendemos mônadas.
 
-At this point, hopefully both `map(..)` and `chain(..)` feel fairly reasonable to you.
+Neste ponto, espero que tanto `map(..)` quanto `chain(..)` pareçam razoavelmente sensatos para você.
 
-By contrast, a monad's `ap(..)` method will likely be much less intuitive at first glance. It will seem like a strange contortion of interaction, but there's deep and important reasoning behind the design. Let's take a moment to break it down.
+Em contrapartida, o método `ap(..)` de uma mônada provavelmente vai ser bem menos intuitivo à primeira vista. Vai parecer uma contorção estranha de interação, mas há um raciocínio profundo e importante por trás do design. Vamos gastar um tempinho destrinchando.
 
-`ap(..)` takes the value wrapped in a monad and "applies" it to another monad using that other monad's `map(..)`. OK, fine so far.
+`ap(..)` pega o valor embrulhado numa mônada e o "aplica" a outra mônada usando o `map(..)` dessa outra mônada. Beleza, até aqui tudo bem.
 
-However, `map(..)` always expects a function. So that means the monad you call `ap(..)` on has to actually contain a function as its value, to pass to that other monad's `map(..)`.
+Só que `map(..)` sempre espera uma função. Isso significa que a mônada sobre a qual você chama `ap(..)` precisa de fato conter uma função como seu valor, para passar ao `map(..)` da outra mônada.
 
-Confused? Yeah, not what you might have expected. We'll try to briefly illuminate, but just expect that these things will be fuzzy for a while until you've had a lot more exposure and practice with monads.
+Confuso? Pois é, não é bem o que você talvez esperasse. Vamos tentar esclarecer rapidamente, mas já espere que essas coisas fiquem meio nebulosas por um tempo, até você ter muito mais contato e prática com mônadas.
 
-We'll define `A` as a monad that contains a value `10`, and `B` as a monad that contains the value `3`:
+Vamos definir `A` como uma mônada que contém um valor `10`, e `B` como uma mônada que contém o valor `3`:
 
 ```js
 var A = Just( 10 );
@@ -146,11 +146,11 @@ A.inspect();                // Just(10)
 B.inspect();                // Just(3)
 ```
 
-Now, how could we make a new monad where the values `10` and `3` had been added together, say via a `sum(..)` function? Turns out `ap(..)` can help.
+Agora, como poderíamos criar uma nova mônada em que os valores `10` e `3` tivessem sido somados, digamos via uma função `sum(..)`? Acontece que `ap(..)` pode ajudar.
 
-To use `ap(..)`, we said we first need to construct a monad that holds a function. Specifically, we need one that holds a function that itself holds (remembers via closure) the value in `A`. Let that sink in for a moment.
+Para usar `ap(..)`, dissemos que primeiro precisamos construir uma mônada que carregue uma função. Mais especificamente, precisamos de uma que carregue uma função que ela mesma carregue (lembre via closure) o valor em `A`. Deixe isso assentar por um instante.
 
-To make a monad from `A` that holds a value-containing function, we call `A.map(..)`, giving it a curried function that "remembers" that extracted value (see [Chapter 3](ch3.md/#one-at-a-time)) as its first argument. We'll call this new function-containing monad `C`:
+Para fazer uma mônada a partir de `A` que carregue uma função contendo um valor, chamamos `A.map(..)`, passando a ela uma função currificada que "lembra" o valor extraído (veja o [Capítulo 3]ch3.md/#um-de-cada-vez) como seu primeiro argumento. Vamos chamar essa nova mônada contendo função de `C`:
 
 ```js
 function sum(x,y) { return x + y; }
@@ -161,9 +161,9 @@ C.inspect();
 // Just(function curried...)
 ```
 
-Think about how that works. The curried `sum(..)` function is expecting two values to do its work, and we give it the first of those values by having `A.map(..)` extract `10` and pass it in. `C` now holds the function that remembers `10` via closure.
+Pense em como isso funciona. A função currificada `sum(..)` espera dois valores para fazer seu trabalho, e damos a ela o primeiro desses valores fazendo `A.map(..)` extrair `10` e passá-lo adiante. `C` agora carrega a função que lembra `10` via closure.
 
-Now, to get the second value (`3` inside `B`) passed to the waiting curried function in `C`:
+Agora, para fazer o segundo valor (`3` dentro de `B`) chegar até a função currificada que espera em `C`:
 
 ```js
 var D = C.ap( B );
@@ -171,7 +171,7 @@ var D = C.ap( B );
 D.inspect();                // Just(13)
 ```
 
-The value `10` came out of `C`, and `3` came out of `B`, and `sum(..)` added them together to `13` and wrapped that in the monad `D`. Let's put the two steps together so you can see their connection more clearly:
+O valor `10` saiu de `C`, e `3` saiu de `B`, e `sum(..)` somou os dois em `13` e embrulhou isso na mônada `D`. Vamos juntar os dois passos para você ver a conexão entre eles com mais clareza:
 
 ```js
 var D = A.map( curry( sum ) ).ap( B );
@@ -179,7 +179,7 @@ var D = A.map( curry( sum ) ).ap( B );
 D.inspect();                // Just(13)
 ```
 
-To illustrate what `ap(..)` is helping us with, we could have achieved the same result this way:
+Para ilustrar com o que `ap(..)` está nos ajudando, poderíamos ter alcançado o mesmo resultado assim:
 
 ```js
 var D = B.map( A.chain( curry( sum ) ) );
@@ -187,7 +187,7 @@ var D = B.map( A.chain( curry( sum ) ) );
 D.inspect();                // Just(13);
 ```
 
-And that of course is just a composition (see [Chapter 4](ch4.md)):
+E isso, claro, é só uma composição (veja o [Capítulo 4](ch4.md)):
 
 ```js
 var D = compose( B.map, A.chain, curry )( sum );
@@ -195,17 +195,17 @@ var D = compose( B.map, A.chain, curry )( sum );
 D.inspect();                // Just(13)
 ```
 
-Cool, huh!?
+Legal, né!?
 
-If the *how* of this discussion on monad methods is unclear so far, go back and re-read. If the *why* is elusive, just hang in there. Monads so easily confound developers, that's *just* how it is!
+Se o *como* desta discussão sobre métodos de mônada ainda estiver obscuro, volte e releia. Se o *porquê* estiver fugidio, só vá levando. Mônadas confundem os desenvolvedores com tanta facilidade que é *simplesmente* assim!
 
 ## Maybe
 
-It's very common in FP material to cover well-known monads like Maybe. Actually, the Maybe monad is a particular pairing of two other simpler monads: Just and Nothing.
+É muito comum em material de FP cobrir mônadas bem conhecidas como Maybe. Na verdade, a mônada Maybe é um pareamento específico de duas outras mônadas mais simples: Just e Nothing.
 
-We've already seen Just; Nothing is a monad that holds an empty value. Maybe is a monad that either holds a Just or a Nothing.
+Já vimos Just; Nothing é uma mônada que carrega um valor vazio. Maybe é uma mônada que carrega ou um Just ou um Nothing.
 
-Here's a minimal implementation of Maybe:
+Eis uma implementação mínima de Maybe:
 
 ```js
 var Maybe = { Just, Nothing, of/* aka: unit, pure */: Just };
@@ -223,21 +223,21 @@ function Nothing() {
 }
 ```
 
-**Note:** `Maybe.of(..)` (sometimes referred to as `unit(..)` or `pure(..)`) is a convenience alias for `Just(..)`.
+**Nota:** `Maybe.of(..)` (às vezes chamado de `unit(..)` ou `pure(..)`) é um apelido de conveniência para `Just(..)`.
 
-In contrast to `Just()` instances, `Nothing()` instances have no-op definitions for all monadic methods. So if such a monad instance shows up in any monadic operations, it has the effect of basically short-circuiting to have no behavior happen. Notice there's no imposition here of what "empty" means -- your code gets to decide that. More on that later.
+Ao contrário das instâncias de `Just()`, as instâncias de `Nothing()` têm definições no-op para todos os métodos monádicos. Então, se uma instância de mônada dessas aparecer em qualquer operação monádica, o efeito é basicamente um curto-circuito em que nada acontece. Repare que aqui não há imposição nenhuma do que "vazio" significa — o seu código decide isso. Mais sobre isso depois.
 
-In Maybe, if a value is non-empty, it's represented by an instance of `Just(..)`; if it's empty, it's represented by an instance of `Nothing()`.
+Em Maybe, se um valor não é vazio, ele é representado por uma instância de `Just(..)`; se é vazio, é representado por uma instância de `Nothing()`.
 
-But the importance of this kind of monad representation is that whether we have a `Just(..)` instance or a `Nothing()` instance, we'll use the API methods the same.
+Mas a importância desse tipo de representação de mônada é que, tendo uma instância de `Just(..)` ou uma instância de `Nothing()`, usamos os métodos da API do mesmo jeito.
 
-The power of the Maybe abstraction is to encapsulate that behavior/no-op duality implicitly.
+O poder da abstração Maybe é encapsular essa dualidade comportamento/no-op implicitamente.
 
-### Different Maybes
+### Maybes diferentes
 
-Many implementations of a JavaScript Maybe monad include a check (usually in `map(..)`) to see if the value is `null`/`undefined`, and skipping the behavior if so. In fact, Maybe is trumpeted as being valuable precisely because it sort of automatically short-circuits its behavior with the encapsulated empty-value check.
+Muitas implementações de uma mônada Maybe em JavaScript incluem uma checagem (geralmente no `map(..)`) para ver se o valor é `null`/`undefined`, e pulam o comportamento se for. De fato, Maybe é propagandeada como valiosa justamente porque meio que dá curto-circuito automaticamente no comportamento dela por meio da checagem de valor vazio encapsulada.
 
-Here's how Maybe is usually illustrated:
+Eis como Maybe costuma ser ilustrada:
 
 ```js
 // instead of unsafe `console.log( someObj.something.else.entirely )`:
@@ -249,17 +249,17 @@ Maybe.of( someObj )
 .map( console.log );
 ```
 
-In other words, if at any point in the chain we get a `null`/`undefined` value, the Maybe magically switches into no-op mode -- it's now a `Nothing()` monad instance! -- and stops doing anything for the rest of the chain. That makes the nested-property access safe against throwing JS exceptions if some property is missing/empty. That's cool, and a nice helpful abstraction for sure!
+Em outras palavras, se em algum ponto da cadeia obtivermos um valor `null`/`undefined`, a Maybe magicamente muda para o modo no-op — agora ela é uma instância da mônada `Nothing()`! — e para de fazer qualquer coisa pelo resto da cadeia. Isso torna o acesso a propriedade aninhada seguro contra exceções de JS se alguma propriedade estiver faltando/vazia. Isso é legal, e uma abstração bem útil, sem dúvida!
 
-But... ***that approach to Maybe is not a pure monad.***
+Mas... ***essa abordagem de Maybe não é uma mônada pura.***
 
-The core spirit of a Monad says that it must be valid for all values and cannot do any inspection of the value, at all -- not even a null check. So those other implementations are cutting corners for the sake of convenience. It's not a huge deal, but when it comes to learning something, you should probably learn it in its purest form first before you go bending the rules.
+O espírito central de uma mônada diz que ela precisa ser válida para todos os valores e não pode inspecionar o valor de jeito nenhum — nem mesmo uma checagem de null. Então essas outras implementações estão cortando caminho em nome da conveniência. Não é o fim do mundo, mas, quando o assunto é aprender algo, você provavelmente deveria aprendê-lo na forma mais pura primeiro, antes de sair dobrando as regras.
 
-The earlier implementation of the Maybe monad I provided differs from other Maybes primarily in that it does not have the empty-check in it. Also, we present `Maybe` merely as a loose pairing of `Just(..)`/`Nothing()`.
+A implementação de Maybe que eu apresentei antes difere das outras Maybes principalmente por não ter a checagem de vazio dentro dela. Além disso, apresentamos `Maybe` apenas como um pareamento solto de `Just(..)`/`Nothing()`.
 
-So wait. If we don't get the automatic short-circuiting, why is Maybe useful at all?!? That seems like its whole point.
+Então espera aí. Se não ganhamos o curto-circuito automático, por que Maybe é útil?!? Parece que esse é o ponto inteiro dela.
 
-Never fear! We can simply provide the empty-check externally, and the rest of the short-circuiting behavior of the Maybe monad will work just fine. Here's how you could do the nested-property access (`someObj.something.else.entirely`) from before, but more "correctly":
+Não tenha medo! Podemos simplesmente fornecer a checagem de vazio externamente, e o resto do comportamento de curto-circuito da mônada Maybe vai funcionar que é uma beleza. Eis como você poderia fazer o acesso a propriedade aninhada (`someObj.something.else.entirely`) de antes, mas de forma mais "correta":
 
 ```js
 function isEmpty(val) {
@@ -278,19 +278,19 @@ Maybe.of( someObj )
 .map( console.log );
 ```
 
-We made a `safeProp(..)` that does the empty-check, and selects either a `Nothing()` monad instance if so, or wraps the value in a `Just(..)` instance (via `Maybe.of(..)`). Then instead of `map(..)`, we use `chain(..)` which knows how to "unwrap" the monad that `safeProp(..)` returns.
+Fizemos um `safeProp(..)` que faz a checagem de vazio, e escolhe ou uma instância da mônada `Nothing()` se for o caso, ou embrulha o valor numa instância de `Just(..)` (via `Maybe.of(..)`). Depois, em vez de `map(..)`, usamos `chain(..)`, que sabe "desembrulhar" a mônada que `safeProp(..)` retorna.
 
-We get the same chain short-circuiting upon encountering an empty value. We just don't embed that logic into the Maybe.
+Obtemos o mesmo curto-circuito da cadeia ao encontrar um valor vazio. Só não embutimos essa lógica dentro da Maybe.
 
-The benefit of the monad, and Maybe specifically, is that our `map(..)` and `chain(..)` methods have a consistent and predictable interaction regardless of which kind of monad comes back. That's pretty cool!
+O benefício da mônada, e de Maybe especificamente, é que nossos métodos `map(..)` e `chain(..)` têm uma interação consistente e previsível, independentemente de qual tipo de mônada voltar. Isso é bem legal!
 
-## Humble
+## Humilde
 
-Now that we have a little more understanding of Maybe and what it does, I'm going to put a little twist on it -- and add some self-deferential humor to our discussion -- by inventing the Maybe+Humble monad. Technically, `MaybeHumble(..)` is not a monad itself, but a factory function that produces a Maybe monad instance.
+Agora que entendemos um pouco mais de Maybe e do que ela faz, vou dar uma pequena reviravolta nela — e adicionar um pouco de humor autodepreciativo à nossa discussão — inventando a mônada Maybe+Humilde. Tecnicamente, `MaybeHumble(..)` não é uma mônada em si, mas uma função fábrica que produz uma instância da mônada Maybe.
 
-Humble is an admittedly contrived data structure wrapper that uses Maybe to track the status of an `egoLevel` number. Specifically, `MaybeHumble(..)`-produced monad instances only operate affirmatively if their ego-level value is low enough (less than `42`!) to be considered humble; otherwise it's a `Nothing()` no-op. That should sound a lot like Maybe; it's pretty similar!
+Humilde é um wrapper de estrutura de dados assumidamente artificial que usa Maybe para acompanhar o status de um número `egoLevel`. Especificamente, instâncias de mônada produzidas por `MaybeHumble(..)` só operam de forma afirmativa se o valor de nível de ego delas for baixo o bastante (menor que `42`!) para ser considerado humilde; caso contrário, é um no-op `Nothing()`. Isso deve soar muito com Maybe; é bem parecido!
 
-Here's the factory function for our Maybe+Humble monad:
+Eis a função fábrica da nossa mônada Maybe+Humilde:
 
 ```js
 function MaybeHumble(egoLevel) {
@@ -301,9 +301,9 @@ function MaybeHumble(egoLevel) {
 }
 ```
 
-You'll notice that this factory function is kinda like `safeProp(..)`, in that it uses a condition to decide if it should pick the `Just(..)` or the `Nothing()` part of the Maybe.
+Você vai notar que essa função fábrica é meio que como `safeProp(..)`, no sentido de que usa uma condição para decidir se deve escolher a parte `Just(..)` ou a parte `Nothing()` da Maybe.
 
-Let's illustrate some basic usage:
+Vamos ilustrar um uso básico:
 
 ```js
 var bob = MaybeHumble( 45 );
@@ -313,7 +313,7 @@ bob.inspect();              // Nothing
 alice.inspect();            // Just(39)
 ```
 
-What if Alice wins a big award and is now a bit more proud of herself?
+E se a Alice ganhar um prêmio importante e agora ficar um pouquinho mais orgulhosa de si?
 
 ```js
 function winAward(ego) {
@@ -324,9 +324,9 @@ alice = alice.chain( winAward );
 alice.inspect();            // Nothing
 ```
 
-The `MaybeHumble( 39 + 3 )` call creates a `Nothing()` monad instance to return back from the `chain(..)` call, so now Alice doesn't qualify as humble anymore.
+A chamada `MaybeHumble( 39 + 3 )` cria uma instância da mônada `Nothing()` para retornar da chamada `chain(..)`, então agora a Alice não se qualifica mais como humilde.
 
-Now, let's use a few monads together:
+Agora, vamos usar algumas mônadas juntas:
 
 ```js
 var bob = MaybeHumble( 41 );
@@ -340,11 +340,11 @@ bob.map( teamMembers ).ap( alice );
 // Our humble team's egos: 41 39
 ```
 
-Recalling the usage of `ap(..)` from earlier, we can now explain how this code works.
+Recordando o uso de `ap(..)` de antes, agora podemos explicar como este código funciona.
 
-Because `teamMembers(..)` is curried, the `bob.map(..)` call passes in the `bob` ego level (`41`), and creates a monad instance with the remaining function wrapped up. Calling `ap(alice)` on *that* monad calls `alice.map(..)` and passes to it the function from the monad. The effect is that both the `bob` and `alice` monad's numeric values have been provided to `teamMembers(..)` function, printing out the message as shown.
+Como `teamMembers(..)` é currificada, a chamada `bob.map(..)` passa o nível de ego do `bob` (`41`) e cria uma instância de mônada com a função restante embrulhada. Chamar `ap(alice)` n*essa* mônada chama `alice.map(..)` e passa a ela a função da mônada. O efeito é que os valores numéricos das mônadas `bob` e `alice` foram fornecidos à função `teamMembers(..)`, imprimindo a mensagem como mostrado.
 
-However, if either or both monads are actually `Nothing()` instances (because their ego level was too high):
+Só que, se uma das mônadas ou as duas forem na verdade instâncias de `Nothing()` (porque o nível de ego delas era alto demais):
 
 ```js
 var frank = MaybeHumble( 45 );
@@ -356,11 +356,11 @@ frank.map( teamMembers ).ap( bob );
 // ..no output..
 ```
 
-`teamMembers(..)` never gets called (and no message is printed), because `frank` is a `Nothing()` instance. That's the power of the Maybe monad, and our `MaybeHumble(..)` factory allows us to select based on the ego level. Cool!
+`teamMembers(..)` nunca é chamada (e nenhuma mensagem é impressa), porque `frank` é uma instância de `Nothing()`. Esse é o poder da mônada Maybe, e a nossa fábrica `MaybeHumble(..)` nos permite selecionar com base no nível de ego. Legal!
 
-### Humility
+### Humildade
 
-One more example to illustrate the behaviors of our Maybe+Humble data structure:
+Mais um exemplo para ilustrar os comportamentos da nossa estrutura de dados Maybe+Humilde:
 
 ```js
 function introduction() {
@@ -388,9 +388,9 @@ learner
 // ..nothing else..
 ```
 
-Unfortunately, the learning process seems to have been cut short. You see, I've found that learning a bunch of stuff without sharing with others inflates your ego too much and is not good for your skills.
+Infelizmente, o processo de aprendizado parece ter sido interrompido. É que eu descobri que aprender um monte de coisas sem compartilhar com os outros infla demais o seu ego e não faz bem para as suas habilidades.
 
-Let's try a better approach to learning:
+Vamos tentar uma abordagem melhor de aprendizado:
 
 ```js
 var share = egoChange( -2 );
@@ -416,12 +416,12 @@ learner
 // I'm just a learner like you! :)
 ```
 
-Sharing while you learn. That's the best way to learn more and learn better.
+Compartilhar enquanto aprende. Essa é a melhor forma de aprender mais e aprender melhor.
 
-## Summary
+## Resumo
 
-What is a monad, anyway? A monad is a value type, an interface, an object data structure with encapsulated behaviors.
+Afinal, o que é uma mônada? Uma mônada é um tipo de valor, uma interface, uma estrutura de dados do tipo objeto com comportamentos encapsulados.
 
-But none of those definitions are particularly useful. Here's an attempt at something better: **a monad is how you organize behavior around a value in a more declarative way.**
+Mas nenhuma dessas definições é particularmente útil. Eis uma tentativa de algo melhor: **uma mônada é como você organiza comportamento em torno de um valor de forma mais declarativa.**
 
-As with everything else in this book, use monads where they are helpful but don't use them just because everyone else talks about them in FP. Monads aren't a universal silver bullet, but they do offer some utility when used conservatively.
+Como tudo o mais neste livro, use mônadas onde elas forem úteis, mas não as use só porque todo mundo fala delas em FP. Mônadas não são uma bala de prata universal, mas oferecem alguma utilidade quando usadas com moderação.

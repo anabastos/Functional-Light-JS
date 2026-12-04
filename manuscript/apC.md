@@ -1,45 +1,45 @@
 # Functional-Light JavaScript
-# Appendix C: FP Libraries
+# Apêndice C: Bibliotecas de FP
 
-If you've been reading this book from start to finish, take a minute to stop and look back how far you've come since [Chapter 1](ch1.md). It's been quite a journey. I hope you've learned a lot and gained insight into thinking functionally for your own programs.
+Se você vem lendo este livro do começo ao fim, pare um minuto e olhe para trás, para ver o quanto avançou desde o [Capítulo 1](ch1.md). Foi uma bela jornada. Espero que você tenha aprendido bastante e ganhado insight sobre como pensar de forma funcional nos seus próprios programas.
 
-I want to close this book leaving you with some quick pointers of working with common/popular FP libraries. This is not an exhaustive documentation on each, but a quick glance at the things you should be aware of as you venture beyond "Functional-Light" into broader FP.
+Quero encerrar este livro deixando alguns ponteiros rápidos para trabalhar com as bibliotecas de FP comuns e populares. Não é uma documentação exaustiva de cada uma, mas um olhar rápido sobre as coisas das quais você deve estar ciente conforme se aventura além do "Functional-Light" e entra numa FP mais ampla.
 
-Wherever possible, I recommend you *not* reinvent any wheels. If you find an FP library that suits your needs, use it. Only use the ad hoc helper utilities from this book -- or invent ones of your own! -- if you can't find a suitable library method for your circumstance.
+Sempre que possível, recomendo que você *não* reinvente a roda. Se encontrar uma biblioteca de FP que atenda às suas necessidades, use-a. Só use os utilitários auxiliares ad hoc deste livro — ou invente os seus! — se não achar um método de biblioteca adequado para a sua circunstância.
 
-## Stuff to Investigate
+## Coisas para investigar
 
-Let's expand the [list of FP libraries to be aware of, from Chapter 1](ch1.md/#libraries). We won't cover all of these (as there's a lot of overlap), but here are the ones that should probably be on your radar screen:
+Vamos ampliar a [lista de bibliotecas de FP que você deveria conhecer, do Capítulo 1]ch1.md/#bibliotecas. Não vamos cobrir todas (há muita sobreposição), mas aqui estão as que provavelmente deveriam estar no seu radar:
 
-* [Ramda](http://ramdajs.com): General FP Utilities
-* [Sanctuary](https://github.com/sanctuary-js/sanctuary): Ramda Companion for FP Types
-* [lodash/fp](https://github.com/lodash/lodash/wiki/FP-Guide): General FP Utilities
-* [functional.js](http://functionaljs.com/): General FP Utilities
-* [Immutable](https://github.com/facebook/immutable-js): Immutable Data Structures
-* [Mori](https://github.com/swannodette/mori): (ClojureScript Inspired) Immutable Data Structures
-* [Seamless-Immutable](https://github.com/rtfeldman/seamless-immutable): Immutable Data Helpers
-* [transducers-js](https://github.com/cognitect-labs/transducers-js): Transducers
-* [monet.js](https://github.com/monet/monet.js): Monadic Types
+* [Ramda](http://ramdajs.com): utilitários gerais de FP
+* [Sanctuary](https://github.com/sanctuary-js/sanctuary): companheira da Ramda para tipos de FP
+* [lodash/fp](https://github.com/lodash/lodash/wiki/FP-Guide): utilitários gerais de FP
+* [functional.js](http://functionaljs.com/): utilitários gerais de FP
+* [Immutable](https://github.com/facebook/immutable-js): estruturas de dados imutáveis
+* [Mori](https://github.com/swannodette/mori): estruturas de dados imutáveis (inspiradas em ClojureScript)
+* [Seamless-Immutable](https://github.com/rtfeldman/seamless-immutable): auxiliares para dados imutáveis
+* [transducers-js](https://github.com/cognitect-labs/transducers-js): transdutores
+* [monet.js](https://github.com/monet/monet.js): tipos monádicos
 
-There are dozens of other fine libraries not on this list. Just because it's not on my list here doesn't mean it's not good, nor is this list a particular endorsement. It's just a quick glance at the landscape of FP-in-JavaScript. A much longer list of FP resources can be [found here](https://github.com/stoeffel/awesome-fp-js).
+Existem dezenas de outras boas bibliotecas que não estão nesta lista. O fato de não estar na minha lista aqui não significa que não seja boa, nem esta lista é um endosso específico. É só um olhar rápido sobre o panorama de FP em JavaScript. Uma lista bem maior de recursos de FP pode ser [encontrada aqui](https://github.com/stoeffel/awesome-fp-js).
 
-One resource that's extremely important to the FP world -- it's not a library but more an encyclopedia! -- is [Fantasy Land](https://github.com/fantasyland/fantasy-land) (aka FL).
+Um recurso extremamente importante para o mundo da FP — não é uma biblioteca, é mais uma enciclopédia! — é o [Fantasy Land](https://github.com/fantasyland/fantasy-land) (também conhecido como FL).
 
-This is definitely not light reading for the faint of heart. It's a complete detailed roadmap of all of FP as it's interpreted in JavaScript. FL has become a de facto standard for JavaScript FP libraries to adhere to, to ensure maximum interoperability.
+Definitivamente não é uma leitura leve para os fracos de coração. É um roteiro completo e detalhado de toda a FP como ela é interpretada em JavaScript. O FL virou um padrão de fato ao qual as bibliotecas de FP em JavaScript aderem, para garantir a máxima interoperabilidade.
 
-Fantasy Land is pretty much the exact opposite of "Functional-Light". It's the full-on no-holds-barred approach to FP in JavaScript. That said, as you venture beyond this book, it's likely that FL will be on that road for you. I'd recommend you bookmark it, and go back to it after you've had at least six months of real-world practice with this book's concepts.
+O Fantasy Land é praticamente o oposto exato do "Functional-Light". É a abordagem sem freios e sem restrições para FP em JavaScript. Dito isso, conforme você se aventurar além deste livro, é provável que o FL esteja nesse caminho para você. Eu recomendo que você o coloque nos favoritos e volte a ele depois de pelo menos seis meses de prática no mundo real com os conceitos deste livro.
 
 ## Ramda (0.23.0)
 
-From the [Ramda documentation](http://ramdajs.com/):
+Da [documentação da Ramda](http://ramdajs.com/):
 
-> Ramda functions are automatically curried.
+> As funções da Ramda são currificadas automaticamente.
 >
-> The parameters to Ramda functions are arranged to make it convenient for currying. The data to be operated on is generally supplied last.
+> Os parâmetros das funções da Ramda são organizados para deixar o currying conveniente. Os dados sobre os quais se opera geralmente são fornecidos por último.
 
-I find that design decision to be one of Ramda's strengths. It's also important to note that Ramda's form of currying (as with most libraries, it seems) is the ["loose currying" we talked about in Chapter 3](ch3.md/#user-content-loosecurry).
+Acho essa decisão de design uma das forças da Ramda. Também é importante notar que a forma de currying da Ramda (como na maioria das bibliotecas, ao que parece) é o ["currying frouxo" de que falamos no Capítulo 3](ch3.md/#user-content-loosecurry).
 
-The [final example of Chapter 3](ch3.md/#user-content-finalshortlong) -- recall defining a point-free `printIf(..)` utility -- can be done with Ramda like this:
+O [último exemplo do Capítulo 3](ch3.md/#user-content-finalshortlong) — lembra de definir um utilitário point-free `printIf(..)`? — pode ser feito com a Ramda assim:
 
 ```js
 function output(msg) {
@@ -64,23 +64,23 @@ printIf( isLongEnough, msg1 );
 printIf( isLongEnough, msg2 );            // Hello World
 ```
 
-A few differences to point out compared to [Chapter 3's approach](ch3.md/#user-content-finalshortlong):
+Algumas diferenças em relação à [abordagem do Capítulo 3](ch3.md/#user-content-finalshortlong):
 
-* We use `R.complement(..)` instead of `not(..)` to create a negating function `isLongEnough(..)` around `isShortEnough(..)`.
+* Usamos `R.complement(..)` em vez de `not(..)` para criar uma função negadora `isLongEnough(..)` em torno de `isShortEnough(..)`.
 
-* We use `R.flip(..)` instead of `reverseArgs(..)`. It's important to note that `R.flip(..)` only swaps the first two arguments, whereas `reverseArgs(..)` reverses all of them. In this case, `flip(..)` is more convenient for us, so we don't need to do `partialRight(..)` or any of that kind of juggling.
+* Usamos `R.flip(..)` em vez de `reverseArgs(..)`. É importante notar que `R.flip(..)` só troca os dois primeiros argumentos, enquanto `reverseArgs(..)` inverte todos. Neste caso, `flip(..)` é mais conveniente para nós, então não precisamos de `partialRight(..)` nem desse tipo de malabarismo.
 
-* `R.partial(..)` takes all of its subsequent arguments (beyond the function) as a single array.
+* `R.partial(..)` recebe todos os seus argumentos seguintes (além da função) como um único array.
 
-* Because Ramda is using loose currying, we don't need to use `R.uncurryN(..)` to get a `printIf(..)` that takes both its arguments. If we did, it would look like `R.uncurryN( 2, .. )` wrapped around the `R.partial(..)` call; but that's not necessary.
+* Como a Ramda usa currying frouxo, não precisamos de `R.uncurryN(..)` para obter um `printIf(..)` que aceite os dois argumentos. Se precisássemos, seria algo como `R.uncurryN( 2, .. )` em volta da chamada `R.partial(..)`; mas isso não é necessário.
 
-Ramda is a very popular and powerful library. It's a really good place to start if you're practicing adding FP to your code base.
+A Ramda é uma biblioteca muito popular e poderosa. É um ótimo ponto de partida se você está praticando a adição de FP à sua base de código.
 
 ## Lodash/fp (4.17.4)
 
-Lodash is one of the most popular libraries in the entire JS ecosystem. They publish an "FP-friendly" version of their API as ["lodash/fp"](https://github.com/lodash/lodash/wiki/FP-Guide).
+O Lodash é uma das bibliotecas mais populares de todo o ecossistema JS. Eles publicam uma versão "amigável a FP" da API como ["lodash/fp"](https://github.com/lodash/lodash/wiki/FP-Guide).
 
-In [Chapter 9, we looked at composing standalone list operations](ch9.md/#composing-standalone-utilities) (`map(..)`, `filter(..)`, and `reduce(..)`). Here's how we could do it with "lodash/fp":
+No [Capítulo 9, vimos como compor operações em lista independentes]ch9.md/#compondo-utilitários-independentes (`map(..)`, `filter(..)` e `reduce(..)`). Veja como poderíamos fazer isso com o "lodash/fp":
 
 ```js
 var sum = (x,y) => x + y;
@@ -95,17 +95,17 @@ fp.compose( [
 ( [1,2,3,4,5] );                    // 18
 ```
 
-Instead of the more familiar `_.` namespace prefix, "lodash/fp" defines its methods with `fp.` as the namespace prefix. I find that a helpful distinguisher, and also generally more easy on my eyes than `_.` anyway!
+Em vez do prefixo de namespace mais familiar `_.`, o "lodash/fp" define seus métodos com `fp.` como prefixo de namespace. Acho isso um diferenciador útil, e em geral mais agradável aos meus olhos do que `_.` de qualquer forma!
 
-Notice that `fp.compose(..)` (also known as `_.flowRight(..)` in lodash proper) takes an array of functions instead of individual arguments.
+Observe que `fp.compose(..)` (também conhecido como `_.flowRight(..)` no lodash propriamente dito) recebe um array de funções em vez de argumentos individuais.
 
-You cannot beat the stability, widespread community support, and performance of lodash. It's a solid bet for your FP explorations.
+Não dá para superar a estabilidade, o suporte amplo da comunidade e a performance do lodash. É uma aposta sólida para suas explorações de FP.
 
 ## Mori (0.3.2)
 
-In [Chapter 6](ch6.md), we already briefly glanced at the Immutable.js library, probably the most well-known for immutable data structures.
+No [Capítulo 6](ch6.md), já demos uma olhada rápida na biblioteca Immutable.js, provavelmente a mais conhecida para estruturas de dados imutáveis.
 
-Let's instead look at another popular library: [Mori](https://github.com/swannodette/mori). Mori is designed with a different (ostensibly more FP-like) take on API: it uses standalone functions instead of methods directly on the values.
+Vamos ver outra biblioteca popular: [Mori](https://github.com/swannodette/mori). A Mori foi projetada com uma abordagem diferente (aparentemente mais parecida com FP) de API: ela usa funções independentes em vez de métodos diretamente nos valores.
 
 ```js
 var state = mori.vector( 1, 2, 3, 4 );
@@ -127,21 +127,21 @@ mori.get( newState, 42 );                // "meaning of life"
 mori.toJs( newState ).slice( 1, 3 );    // [2,3]
 ```
 
-Some interesting things to point out about Mori for this example:
+Algumas coisas interessantes a destacar sobre a Mori neste exemplo:
 
-* We're using a `vector` instead of a `list` (as one might assume), mostly because the documentation says it behaves more like we expect JS arrays to be.
+* Estamos usando um `vector` em vez de uma `list` (como se poderia supor), principalmente porque a documentação diz que ele se comporta mais como esperamos que os arrays de JS se comportem.
 
-* We cannot just randomly set a position past the end of the vector like we can with JS arrays; that throws an exception. So we have to first "grow" the vector using `mori.into(..)` with an array of the appropriate size of extra slots we want. Once we have a vector with 43 slots (4 + 39), we can set the final slot (position `42`) to the `"meaning of life"` value using the `mori.assoc(..)` method.
+* Não podemos simplesmente definir aleatoriamente uma posição além do fim do vetor como fazemos com arrays de JS; isso lança uma exceção. Então temos que primeiro "crescer" o vetor usando `mori.into(..)` com um array do tamanho adequado de slots extras que queremos. Uma vez que temos um vetor com 43 slots (4 + 39), podemos definir o slot final (posição `42`) com o valor `"meaning of life"` usando o método `mori.assoc(..)`.
 
-* The intermediate step of creating a larger vector with `mori.into(..)` and then creating another from it with `mori.assoc(..)` might sound inefficient. But the beauty of immutable data structures is that no cloning is going on here. Each time a "change" is made, the new data structure is just tracking the difference from the previous state.
+* O passo intermediário de criar um vetor maior com `mori.into(..)` e depois criar outro a partir dele com `mori.assoc(..)` pode parecer ineficiente. Mas a beleza das estruturas de dados imutáveis é que não há clonagem acontecendo aqui. Cada vez que uma "mudança" é feita, a nova estrutura de dados apenas registra a diferença em relação ao estado anterior.
 
-Mori is heavily inspired by ClojureScript. Its API will be very familiar if you have experience (or currently work in!) that language. Since I don't have that experience, I find the method names a little strange to get used to.
+A Mori é fortemente inspirada em ClojureScript. A API dela vai soar bem familiar se você tem experiência (ou trabalha atualmente!) com essa linguagem. Como não tenho essa experiência, acho os nomes dos métodos um pouco estranhos de acostumar.
 
-But I really like the standalone function design instead of methods on values. Mori also has some functions that automatically return regular JS arrays, which is a nice convenience.
+Mas eu gosto muito do design de funções independentes em vez de métodos nos valores. A Mori também tem algumas funções que retornam automaticamente arrays de JS comuns, o que é uma conveniência e tanto.
 
-## Bonus: FPO
+## Bônus: FPO
 
-In [Chapter 2, we introduced a pattern](ch2.md/#named-arguments) for dealing with arguments called "named arguments", which in JS means using an object at the call-site to map properties to destructured function parameters:
+No [Capítulo 2, apresentamos um padrão]ch2.md/#argumentos-nomeados para lidar com argumentos chamado "argumentos nomeados", que em JS significa usar um objeto no ponto de chamada para mapear propriedades para parâmetros desestruturados da função:
 
 ```js
 function foo( {x,y} = {} ) {
@@ -153,7 +153,7 @@ foo( {
 } );                    // undefined 3
 ```
 
-Then in [Chapter 3, we talked about extending](ch3.md/#order-matters) our ideas of currying and partial application to work with named arguments, like this:
+Depois, no [Capítulo 3, falamos sobre estender]ch3.md/#a-ordem-importa nossas ideias de currying e aplicação parcial para funcionar com argumentos nomeados, assim:
 
 ```js
 function foo({ x, y, z } = {}) {
@@ -165,15 +165,15 @@ var f1 = curryProps( foo, 3 );
 f1( {y: 2} )( {x: 1} )( {z: 3} );
 ```
 
-One major benefit of this style is being able to pass arguments (even with currying or partial application!) in any order without needing to do `reverseArgs(..)`-style juggling of parameters. Another is being able to omit an optional argument by simply not specifying it, instead of passing an ugly placeholder.
+Um grande benefício desse estilo é poder passar argumentos (mesmo com currying ou aplicação parcial!) em qualquer ordem, sem precisar do malabarismo de parâmetros ao estilo `reverseArgs(..)`. Outro é poder omitir um argumento opcional simplesmente não o especificando, em vez de passar um placeholder feio.
 
-In my journey learning FP, I've regularly been frustrated by both of those irritations of functions with traditional positional arguments; thus I've really appreciated the named arguments style for addressing those concerns.
+Na minha jornada aprendendo FP, eu me frustrava com frequência com essas duas irritações de funções com argumentos posicionais tradicionais; por isso passei a valorizar muito o estilo de argumentos nomeados para resolver essas questões.
 
-One day, I was musing about with this style of FP coding, and wondered what it would be like if a whole FP library had all its API methods exposed in this style. I started experimenting, showed those experiments to a few FP folks, and got some positive feedback.
+Um dia, eu estava matutando sobre esse estilo de codificação FP e me perguntei como seria se uma biblioteca de FP inteira tivesse todos os seus métodos de API expostos nesse estilo. Comecei a experimentar, mostrei esses experimentos para algumas pessoas da comunidade de FP e recebi um retorno positivo.
 
-From those experiments, eventually the [FPO](https://github.com/getify/fpo) (pronounced "eff-poh") library was born; FPO stands for FP-with-Objects, in case you were wondering.
+A partir desses experimentos, eventualmente nasceu a biblioteca [FPO](https://github.com/getify/fpo) (pronuncia-se "eff-poh"); FPO significa FP-with-Objects, caso você esteja se perguntando.
 
-From the documentation:
+Da documentação:
 
 ```js
 // Ramda's `reduce(..)`
@@ -190,9 +190,9 @@ FPO.reduce({
 }); // 19
 ```
 
-With traditional library implementations of `reduce(..)` (like Ramda), the initial value parameter is in the middle, and not optional. FPO's `reduce(..)` method can take the arguments in any order, and you can omit the optional initial value if desired.
+Nas implementações tradicionais de `reduce(..)` em bibliotecas (como a Ramda), o parâmetro do valor inicial fica no meio e não é opcional. O método `reduce(..)` da FPO aceita os argumentos em qualquer ordem, e você pode omitir o valor inicial opcional se quiser.
 
-As with most other FP libraries, FPO's API methods are automatically loose-curried, so you can not only provide arguments in any order, but specialize the function by providing its arguments over multiple calls:
+Como na maioria das outras bibliotecas de FP, os métodos de API da FPO são currificados de forma frouxa automaticamente, então você pode não só fornecer os argumentos em qualquer ordem, mas também especializar a função fornecendo os argumentos ao longo de várias chamadas:
 
 ```js
 var f = FPO.reduce({ arr: [3,7,9] });
@@ -202,7 +202,7 @@ var f = FPO.reduce({ arr: [3,7,9] });
 f({ fn: ({acc,v}) => acc + v });    // 19
 ```
 
-Lastly, all of FPO's API methods are also exposed using the traditional positional arguments style -- you'll find they're all very similar to Ramda and other libraries -- under the `FPO.std.*` namespace:
+Por fim, todos os métodos de API da FPO também são expostos usando o estilo tradicional de argumentos posicionais — você vai ver que todos são muito parecidos com os da Ramda e de outras bibliotecas — sob o namespace `FPO.std.*`:
 
 ```js
 FPO.std.reduce(
@@ -212,17 +212,17 @@ FPO.std.reduce(
 );  // 19
 ```
 
-If FPO's named argument form of FP appeals to you, perhaps check out the library and see what you think. It has a full test suite and most of the major FP functionality you'd expect, including everything we covered in this text to get you up and going with Functional-Light JavaScript!
+Se a forma de argumentos nomeados da FPO para FP te agradar, talvez dê uma olhada na biblioteca e veja o que você acha. Ela tem uma suíte de testes completa e a maior parte da funcionalidade de FP que você esperaria, incluindo tudo o que cobrimos neste texto para te colocar de pé e andando com Functional-Light JavaScript!
 
-## Bonus #2: fasy
+## Bônus #2: fasy
 
-FP iterations (`map(..)`, `filter(..)`, etc.) are almost always modeled as synchronous operations, meaning we eagerly run through all the steps of the iteration immediately. As a matter of fact, other FP patterns like composition and even transducing are also iterations, and are also modeled exactly this way.
+As iterações de FP (`map(..)`, `filter(..)` etc.) são quase sempre modeladas como operações síncronas, o que significa que percorremos ansiosamente todos os passos da iteração imediatamente. Aliás, outros padrões de FP como composição e até transdução também são iterações, e também são modelados exatamente assim.
 
-But what happens if one or more of the steps in an iteration needs to complete asynchronously? You might jump to thinking that Observables (see [Chapter 10](ch10.md/#observables)) is the natural answer, but they're not what we need.
+Mas o que acontece se um ou mais passos de uma iteração precisarem ser concluídos de forma assíncrona? Você pode pular para a conclusão de que Observables (veja o [Capítulo 10]ch10.md/#observables) é a resposta natural, mas não é o que precisamos.
 
-Let me quickly illustrate.
+Deixe-me ilustrar rapidamente.
 
-Imagine you have a list of URLs that represent images you want to load into a web page. The fetching of the images is asynchronous, obviously. So, this isn't going to work quite like you'd hope:
+Imagine que você tem uma lista de URLs que representam imagens que quer carregar em uma página web. A busca das imagens é assíncrona, obviamente. Então isso não vai funcionar bem como você espera:
 
 ```js
 var imageURLs = [
@@ -234,9 +234,9 @@ var imageURLs = [
 var images = imageURLs.map( fetchImage );
 ```
 
-The `images` array won't contain the images. Depending on the behavior of `fetchImage(..)`, it probably returns a promise for the image object once it finishes downloading. So `images` would now be a list of promises.
+O array `images` não vai conter as imagens. Dependendo do comportamento de `fetchImage(..)`, provavelmente ele retorna uma promise para o objeto da imagem assim que o download termina. Então `images` agora seria uma lista de promises.
 
-Of course, you could then use `Promise.all(..)` to wait for all those promises to resolve, and then unwrap an array of the image object results at its completion:
+Claro, você poderia então usar `Promise.all(..)` para esperar todas essas promises resolverem e depois desembrulhar um array com os resultados dos objetos de imagem quando a coisa terminar:
 
 ```js
 Promise.all( images )
@@ -245,15 +245,15 @@ Promise.all( images )
 });
 ```
 
-Unfortunately, this "trick" only works if you're going to do all the asynchronous steps concurrently (rather than serially, one after the other), and only if the operation is a `map(..)` call as shown. If you want serial asynchrony, or you want to, for example, do a `filter(..)` concurrently, this won't quite work; it's possible, but it's messier.
+Infelizmente, esse "truque" só funciona se você for executar todos os passos assíncronos concorrentemente (em vez de serialmente, um após o outro), e só se a operação for uma chamada `map(..)` como mostrado. Se você quer assincronia serial, ou se quer, por exemplo, fazer um `filter(..)` concorrente, isso não vai funcionar direito; é possível, mas é mais bagunçado.
 
-And some operations naturally require serial asynchrony, like for example an asynchronous `reduce(..)`, which clearly needs to work left-to-right one at a time; those steps can't be run concurrently and have that operation make any sense.
+E algumas operações naturalmente exigem assincronia serial, como por exemplo um `reduce(..)` assíncrono, que claramente precisa funcionar da esquerda para a direita, um de cada vez; esses passos não podem ser executados concorrentemente e ainda fazer a operação ter algum sentido.
 
-As I said, Observables (see [Chapter 10](ch10.md/#observables)) aren't the answer to these kinds of tasks. The reason is, an Observable's coordination of asynchrony is between separate operations, not between steps/iterations at a single level of operation.
+Como eu disse, Observables (veja o [Capítulo 10]ch10.md/#observables) não é a resposta para esse tipo de tarefa. O motivo é que a coordenação de assincronia de um Observable acontece entre operações separadas, não entre passos/iterações em um único nível de operação.
 
-Another way to visualize this distinction is that Observables support "vertical asynchrony", whereas what I'm talking about would be "horizontal asynchrony".
+Outra forma de visualizar essa distinção é que Observables suportam "assincronia vertical", enquanto o que estou falando seria "assincronia horizontal".
 
-Consider:
+Considere:
 
 ```js
 var obsv = Rx.Observable.from( [1,2,3,4,5] );
@@ -271,15 +271,15 @@ obsv
 // 11
 ```
 
-If for some reason I wanted to ensure that there was a delay of 100 ms between when `1` was processed by the first `map(..)` and when `2` was processed, that would be the "horizontal asynchrony" I'm referring to. There's not really a clean way to model that.
+Se por algum motivo eu quisesse garantir que houvesse um atraso de 100 ms entre o momento em que `1` foi processado pelo primeiro `map(..)` e o momento em que `2` foi processado, isso seria a "assincronia horizontal" a que me refiro. Não existe exatamente um jeito limpo de modelar isso.
 
-And of course, I'm using an arbitrary delay in that description, but in practice that would more likely be serial-asynchrony like an asynchronous reduce, where each step in that reduction iteration could take some time before it completes and lets the next step be processed.
+E claro, estou usando um atraso arbitrário nessa descrição, mas na prática seria mais provavelmente assincronia serial como um reduce assíncrono, em que cada passo daquela iteração de redução pode levar algum tempo antes de terminar e deixar o próximo passo ser processado.
 
-So, how do we support both serial and concurrent iteration across asynchronous operations?
+Então, como damos suporte a iteração serial e concorrente em operações assíncronas?
 
-**fasy** (pronounced like "Tracy" but with an "f") is a little utility library I built for supporting exactly those kinds of tasks. You can find more information about it [here](https://github.com/getify/fasy).
+**fasy** (pronuncia-se como "Tracy", mas com um "f") é uma pequena biblioteca utilitária que construí para dar suporte exatamente a esse tipo de tarefa. Você pode encontrar mais informações sobre ela [aqui](https://github.com/getify/fasy).
 
-To illustrate **fasy**, let's consider a concurrent `map(..)` versus a serial `map(..)`:
+Para ilustrar **fasy**, vamos comparar um `map(..)` concorrente com um `map(..)` serial:
 
 ```js
 FA.concurrent.map( fetchImage, imageURLs )
@@ -293,20 +293,20 @@ FA.serial.map( fetchImage, imageURLs )
 } );
 ```
 
-In both cases, the `then(..)` handler will only be invoked once all the fetches have fully completed. The difference is whether the fetches will all initiate concurrently (aka, "in parallel") or go out one at a time.
+Em ambos os casos, o handler `then(..)` só será invocado depois que todas as buscas tiverem terminado completamente. A diferença é se as buscas vão todas começar concorrentemente (ou seja, "em paralelo") ou sair uma de cada vez.
 
-Your instinct might be that concurrent would always be preferable, and while that may be common, it's not always the case.
+Seu instinto pode ser que o concorrente seria sempre preferível, e embora isso possa ser comum, não é sempre o caso.
 
-For example, what if `fetchImage(..)` maintains a cache of fetched images, and it checks the cache before making the actual network request? What if, in addition to that, the list of `imageURLs` could have duplicates in it? You'd certainly want the first fetch of an image URL to complete (and populate the cache) before doing the check on the duplicate image URL later in the list.
+Por exemplo, e se `fetchImage(..)` mantiver um cache de imagens buscadas e verificar o cache antes de fazer a requisição de rede de verdade? E se, além disso, a lista de `imageURLs` puder ter duplicatas? Você certamente iria querer que a primeira busca de uma URL de imagem terminasse (e populasse o cache) antes de fazer a verificação da URL duplicada mais adiante na lista.
 
-Again, there will inevitably be cases where concurrent or serial asynchrony will be called for. Asynchronous reductions will always be serial, whereas asynchronous mappings may likely tend to be more concurrent but can also need to be serial in some cases. That's why **fasy** supports all these options.
+De novo, inevitavelmente haverá casos em que assincronia concorrente ou serial será necessária. Reduções assíncronas serão sempre seriais, enquanto mapeamentos assíncronos provavelmente tenderão a ser mais concorrentes, mas também podem precisar ser seriais em alguns casos. É por isso que **fasy** suporta todas essas opções.
 
-Along with Observables, **fasy** will help you extend more FP patterns and principles to your asynchronous operations.
+Junto com Observables, **fasy** vai te ajudar a estender mais padrões e princípios de FP para suas operações assíncronas.
 
-## Summary
+## Resumo
 
-JavaScript is not particularly designed as an FP language. However, it does have enough of the basics (like function values, closures, etc.) for us to make it FP-friendly. And the libraries we've examined here will help you do that.
+JavaScript não foi particularmente projetado como uma linguagem de FP. No entanto, ele tem o suficiente dos fundamentos (como valores de função, closures etc.) para que possamos torná-lo amigável a FP. E as bibliotecas que examinamos aqui vão te ajudar nisso.
 
-Armed with the concepts from this book, you're ready to start tackling real-world code. Find a good, comfortable FP library and jump in. Practice, practice, practice!
+Armado com os conceitos deste livro, você está pronto para encarar código do mundo real. Encontre uma biblioteca de FP boa e confortável e mergulhe. Pratique, pratique, pratique!
 
-So... that's it. I've shared what I have for you, for now. I hereby officially certify you as a "Functional-Light JavaScript" programmer! It's time to close out this "chapter" of our story of learning FP together. But my learning journey still continues; I hope yours does, too!
+Então... é isso. Compartilhei o que eu tenho para você, por enquanto. Por meio deste, eu oficialmente te certifico como programador "Functional-Light JavaScript"! É hora de encerrar este "capítulo" da nossa história de aprender FP juntos. Mas minha jornada de aprendizado continua; espero que a sua também continue!
