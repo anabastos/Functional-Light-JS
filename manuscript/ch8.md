@@ -1,13 +1,13 @@
 # Functional-Light JavaScript
-# Chapter 8: Recursion
+# Capítulo 8: Recursão
 
-Did you have fun down our little closures/objects rabbit hole in the previous chapter? Welcome back!
+Você se divertiu descendo pela nossa toca de coelho de closures/objetos no capítulo anterior? Bem-vindo de volta!
 
-On the next page, we're going to jump into the topic of recursion.
+Na página seguinte, vamos pular de cabeça no tema de recursão.
 
 <hr>
 
-*(rest of the page intentionally left blank)*
+*(restante da página intencionalmente deixado em branco)*
 
 <p>&nbsp;</p>
 <p>&nbsp;</p>
@@ -23,25 +23,25 @@ On the next page, we're going to jump into the topic of recursion.
 
 <div style="page-break-after: always;"></div>
 
-Let's talk about recursion. Before we dive in, consult the previous page for the formal definition.
+Vamos falar de recursão. Antes de mergulhar, consulte a página anterior para a definição formal.
 
-Weak joke, I know. :)
+Piada fraca, eu sei. :)
 
-Recursion is one of those programming techniques that most developers admit can be very powerful, but also most of them don't like to use it. I'd put it in the same category as regular expressions, in that sense. Powerful, but confusing, and thus seen as *not worth the effort*.
+Recursão é uma daquelas técnicas de programação que a maioria dos devs admite ser muito poderosa, mas que a maioria deles também não gosta de usar. Nesse sentido, eu a colocaria na mesma categoria das expressões regulares. Poderosa, mas confusa, e por isso vista como *não vale o esforço*.
 
-I'm a big fan of recursion, and you can, too! Unfortunately, many examples of recursion focus on trivial academic tasks like generating Fibonacci sequences. If you're needing those kinds of numbers in your program -- and let's face it, that's not very common! -- you'll likely miss the big picture.
+Sou um grande fã de recursão, e você também pode ser! Infelizmente, muitos exemplos de recursão focam em tarefas acadêmicas triviais, como gerar sequências de Fibonacci. Se você precisa desse tipo de número no seu programa -- e, convenhamos, isso não é nada comum! --, provavelmente vai perder o quadro geral.
 
-As a matter of fact, recursion is one of the most important ways that FP developers avoid imperative looping and reassignment, by offloading the implementation details to the language and engine. When used properly, recursion is powerfully declarative for complex problems.
+Na verdade, recursão é uma das formas mais importantes de quem programa em FP evitar laços imperativos e reatribuição, transferindo os detalhes de implementação para a linguagem e o engine. Quando usada corretamente, recursão é poderosamente declarativa para problemas complexos.
 
-Sadly, recursion gets far less attention, especially in JS, than it should, in large part because of some very real performance (speed and memory) limitations. Our goal in this chapter is to dig deeper and find practical reasons that recursion should be front and center in our FP.
+Tristemente, a recursão recebe muito menos atenção do que deveria, especialmente em JS, em grande parte por causa de limitações de performance (velocidade e memória) muito reais. Nosso objetivo neste capítulo é cavar mais fundo e encontrar razões práticas para que a recursão tenha papel de destaque no nosso FP.
 
-## Definition
+## Definição
 
-Recursion is when a function calls itself, and that call does the same, and this cycle continues until a base condition is satisfied and the call loop unwinds.
+Recursão é quando uma função chama a si mesma, e essa chamada faz o mesmo, e esse ciclo continua até que uma condição de base seja satisfeita e o laço de chamadas se desenrole.
 
-**Warning:** If you don't ensure that a base condition is *eventually* met, recursion will run forever, and crash or lock up your program; the base condition is pretty important to get right!
+**Atenção:** se você não garantir que uma condição de base seja *eventualmente* satisfeita, a recursão vai rodar para sempre e travar ou congelar seu programa; acertar a condição de base é bem importante!
 
-But... that definition is too confusing in its written form. We can do better. Consider this recursive function:
+Mas... essa definição é confusa demais na forma escrita. Dá para melhorar. Considere esta função recursiva:
 
 ```js
 function foo(x) {
@@ -50,31 +50,31 @@ function foo(x) {
 }
 ```
 
-Let's visualize what happens with this function when we call `foo( 16 )`:
+Vamos visualizar o que acontece com essa função quando chamamos `foo( 16 )`:
 
 <p align="center">
     <img src="images/fig13.png">
 </p>
 
-In step 2, `x / 2` produces `8`, and that's passed in as the argument to a recursive `foo(..)` call. In step 3, same thing, `x / 2` produces `4`, and that's passed in as the argument to yet another `foo(..)` call. That part is hopefully fairly straightforward.
+No passo 2, `x / 2` produz `8`, e esse valor é passado como argumento para uma chamada recursiva de `foo(..)`. No passo 3, a mesma coisa: `x / 2` produz `4`, e esse valor é passado como argumento para mais uma chamada de `foo(..)`. Até aí, espero que esteja bem direto.
 
-But where someone may often get tripped up is what happens in step 4. Once we've satisfied the base condition where `x` (value `4`) is `< 5`, we no longer make any more recursive calls, and just (effectively) do `return 4`. Specifically the dotted line return of `4` in this figure simplifies what's happening there, so let's dig into that last step and visualize it as these three sub-steps:
+Mas onde as pessoas costumam se embananar é no passo 4. Assim que satisfazemos a condição de base em que `x` (valor `4`) é `< 5`, não fazemos mais nenhuma chamada recursiva e apenas (na prática) executamos `return 4`. A linha pontilhada retornando `4` nessa figura simplifica o que acontece ali, então vamos destrinchar esse último passo e visualizá-lo como estes três subpassos:
 
 <p align="center">
     <img src="images/fig14.png">
 </p>
 
-Once the base condition is satisfied, the returned value cascades back through all of the current function calls (and thus `return`s), eventually `return`ing the final result out.
+Depois que a condição de base é satisfeita, o valor retornado desce em cascata de volta por todas as chamadas de função atuais (e portanto pelos `return`s), até que o resultado final é `return`ado para fora.
 
-Another way to visualize this recursion is by considering the function calls in the order they happen (commonly referred to as the call stack):
+Outra forma de visualizar essa recursão é considerar as chamadas de função na ordem em que acontecem (o que costuma ser chamado de pilha de chamadas):
 
 <p align="center">
     <img src="images/fig19.png" width="30%">
 </p>
 
-More on the call stack later in this chapter.
+Mais sobre a pilha de chamadas ainda neste capítulo.
 
-Another recursion example:
+Outro exemplo de recursão:
 
 ```js
 function isPrime(num,divisor = 2){
@@ -89,9 +89,9 @@ function isPrime(num,divisor = 2){
 }
 ```
 
-This prime checking basically works by trying each integer from `2` up to the square root of the `num` being checked, to see if any of them divide evenly (`%` mod returning `0`) into the number. If any do, it's not a prime. Otherwise, it must be prime. The `divisor + 1` uses the recursion to iterate through each possible `divisor` value.
+Essa verificação de primos basicamente tenta cada inteiro de `2` até a raiz quadrada do `num` em teste, para ver se algum deles divide o número de forma exata (`%` mod retornando `0`). Se algum dividir, não é primo. Caso contrário, tem que ser primo. O `divisor + 1` usa a recursão para percorrer cada valor possível de `divisor`.
 
-One of the most famous examples of recursion is calculating a Fibonacci number, where the sequence is defined as:
+Um dos exemplos mais famosos de recursão é o cálculo de um número de Fibonacci, em que a sequência é definida como:
 
 ```txt
 fib( 0 ): 0
@@ -100,9 +100,9 @@ fib( n ):
     fib( n - 2 ) + fib( n - 1 )
 ```
 
-**Note:** The first several numbers of this sequence are: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, ... Each number is the addition of the previous two numbers in the sequence.
+**Nota:** os primeiros números dessa sequência são: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, ... Cada número é a soma dos dois números anteriores da sequência.
 
-The definition of Fibonacci expressed directly in code:
+A definição de Fibonacci expressa diretamente em código:
 
 ```js
 function fib(n) {
@@ -111,17 +111,17 @@ function fib(n) {
 }
 ```
 
-`fib(..)` calls itself recursively twice, which is typically referred to as binary recursion. We'll talk more about binary recursion later.
+`fib(..)` chama a si mesma recursivamente duas vezes, o que costuma ser chamado de recursão binária. Falaremos mais sobre recursão binária adiante.
 
-We'll use `fib(..)` variously throughout this chapter to illustrate ideas around recursion, but one downside to this particular form is that there's an awful lot of duplicated work. `fib(n-1)` and `fib(n-2)` don't share any of their work with each other, but overlap with each other almost entirely, over the entire integer space down to `0`.
+Vamos usar `fib(..)` de várias formas ao longo deste capítulo para ilustrar ideias sobre recursão, mas uma desvantagem dessa forma específica é que há um bocado de trabalho duplicado. `fib(n-1)` e `fib(n-2)` não compartilham nada do seu trabalho entre si, mas se sobrepõem quase completamente, por todo o espaço de inteiros até `0`.
 
-We briefly touched on memoization in [Chapter 5, "Performance Effects"](ch5.md/#performance-effects). Here, memoization would allow the `fib(..)` of any given number to be computed only once, instead of being recomputed many times. We won't go further into that topic here, but that performance caveat is important to keep in mind with any algorithm, recursive or not.
+Tocamos brevemente em memoização no [Capítulo 5, "Efeitos de performance"]ch5.md/#efeitos-de-desempenho. Aqui, a memoização permitiria que o `fib(..)` de qualquer número fosse calculado só uma vez, em vez de recalculado muitas vezes. Não vamos aprofundar esse tópico aqui, mas essa ressalva de performance é importante ter em mente com qualquer algoritmo, recursivo ou não.
 
-### Mutual Recursion
+### Recursão mútua
 
-When a function calls itself, specifically, this is referred to as direct recursion. That's what we saw in the previous section with `foo(..)`, `isPrime(..)`, and `fib(..)`. When two or more functions call each other in a recursive cycle, this is referred to as mutual recursion.
+Quando uma função chama a si mesma, especificamente, isso é chamado de recursão direta. Foi o que vimos na seção anterior com `foo(..)`, `isPrime(..)` e `fib(..)`. Quando duas ou mais funções se chamam mutuamente num ciclo recursivo, isso é chamado de recursão mútua.
 
-These two functions are mutually recursive:
+Estas duas funções são mutuamente recursivas:
 
 ```js
 function isOdd(v) {
@@ -135,9 +135,9 @@ function isEven(v) {
 }
 ```
 
-Yes, this is a silly way to calculate if a number is odd or even. But it illustrates the idea that certain algorithms can be defined in terms of mutual recursion.
+Sim, é um jeito bobo de calcular se um número é ímpar ou par. Mas ilustra a ideia de que certos algoritmos podem ser definidos em termos de recursão mútua.
 
-Recall the binary recursive `fib(..)` from the previous section; we could instead have expressed it with mutual recursion:
+Lembra do `fib(..)` binário recursivo da seção anterior? Poderíamos, em vez disso, tê-lo expressado com recursão mútua:
 
 ```js
 function fib_(n) {
@@ -151,17 +151,17 @@ function fib(n) {
 }
 ```
 
-**Note:** This mutually recursive `fib(..)` implementation is adapted from research presented in ["Fibonacci Numbers Using Mutual Recursion"](https://www.researchgate.net/publication/246180510_Fibonacci_Numbers_Using_Mutual_Recursion).
+**Nota:** esta implementação mutuamente recursiva de `fib(..)` foi adaptada de uma pesquisa apresentada em ["Fibonacci Numbers Using Mutual Recursion"](https://www.researchgate.net/publication/246180510_Fibonacci_Numbers_Using_Mutual_Recursion).
 
-While these mutual recursion examples shown are rather contrived, there are more complex use cases where mutual recursion can be very helpful. Counting the number of leaves in a tree data structure is one example, and recursive descent parsing (of source code, by a compiler) is another.
+Embora esses exemplos de recursão mútua sejam meio artificiais, há casos de uso mais complexos em que a recursão mútua pode ser muito útil. Contar o número de folhas numa estrutura de árvore é um exemplo; parsing por descida recursiva (de código-fonte, por um compilador) é outro.
 
-### Why Recursion?
+### Por que recursão?
 
-Now that we've defined and illustrated recursion, we should examine why it is useful.
+Agora que definimos e ilustramos recursão, vale examinar por que ela é útil.
 
-The most commonly cited reason that recursion fits the spirit of FP is because it trades (much of) the explicit tracking of state with implicit state on the call stack. Typically, recursion is most useful when the problem requires conditional branching and back-tracking, and managing that kind of state in a purely iterative environment can be quite tricky; at a minimum, the code is highly imperative and harder to read and verify. But tracking each level of branching as its own scope on the call stack often significantly cleans up the readability of the code.
+A razão mais citada para a recursão combinar com o espírito da FP é que ela troca (boa parte do) rastreamento explícito de estado por estado implícito na pilha de chamadas. Normalmente, a recursão é mais útil quando o problema exige ramificação condicional e retrocesso, e gerenciar esse tipo de estado num ambiente puramente iterativo pode ser bem complicado; no mínimo, o código fica altamente imperativo e mais difícil de ler e verificar. Mas rastrear cada nível de ramificação como um escopo próprio na pilha de chamadas costuma limpar bastante a legibilidade do código.
 
-Simple iterative algorithms can trivially be expressed as recursion:
+Algoritmos iterativos simples podem ser expressos trivialmente como recursão:
 
 ```js
 function sum(total,...nums) {
@@ -180,15 +180,15 @@ function sum(num1,...nums) {
 }
 ```
 
-It's not just that the `for`-loop is eliminated in favor of the call stack, but that the incremental partial sums (the intermittent state of `total`) are tracked implicitly across the `return`s of the call stack instead of reassigning `total` each iteration. FPers will often prefer to avoid reassignment of local variables where it's possible to avoid.
+Não é só que o laço `for` é eliminado em favor da pilha de chamadas: as somas parciais incrementais (o estado intermitente de `total`) são rastreadas implicitamente através dos `return`s da pilha de chamadas, em vez de reatribuir `total` a cada iteração. Quem programa em FP costuma preferir evitar reatribuição de variáveis locais quando dá para evitar.
 
-In a basic algorithm like this kind of summation, this difference is minor and nuanced. But the more sophisticated your algorithm, the more you will likely see the payoff of recursion instead of imperative state tracking.
+Num algoritmo básico como esse tipo de somatório, a diferença é pequena e sutil. Mas quanto mais sofisticado o seu algoritmo, mais você provavelmente verá o retorno da recursão em vez do rastreamento imperativo de estado.
 
-## Declarative Recursion
+## Recursão declarativa
 
-Mathematicians use the **Σ** symbol as a placeholder to represent the summation of a list of numbers. The primary reason they do that is because it's more cumbersome (and less readable!) if they're working with more complex formulas and they have to write out the summation manually, like `1 + 3 + 5 + 7 + 9 + ..`. Using the notation is declarative math!
+Matemáticos usam o símbolo **Σ** como um marcador para representar o somatório de uma lista de números. A razão principal é que fica mais trabalhoso (e menos legível!) quando estão lidando com fórmulas mais complexas e teriam que escrever o somatório à mão, tipo `1 + 3 + 5 + 7 + 9 + ..`. Usar a notação é matemática declarativa!
 
-Recursion is declarative for algorithms in the same sense that **Σ** is declarative for mathematics. Recursion expresses that a problem solution exists, but doesn't necessarily require the reader of the code to understand how that solution works. Let's consider two approaches to finding the highest even number passed as an argument:
+Recursão é declarativa para algoritmos no mesmo sentido em que **Σ** é declarativo para a matemática. A recursão expressa que existe uma solução para o problema, mas não exige necessariamente que quem lê o código entenda como essa solução funciona. Vamos considerar duas abordagens para achar o maior número par passado como argumento:
 
 ```js
 function maxEven(...nums) {
@@ -206,23 +206,23 @@ function maxEven(...nums) {
 }
 ```
 
-This implementation is not particularly intractable, but it's also not readily apparent what its nuances are. How obvious is it that `maxEven()`, `maxEven(1)`, and `maxEven(1,13)` all return `undefined`? Is it quickly clear why the final `if` statement is necessary?
+Essa implementação não é particularmente intrincada, mas também não é nada óbvio quais são suas nuances. Quão evidente é que `maxEven()`, `maxEven(1)` e `maxEven(1,13)` retornam todos `undefined`? Fica claro de cara por que o `if` final é necessário?
 
-Let's instead consider a recursive approach, to compare. We could notate the recursion this way:
+Vamos considerar, em vez disso, uma abordagem recursiva, para comparar. Poderíamos anotar a recursão assim:
 
 ```txt
 maxEven( nums ):
     maxEven( nums.0, maxEven( ...nums.1 ) )
 ```
 
-In other words, we can define the max-even of a list of numbers as the max-even of the first number compared to the max-even of the rest of the numbers. For example:
+Em outras palavras, podemos definir o maior par de uma lista de números como o maior par do primeiro número comparado ao maior par do resto dos números. Por exemplo:
 
 ```txt
 maxEven( 1, 10, 3, 2 ):
     maxEven( 1, maxEven( 10, maxEven( 3, maxEven( 2 ) ) )
 ```
 
-To implement this recursive definition in JS, one approach is:
+Para implementar essa definição recursiva em JS, uma abordagem é:
 
 ```js
 function maxEven(num1,...restNums) {
@@ -236,45 +236,45 @@ function maxEven(num1,...restNums) {
 }
 ```
 
-So what advantages does this approach have?
+Então que vantagens essa abordagem tem?
 
-First, the signature is a little different than before. I intentionally called out `num1` as the first argument name, collecting the rest of the arguments into `restNums`. But why? We could just have collected them all into a single `nums` array and then referred to `nums[0]`.
+Primeiro, a assinatura é um pouco diferente de antes. Eu destaquei `num1` de propósito como nome do primeiro argumento, juntando o resto dos argumentos em `restNums`. Mas por quê? A gente poderia simplesmente ter juntado todos num único array `nums` e depois referenciado `nums[0]`.
 
-This function signature is an intentional hint at the recursive definition. It reads like this:
+Essa assinatura de função é uma dica intencional da definição recursiva. Ela se lê assim:
 
 ```txt
 maxEven( num1, ...restNums ):
     maxEven( num1, maxEven( ...restNums ) )
 ```
 
-Do you see the symmetry between the signature and the recursive definition?
+Você percebe a simetria entre a assinatura e a definição recursiva?
 
-When we can make the recursive definition more apparent even in the function signature, we improve the declarativeness of the function. And if we can then mirror the recursive definition from the signature to the function body, it gets even better.
+Quando conseguimos deixar a definição recursiva mais evidente já na assinatura da função, melhoramos a declaratividade dela. E se depois conseguimos espelhar a definição recursiva da assinatura no corpo da função, fica ainda melhor.
 
-But I'd say the most obvious improvement is that the distraction of the imperative `for`-loop is suppressed. All the looping logic is abstracted into the recursive call stack, so that stuff doesn't clutter the code. We're free then to focus on the logic of finding a max-even by comparing two numbers at a time -- the important part anyway!
+Mas eu diria que a melhora mais óbvia é que a distração do `for` imperativo some. Toda a lógica de laço fica abstraída na pilha de chamadas recursiva, então esse monte de coisa não polui o código. Aí ficamos livres para focar na lógica de achar um maior par comparando dois números por vez -- que é a parte importante, afinal!
 
-Mentally, what's happening is similar to when a mathematician uses a **Σ** summation in a larger equation. We're saying, "the max-even of the rest of the list is calculated by `maxEven(...restNums)`, so we'll just assume that part and move on."
+Mentalmente, o que acontece é parecido com quando um matemático usa um somatório **Σ** numa equação maior. Estamos dizendo: "o maior par do resto da lista é calculado por `maxEven(...restNums)`, então vamos simplesmente assumir essa parte e seguir em frente".
 
-Additionally, we reinforce that notion with the `restNums.length > 0` guard, because if there are no more numbers to consider, the natural result is that `maxRest` would have to be `undefined`. We don't need to devote any extra mental attention to that part of the reasoning. This base condition (no more numbers to consider) is clearly evident.
+Além disso, reforçamos essa noção com a guarda `restNums.length > 0`, porque, se não há mais números a considerar, o resultado natural é que `maxRest` teria que ser `undefined`. Não precisamos dedicar atenção mental extra a essa parte do raciocínio. Essa condição de base (não há mais números a considerar) fica claramente evidente.
 
-Next, we turn our attention to checking `num1` against `maxRest` -- the main logic of the algorithm is how to determine which of two numbers, if any, is a max-even. If `num1` is not even (`num1 % 2 != 0`), or it's less than `maxRest`, then `maxRest` *has* to be `return`ed, even if it's `undefined`. Otherwise, `num1` is the answer.
+Em seguida, voltamos a atenção para comparar `num1` com `maxRest` -- a lógica principal do algoritmo é determinar qual de dois números, se algum, é o maior par. Se `num1` não é par (`num1 % 2 != 0`), ou se é menor que `maxRest`, então `maxRest` *tem* que ser `return`ado, mesmo que seja `undefined`. Caso contrário, `num1` é a resposta.
 
-The case I'm making is that this reasoning while reading an implementation is more straightforward, with fewer nuances or noise to distract us, than the imperative approach; it's **more declarative** than the `for`-loop with `-Infinity` version.
+O que estou defendendo é que esse raciocínio, ao ler uma implementação, é mais direto, com menos nuances ou ruído para nos distrair, do que a abordagem imperativa; é **mais declarativo** do que a versão com laço `for` e `-Infinity`.
 
-**Tip:** We should point out that another (likely better!) way to model this besides manual iteration or recursion would be with list operations (see [Chapter 9](ch9.md)), with a `filter(..)` to include only evens and then a `reduce(..)` to find the max. We only used this example to illustrate the more declarative nature of recursion over manual iteration.
+**Dica:** vale apontar que outra forma (provavelmente melhor!) de modelar isso, além de iteração manual ou recursão, seria com operações em lista (veja o [Capítulo 9](ch9.md)), usando um `filter(..)` para incluir só os pares e depois um `reduce(..)` para achar o máximo. Usamos esse exemplo apenas para ilustrar a natureza mais declarativa da recursão em relação à iteração manual.
 
-### Binary Tree Recursion
+### Recursão em árvore binária
 
-Here's another recursion example: calculating the depth of a binary tree. In fact, almost every operation you'll do with trees is implemented most easily with recursion, because manually tracking the stack up and down is highly imperative and error-prone.
+Aqui vai outro exemplo de recursão: calcular a profundidade de uma árvore binária. Na verdade, quase toda operação que você fizer com árvores é implementada mais facilmente com recursão, porque rastrear a pilha manualmente para cima e para baixo é altamente imperativo e propenso a erro.
 
-The depth of a binary tree is the longest path down (either left or right) through the nodes of the tree. Another way to define that is recursively -- the depth of a tree at any node is 1 (the current node) plus the greater of depths from either its left or right child trees:
+A profundidade de uma árvore binária é o caminho mais longo para baixo (à esquerda ou à direita) pelos nós da árvore. Outra forma de definir isso é recursivamente -- a profundidade de uma árvore em qualquer nó é 1 (o nó atual) mais a maior das profundidades das subárvores esquerda ou direita:
 
 ```txt
 depth( node ):
     1 + max( depth( node.left ), depth( node.right ) )
 ```
 
-Translating that straightforwardly to a binary recursive function:
+Traduzindo isso diretamente para uma função binária recursiva:
 
 ```js
 function depth(node) {
@@ -288,13 +288,13 @@ function depth(node) {
 }
 ```
 
-I'm not going to list out the imperative form of this algorithm, but trust me, it's a lot messier. This recursive approach is nicely and gracefully declarative. It follows the recursive definition of the algorithm very closely with very little distraction.
+Não vou listar a forma imperativa desse algoritmo, mas confie em mim: é bem mais bagunçada. Essa abordagem recursiva é agradavelmente e graciosamente declarativa. Ela segue a definição recursiva do algoritmo bem de perto, com pouquíssima distração.
 
-Not all problems are cleanly recursive. This is not some silver bullet that you should try to apply everywhere. But recursion can be very effective at evolving the expression of a problem from more imperative to more declarative.
+Nem todo problema é recursivo de forma limpa. Isso não é nenhuma bala de prata que você deva tentar aplicar em tudo. Mas a recursão pode ser muito eficaz para evoluir a expressão de um problema de mais imperativa para mais declarativa.
 
-## Stack
+## Pilha
 
-Let's revisit the `isOdd(..)`/`isEven(..)` recursion from earlier:
+Vamos revisitar a recursão `isOdd(..)`/`isEven(..)` de antes:
 
 ```js
 function isOdd(v) {
@@ -308,19 +308,19 @@ function isEven(v) {
 }
 ```
 
-In most browsers, if you try this you'll get an error:
+Na maioria dos navegadores, se você tentar isso, vai receber um erro:
 
 ```js
 isOdd( 33333 );         // RangeError: Maximum call stack size exceeded
 ```
 
-What's going on with this error? The engine throws this error because it's trying to protect your program from running the system out of memory. To explain that, we need to peek a little below the hood at what's going on in the JS engine when function calls happen.
+O que está acontecendo com esse erro? O engine lança esse erro porque está tentando proteger seu programa de esgotar a memória do sistema. Para explicar isso, precisamos dar uma espiada por baixo do capô no que acontece no engine JS quando ocorrem chamadas de função.
 
-Each function call sets aside a small chunk of memory called a stack frame. The stack frame holds certain important information about the current state of processing statements in a function, including the values in any variables. The reason this information needs to be stored in memory (in a stack frame) is because the function may call out to another function, which pauses the current function. When the other function finishes, the engine needs to resume the exact state from when it was paused.
+Cada chamada de função reserva um pequeno bloco de memória chamado quadro de pilha (stack frame). O quadro de pilha guarda certas informações importantes sobre o estado atual do processamento das instruções numa função, incluindo os valores de quaisquer variáveis. A razão de essa informação precisar ficar na memória (num quadro de pilha) é que a função pode chamar outra função, o que pausa a função atual. Quando a outra função termina, o engine precisa retomar exatamente o estado de quando ela foi pausada.
 
-When the second function call starts, it needs a stack frame as well, bringing the count to 2. If that function calls another, we need a third stack frame. And so on. The word "stack" speaks to the notion that each time a function is called from the previous one, the next frame is *stacked* on top. When a function call finishes, its frame is popped off the stack.
+Quando a segunda chamada de função começa, ela também precisa de um quadro de pilha, o que leva a contagem a 2. Se essa função chamar outra, precisamos de um terceiro quadro. E assim por diante. A palavra "pilha" remete à noção de que, a cada vez que uma função é chamada pela anterior, o próximo quadro é *empilhado* por cima. Quando uma chamada de função termina, seu quadro é desempilhado.
 
-Consider this program:
+Considere este programa:
 
 ```js
 function foo() {
@@ -340,55 +340,55 @@ function baz() {
 baz();
 ```
 
-Visualizing this program's stack frames step by step:
+Visualizando os quadros de pilha desse programa passo a passo:
 
 <p align="center">
     <img src="images/fig15.png" width="80%">
 </p>
 
-**Note:** If these functions didn't call each other, but were just called sequentially -- like `baz(); bar(); foo();`, where each one finishes before the next one starts -- the  frames won't stack up; each function call finishes and removes its frame from the stack before the next one is added.
+**Nota:** se essas funções não se chamassem, mas fossem apenas chamadas em sequência -- tipo `baz(); bar(); foo();`, em que cada uma termina antes da próxima começar --, os quadros não se empilhariam; cada chamada de função termina e remove seu quadro da pilha antes que o próximo seja adicionado.
 
-OK, so a little bit of memory is needed for each function call. No big deal under most normal program conditions, right? But it quickly becomes a big deal once you introduce recursion. While you'd almost certainly never manually stack thousands (or even hundreds!) of calls of different functions together in one call stack, you'll easily see tens of thousands or more recursive calls stack up.
+Certo, então um pouquinho de memória é necessário para cada chamada de função. Nada demais nas condições normais de um programa, certo? Mas vira um problemão assim que você introduz recursão. Embora você quase certamente nunca empilhe manualmente milhares (ou mesmo centenas!) de chamadas de funções diferentes numa pilha de chamadas, você verá facilmente dezenas de milhares ou mais de chamadas recursivas se empilhando.
 
-The `isOdd(..)`/`isEven(..)` pairing throws a `RangeError` because the engine steps in at an arbitrary limit when it thinks the call stack has grown too much and should be stopped. This is not likely a limit based on actual memory levels nearing zero, but rather a prediction by the engine that if this kind of program was left running, memory usage would be runaway. It is impossible to know or prove that a program will eventually stop, so the engine has to make an informed guess.
+O par `isOdd(..)`/`isEven(..)` lança um `RangeError` porque o engine intervém num limite arbitrário quando acha que a pilha de chamadas cresceu demais e deve ser parada. Esse limite provavelmente não se baseia em níveis reais de memória chegando a zero, mas numa previsão do engine de que, se esse tipo de programa ficasse rodando, o uso de memória dispararia. É impossível saber ou provar que um programa vai parar em algum momento, então o engine tem que fazer um chute informado.
 
-This limit is implementation dependent. The specification doesn't say anything about it at all, so it's not *required*. But practically all JS engines do have a limit, because having no limit would create an unstable device that's susceptible to poorly written or malicious code. Each engine in each different device environment is going to enforce its own limits, so there's no way to predict or guarantee how far we can run up the function call stack.
+Esse limite depende da implementação. A especificação não diz absolutamente nada sobre isso, então não é *obrigatório*. Mas praticamente todos os engines JS têm um limite, porque não ter limite criaria um dispositivo instável e suscetível a código mal escrito ou malicioso. Cada engine, em cada ambiente de dispositivo diferente, vai impor seus próprios limites, então não há como prever ou garantir até onde podemos subir na pilha de chamadas.
 
-What this limit means to us as developers is that there's a practical limitation on the usefulness of recursion in solving problems on non-trivially sized data sets. In fact, I think this kind of limitation might be the single biggest reason that recursion is a second-class citizen in the developer's toolbox. Regrettably, recursion is an afterthought rather than a primary technique.
+O que esse limite significa para nós, como desenvolvedores, é que existe uma limitação prática na utilidade da recursão para resolver problemas com conjuntos de dados de tamanho não trivial. Na verdade, acho que esse tipo de limitação pode ser a maior razão isolada de a recursão ser um cidadão de segunda classe na caixa de ferramentas do desenvolvedor. Lamentavelmente, a recursão é um pensamento posterior, não uma técnica principal.
 
-### Tail Calls
+### Chamadas de cauda
 
-Recursion far predates JS, and so do these memory limitations. Back in the 1960s, developers were wanting to use recursion and running up against hard limits of device memory of their powerful computers that were far lower than we have on our watches today.
+A recursão é muito anterior ao JS, e essas limitações de memória também. Lá nos anos 1960, desenvolvedores queriam usar recursão e esbarravam em limites duros de memória dos seus computadores poderosos, que eram bem menores do que a que temos nos nossos relógios hoje.
 
-Fortunately, a powerful observation was made in those early days that still offers hope. The technique is called *tail calls*.
+Felizmente, naqueles primeiros tempos foi feita uma observação poderosa que ainda hoje dá esperança. A técnica se chama *chamadas de cauda*.
 
-The idea is that if a call from function `baz()` to function `bar()` happens at the very end of function `baz()`'s execution -- referred to as a tail call -- the stack frame for `baz()` isn't needed anymore. That means that either the memory can be reclaimed, or even better, simply reused to handle function `bar()`'s execution. Visualizing:
+A ideia é que, se uma chamada da função `baz()` para a função `bar()` acontece bem no final da execução de `baz()` -- o que chamamos de chamada de cauda --, o quadro de pilha de `baz()` não é mais necessário. Isso significa que a memória pode ser recuperada ou, melhor ainda, simplesmente reutilizada para lidar com a execução de `bar()`. Visualizando:
 
 <p align="center">
     <img src="images/fig16.png" width="80%">
 </p>
 
-Tail calls are not really directly related to recursion, per se; this notion holds for any function call. But your manual non-recursion call stacks are unlikely to go beyond maybe 10 levels deep in most cases, so the chances of tail calls impacting your program's memory footprint are pretty low.
+Chamadas de cauda não têm relação direta com recursão, a rigor; essa noção vale para qualquer chamada de função. Mas suas pilhas de chamadas manuais e não recursivas dificilmente passam de uns 10 níveis de profundidade na maioria dos casos, então a chance de chamadas de cauda afetarem o consumo de memória do seu programa é bem baixa.
 
-Tail calls really shine in the recursion case, because it means that a recursive stack could run "forever", and the only performance concern would be computation, not fixed memory limitations. Tail call recursion can run in `O(1)` fixed memory usage.
+Chamadas de cauda brilham mesmo é no caso da recursão, porque significam que uma pilha recursiva poderia rodar "para sempre", e a única preocupação de performance seria a computação, não limitações fixas de memória. Recursão com chamadas de cauda pode rodar com uso de memória fixo em `O(1)`.
 
-These sorts of techniques are often referred to as Tail Call Optimizations (TCO), but it's important to distinguish the ability to detect a tail call to run in fixed memory space, from the techniques that optimize this approach. Technically, tail calls themselves are not a performance optimization as most people would think, as they might actually run slower than normal calls. TCO is about optimizing tail calls to run more efficiently.
+Esse tipo de técnica costuma ser chamado de Otimização de Chamadas de Cauda (TCO), mas é importante distinguir a capacidade de detectar uma chamada de cauda para rodar em espaço fixo de memória das técnicas que otimizam essa abordagem. Tecnicamente, as chamadas de cauda em si não são uma otimização de performance como a maioria das pessoas pensa, já que podem até rodar mais devagar que chamadas normais. TCO é sobre otimizar chamadas de cauda para rodarem com mais eficiência.
 
-### Proper Tail Calls (PTC)
+### Chamadas de cauda próprias (PTC)
 
-JavaScript has never required (nor forbidden) tail calls, until ES6. ES6 mandates recognition of tail calls, of a specific form referred to as Proper Tail Calls (PTC), and the guarantee that code in PTC form will run without unbounded stack memory growth. Practically speaking, this means we should not get `RangeError`s thrown if we adhere to PTC.
+O JavaScript nunca exigiu (nem proibiu) chamadas de cauda, até o ES6. O ES6 manda reconhecer chamadas de cauda de uma forma específica, chamada Proper Tail Calls (PTC), e garante que código na forma PTC vai rodar sem crescimento ilimitado da memória de pilha. Na prática, isso significa que não devemos receber `RangeError`s se seguirmos o PTC.
 
-First, PTC in JavaScript requires strict mode. You should already be using strict mode, but if you aren't, this is yet another reason you should already be using strict mode. Did I mention, yet, you should already be using strict mode!?
+Primeiro, PTC em JavaScript exige modo estrito. Você já deveria estar usando modo estrito, mas, se não está, aqui vai mais uma razão para já estar usando modo estrito. Eu já mencionei que você já deveria estar usando modo estrito!?
 
-Second, a *proper* tail call looks like this:
+Segundo, uma chamada de cauda *própria* se parece com isto:
 
 ```js
 return foo( .. );
 ```
 
-In other words, the function call is the last thing to execute in the surrounding function, and whatever value it returns is explicitly `return`ed. In this way, JS can be absolutely guaranteed that the current stack frame won't be needed anymore.
+Em outras palavras, a chamada de função é a última coisa a executar na função que a contém, e qualquer valor que ela retorne é explicitamente `return`ado. Assim, o JS tem garantia absoluta de que o quadro de pilha atual não será mais necessário.
 
-These *are not* PTC:
+Estas *não são* PTC:
 
 ```js
 foo();
@@ -404,33 +404,33 @@ return x;
 return 1 + foo( .. );
 ```
 
-**Note:** A JS engine, or a smart transpiler, *could* do some code reorganization to treat `var x = foo(); return x;` effectively the same as `return foo();`, which would then make it eligible for PTC. But that is not required by the specification.
+**Nota:** um engine JS, ou um transpilador esperto, *poderia* fazer alguma reorganização de código para tratar `var x = foo(); return x;` efetivamente como `return foo();`, o que então o tornaria elegível para PTC. Mas isso não é exigido pela especificação.
 
-The `1 +` part is definitely processed *after* `foo(..)` finishes, so the stack frame has to be kept around.
+A parte `1 +` é definitivamente processada *depois* que `foo(..)` termina, então o quadro de pilha tem que continuar existindo.
 
-However, this *is* PTC:
+Porém, isto *é* PTC:
 
 ```js
 return x ? foo( .. ) : bar( .. );
 ```
 
-After the `x` condition is computed, either `foo(..)` or `bar(..)` will run, and in either case, the return value will always be `return`ed back. That's PTC form.
+Depois que a condição `x` é calculada, ou `foo(..)` ou `bar(..)` vai rodar, e, em qualquer caso, o valor de retorno sempre será `return`ado de volta. Essa é a forma PTC.
 
-Binary (or multiple) recursion -- as shown earlier, two (or more!) recursive calls made at each level -- can never be fully PTC as-is, because all the recursion has to be in tail call position to avoid the stack growth; at most, only one recursive call can appear in PTC position.
+Recursão binária (ou múltipla) -- como mostrado antes, duas (ou mais!) chamadas recursivas feitas em cada nível -- nunca pode ser totalmente PTC como está, porque toda a recursão teria que estar em posição de chamada de cauda para evitar o crescimento da pilha; no máximo, só uma chamada recursiva pode aparecer em posição PTC.
 
-Earlier, we showed an example of refactoring from binary recursion to mutual recursion. It may be possible to achieve PTC from a multiple-recursive algorithm by splitting each into separate function calls, where each is expressed respectively in PTC form. However, that type of intricate refactoring is highly dependent on the scenario, and beyond the scope of what we can cover in this text.
+Antes, mostramos um exemplo de refatoração de recursão binária para recursão mútua. Pode ser possível alcançar PTC a partir de um algoritmo com recursão múltipla dividindo cada uma em chamadas de função separadas, em que cada qual é expressa respectivamente em forma PTC. Porém, esse tipo de refatoração intrincada depende muito do cenário e está além do escopo que conseguimos cobrir neste texto.
 
-## Rearranging Recursion
+## Reorganizando a recursão
 
-If you want to use recursion but your problem set could grow enough eventually to exceed the stack limit of the JS engine, you're going to need to rearrange your recursive calls to take advantage of PTC (or avoid nested calls entirely). There are several refactoring strategies that can help, but there are of course trade-offs to be aware of.
+Se você quer usar recursão, mas seu conjunto de problemas pode crescer o suficiente para, no fim, ultrapassar o limite de pilha do engine JS, vai precisar reorganizar suas chamadas recursivas para aproveitar o PTC (ou evitar chamadas aninhadas por completo). Existem várias estratégias de refatoração que ajudam, mas é claro que há trade-offs a considerar.
 
-As a word of caution, always keep in mind that code readability is our overall most important goal. If recursion along with some combination of the strategies described here results in code that is harder to read/understand, **don't use recursion**; find another more readable approach.
+Como aviso, tenha sempre em mente que a legibilidade do código é nosso objetivo mais importante de todos. Se a recursão, junto com alguma combinação das estratégias aqui descritas, resultar em código mais difícil de ler/entender, **não use recursão**; encontre outra abordagem mais legível.
 
-### Replacing the Stack
+### Substituindo a pilha
 
-The main problem with recursion is its memory usage, keeping around the stack frames to track the state of a function call while it dispatches to the next recursive call iteration. If we can figure out how to rearrange our usage of recursion so that the stack frame doesn't need to be kept, then we can express recursion with PTC and take advantage of the JS engine's optimized handling of tail calls.
+O principal problema da recursão é o uso de memória: manter os quadros de pilha para rastrear o estado de uma chamada de função enquanto ela despacha para a próxima iteração da chamada recursiva. Se conseguirmos descobrir como reorganizar nosso uso da recursão para que o quadro de pilha não precise ser mantido, então podemos expressar a recursão com PTC e aproveitar o tratamento otimizado de chamadas de cauda do engine JS.
 
-Let's recall the summation example from earlier:
+Vamos relembrar o exemplo de somatório de antes:
 
 ```js
 function sum(num1,...nums) {
@@ -439,11 +439,11 @@ function sum(num1,...nums) {
 }
 ```
 
-This isn't in PTC form because after the recursive call to `sum(...nums)` is finished, the `total` variable is added to that result. So, the stack frame has to be preserved to keep track of the `total` partial result while the rest of the recursion proceeds.
+Isso não está em forma PTC porque, depois que a chamada recursiva a `sum(...nums)` termina, a variável `total` é somada àquele resultado. Então o quadro de pilha tem que ser preservado para acompanhar o resultado parcial `total` enquanto o resto da recursão prossegue.
 
-The key recognition point for this refactoring strategy is that we could remove our dependence on the stack by doing the addition *now* instead of *after*, and then forward-passing that partial result as an argument to the recursive call. In other words, instead of keeping `total` in the current function's stack frame, push it into the stack frame of the next recursive call; that frees up the current stack frame to be removed/reused.
+O ponto-chave para essa estratégia de refatoração é que podemos remover nossa dependência da pilha fazendo a soma *agora* em vez de *depois*, e então passando adiante esse resultado parcial como argumento para a chamada recursiva. Em outras palavras, em vez de manter `total` no quadro de pilha da função atual, empurre-o para o quadro de pilha da próxima chamada recursiva; isso libera o quadro atual para ser removido/reutilizado.
 
-To start, we could alter our `sum(..)` function's signature to have a new first parameter as the partial result:
+Para começar, poderíamos alterar a assinatura da nossa função `sum(..)` para ter um novo primeiro parâmetro como o resultado parcial:
 
 ```js
 function sum(result,num1,...nums) {
@@ -451,7 +451,7 @@ function sum(result,num1,...nums) {
 }
 ```
 
-Now, we should pre-calculate the addition of `result` and `num1`, and pass that along:
+Agora, devemos pré-calcular a soma de `result` e `num1`, e passar isso adiante:
 
 ```js
 "use strict";
@@ -463,17 +463,17 @@ function sum(result,num1,...nums) {
 }
 ```
 
-Now our `sum(..)` is in PTC form! Yay!
+Agora nossa `sum(..)` está em forma PTC! Eba!
 
-But the downside is we now have altered the signature of the function that makes using it stranger. The caller essentially has to pass `0` as the first argument ahead of the rest of the numbers they want to sum:
+Mas o lado ruim é que agora alteramos a assinatura da função, o que deixa seu uso mais estranho. Quem chama tem que passar `0` como primeiro argumento, antes do resto dos números que quer somar:
 
 ```js
 sum( /*initialResult=*/0, 3, 1, 17, 94, 8 );        // 123
 ```
 
-That's unfortunate.
+Isso é lamentável.
 
-Typically, people will solve this by naming their awkward-signature recursive function differently, then defining an interface function that hides the awkwardness:
+Normalmente, as pessoas resolvem isso dando outro nome à função recursiva de assinatura estranha e depois definindo uma função de interface que esconde a estranheza:
 
 ```js
 "use strict";
@@ -491,7 +491,7 @@ function sum(...nums) {
 sum( 3, 1, 17, 94, 8 );                             // 123
 ```
 
-That's better. Still unfortunate that we've now created multiple functions instead of just one. Sometimes you'll see developers "hide" the recursive function as an inner function, like this:
+Melhor. Ainda é lamentável que agora tenhamos criado múltiplas funções em vez de só uma. Às vezes você verá desenvolvedores "escondendo" a função recursiva como função interna, assim:
 
 ```js
 "use strict";
@@ -509,7 +509,7 @@ function sum(...nums) {
 sum( 3, 1, 17, 94, 8 );                             // 123
 ```
 
-The downside here is that we'll re-create that inner `sumRec(..)` function each time the outer `sum(..)` is called. So, we can go back to them being side-by-side functions, but hide them both inside an IIFE, and expose just the one we want to:
+O lado ruim aqui é que vamos recriar aquela função interna `sumRec(..)` a cada vez que a `sum(..)` externa for chamada. Então podemos voltar a tê-las como funções lado a lado, mas esconder as duas dentro de uma IIFE e expor só a que queremos:
 
 ```js
 "use strict";
@@ -531,11 +531,11 @@ var sum = (function IIFE(){
 sum( 3, 1, 17, 94, 8 );                             // 123
 ```
 
-OK, we've got PTC and we've got a nice clean signature for our `sum(..)` that doesn't require the caller to know about our implementation details. Yay!
+Certo, temos PTC e temos uma assinatura limpinha para nossa `sum(..)` que não exige que quem chama saiba dos nossos detalhes de implementação. Eba!
 
-But... wow, our simple recursive function has a lot more noise now. The readability has definitely been reduced. That's unfortunate to say the least. Sometimes, that's just the best we can do.
+Mas... uau, nossa função recursiva simples agora tem muito mais ruído. A legibilidade com certeza piorou. Isso é no mínimo lamentável. Às vezes, é o melhor que dá para fazer.
 
-Luckily, in some other cases, like the present one, there's a better way. Let's reset back to this version:
+Felizmente, em alguns outros casos, como este, existe um jeito melhor. Vamos voltar para esta versão:
 
 ```js
 "use strict";
@@ -549,7 +549,7 @@ function sum(result,num1,...nums) {
 sum( /*initialResult=*/0, 3, 1, 17, 94, 8 );        // 123
 ```
 
-What you might observe is that `result` is a number just like `num1`, which means that we can always treat the first number in our list as our running total; that includes even the first call. All we need is to rename those params to make this clear:
+O que você pode observar é que `result` é um número igual a `num1`, o que significa que podemos sempre tratar o primeiro número da nossa lista como nosso total corrente; isso inclui até a primeira chamada. Só precisamos renomear esses parâmetros para deixar isso claro:
 
 ```js
 "use strict";
@@ -563,20 +563,20 @@ function sum(num1,num2,...nums) {
 sum( 3, 1, 17, 94, 8 );                             // 123
 ```
 
-Awesome. That's much better, huh!? I think this pattern achieves a good balance between declarative/reasonable and performant.
+Ótimo. Bem melhor, né!? Acho que esse padrão alcança um bom equilíbrio entre declarativo/razoável e performático.
 
-Let's try refactoring with PTC once more, revisiting our earlier `maxEven(..)` (currently not PTC). We'll observe that similar to keeping the sum as the first argument, we can narrow the list of numbers one at a time, keeping the first argument as the highest even we've come across thus far.
+Vamos tentar refatorar com PTC mais uma vez, revisitando nossa `maxEven(..)` de antes (no momento, não PTC). Vamos observar que, de forma parecida com manter a soma como primeiro argumento, podemos ir estreitando a lista de números um de cada vez, mantendo o primeiro argumento como o maior par encontrado até agora.
 
-For clarity, the algorithm strategy (similar to what we discussed earlier) we might use:
+Para clareza, a estratégia do algoritmo (parecida com o que discutimos antes) que poderíamos usar:
 
-1. Start by comparing the first two numbers, `num1` and `num2`.
-2. Is `num1` even, and is `num1` greater than `num2`? If so, keep `num1`.
-3. If `num2` is even, keep it (store in `num1`).
-4. Otherwise, fall back to `undefined` (store in `num1`).
-5. If there are more `nums` to consider, recursively compare them to `num1`.
-6. Finally, just return whatever value is left in `num1`.
+1. Comece comparando os dois primeiros números, `num1` e `num2`.
+2. `num1` é par, e `num1` é maior que `num2`? Se sim, mantenha `num1`.
+3. Se `num2` for par, mantenha-o (guarde em `num1`).
+4. Caso contrário, caia para `undefined` (guarde em `num1`).
+5. Se houver mais `nums` a considerar, compare-os recursivamente com `num1`.
+6. Por fim, retorne o valor que sobrar em `num1`.
 
-Our code can follow these steps almost exactly:
+Nosso código pode seguir esses passos quase exatamente:
 
 ```js
 "use strict";
@@ -593,21 +593,21 @@ function maxEven(num1,num2,...nums) {
 }
 ```
 
-**Note:** The first `maxEven(..)` call is not in PTC position, but because it only passes in `num2`, it only recurses just that one level then returns right back out; this is only a trick to avoid repeating the `%` logic. As such, this call won't increase the growth of the recursive stack, any more than if that call was to an entirely different function. The second `maxEven(..)` call is the legitimate recursive call, and it is in fact in PTC position, meaning our stack won't grow as the recursion proceeds.
+**Nota:** a primeira chamada de `maxEven(..)` não está em posição PTC, mas, como só passa `num2`, ela só recursa naquele único nível e retorna logo de volta; é só um truque para evitar repetir a lógica do `%`. Sendo assim, essa chamada não aumenta o crescimento da pilha recursiva, nem mais do que se fosse para uma função totalmente diferente. A segunda chamada de `maxEven(..)` é a chamada recursiva legítima e está de fato em posição PTC, o que significa que nossa pilha não vai crescer conforme a recursão avança.
 
-It should be repeated that this example is only to illustrate the approach to moving recursion to the PTC form to optimize the stack (memory) usage. The more direct way to express a max-even algorithm might indeed be a filtering of the `nums` list for evens first, followed then by a max bubbling or even a sort.
+Vale repetir que este exemplo serve apenas para ilustrar a abordagem de mover a recursão para a forma PTC a fim de otimizar o uso da pilha (memória). A forma mais direta de expressar um algoritmo de maior par talvez seja mesmo filtrar a lista `nums` para os pares primeiro e depois fazer um bubbling de máximo ou até um sort.
 
-Refactoring recursion into PTC is admittedly a little intrusive on the simple declarative form, but it still gets the job done reasonably. Unfortunately, some kinds of recursion won't work well even with an interface function, so we'll need different strategies.
+Admitidamente, refatorar recursão para PTC é um pouco intrusivo na forma declarativa simples, mas ainda dá conta do recado razoavelmente. Infelizmente, alguns tipos de recursão não funcionam bem nem com uma função de interface, então vamos precisar de estratégias diferentes.
 
-### Continuation Passing Style (CPS)
+### Estilo de passagem de continuação (CPS)
 
-In JavaScript, the word *continuation* is often used to mean a function callback that specifies the next step(s) to execute after a certain function finishes its work. Organizing code so that each function receives another function to execute at its end is referred to as Continuation Passing Style (CPS).
+Em JavaScript, a palavra *continuação* costuma designar uma função callback que especifica o(s) próximo(s) passo(s) a executar depois que certa função termina seu trabalho. Organizar o código de forma que cada função receba outra função para executar no final é chamado de Estilo de Passagem de Continuação (CPS).
 
-Some forms of recursion cannot practically be refactored to pure PTC, especially multiple recursion. Recall the `fib(..)` function earlier, and even the mutual recursion form we derived. In both cases, there are multiple recursive calls, which effectively defeats PTC memory optimizations.
+Algumas formas de recursão não podem, na prática, ser refatoradas para PTC puro, especialmente a recursão múltipla. Lembre da função `fib(..)` de antes e até da forma com recursão mútua que derivamos. Nos dois casos há múltiplas chamadas recursivas, o que efetivamente anula as otimizações de memória do PTC.
 
-However, you can perform the first recursive call, and wrap the subsequent recursive calls in a continuation function to pass into that first call. Even though this would mean ultimately many more functions will need to be executed in the stack, as long all of them, continuations included, are in PTC form, stack memory usage will not grow unbounded.
+Porém, você pode fazer a primeira chamada recursiva e envolver as chamadas recursivas seguintes numa função de continuação para passar para aquela primeira chamada. Mesmo que isso signifique que, no fim, muitas mais funções precisarão ser executadas na pilha, desde que todas elas, continuações incluídas, estejam em forma PTC, o uso de memória da pilha não vai crescer sem limite.
 
-We could do this for `fib(..)`:
+Poderíamos fazer isso com `fib(..)`:
 
 ```js
 "use strict";
@@ -624,27 +624,27 @@ function fib(n,cont = identity) {
 }
 ```
 
-Pay close attention to what's happening here. First, we default the `cont(..)` continuation function as our [`identity(..)` utility from Chapter 3](ch3.md/#one-on-one); remember, it simply returns whatever is passed to it.
+Preste muita atenção no que acontece aqui. Primeiro, definimos a função de continuação `cont(..)` com valor padrão sendo nosso [`identity(..)` do Capítulo 3]ch3.md/#um-a-um; lembre que ela simplesmente retorna o que quer que seja passado a ela.
 
-Moreover, not just one but two continuation functions are added to the mix. The first one receives the `n2` argument, which eventually receives the computation of the `fib(n-2)` value. The next inner continuation receives the `n1` argument, which eventually is the `fib(n-1)` value. Once both `n2` and `n1` values are known, they can be added together (`n2 + n1`), and that value is passed along to the next `cont(..)` continuation step.
+Além disso, não uma, mas duas funções de continuação entram na mistura. A primeira recebe o argumento `n2`, que no fim recebe o cálculo do valor de `fib(n-2)`. A continuação interna seguinte recebe o argumento `n1`, que no fim é o valor de `fib(n-1)`. Quando os dois valores, `n2` e `n1`, são conhecidos, eles podem ser somados (`n2 + n1`), e esse valor é passado para o próximo passo de continuação `cont(..)`.
 
-Perhaps this will help mentally sort out what's going on: just like in the previous discussion when we passed partial results along instead of returning them back after the recursive stack, we're doing the same here, but each step gets wrapped in a continuation, which defers its computation. That trick allows us to perform multiple steps where each is in PTC form.
+Talvez isso ajude a organizar mentalmente o que está acontecendo: assim como na discussão anterior, em que passávamos resultados parciais adiante em vez de retorná-los depois da pilha recursiva, fazemos o mesmo aqui, mas cada passo fica envolto numa continuação, que adia seu cálculo. Esse truque nos permite executar múltiplos passos em que cada um está em forma PTC.
 
-In static languages, CPS is often an opportunity for tail calls the compiler can automatically identify and rearrange recursive code to take advantage of. Unfortunately, that doesn't really apply to the nature of JS.
+Em linguagens estáticas, o CPS costuma ser uma oportunidade para chamadas de cauda que o compilador consegue identificar automaticamente e para as quais consegue reorganizar o código recursivo, a fim de aproveitá-las. Infelizmente, isso não se aplica muito bem à natureza do JS.
 
-In JavaScript, you'd likely need to write the CPS form yourself. It's clunkier, for sure; the declarative notation-like form has certainly been obscured. But overall, this form is still more declarative than the `for`-loop imperative implementation.
+Em JavaScript, você provavelmente vai precisar escrever a forma CPS na mão. Ela é mais desengonçada, sem dúvida; a forma declarativa parecida com notação com certeza ficou ofuscada. Mas, no geral, essa forma ainda é mais declarativa que a implementação imperativa com laço `for`.
 
-**Warning:** One major caveat that should be noted is that in CPS, creating the extra inner continuation functions still consumes memory, but of a different sort. Instead of piling up stack frames, the closures just consume free memory (typically, from the heap). Engines don't seem to apply the `RangeError` limits in these cases, but that doesn't mean your memory usage is fixed in scale.
+**Atenção:** uma ressalva importante é que, no CPS, criar as funções de continuação internas extras ainda consome memória, mas de um tipo diferente. Em vez de empilhar quadros de pilha, as closures apenas consomem memória livre (normalmente, do heap). Os engines não parecem aplicar os limites de `RangeError` nesses casos, mas isso não significa que seu uso de memória seja fixo em escala.
 
-### Trampolines
+### Trampolins
 
-Where CPS creates continuations and passes them along, another technique for alleviating memory pressure is called trampolines. In this style of code, CPS-like continuations are created, but instead of passed in, they are shallowly returned.
+Enquanto o CPS cria continuações e as passa adiante, outra técnica para aliviar a pressão de memória se chama trampolins. Nesse estilo de código, continuações parecidas com as do CPS são criadas, mas, em vez de passadas, são retornadas superficialmente.
 
-Instead of functions calling functions, the stack never goes beyond depth of one, because each function just returns the next function that should be called. A loop simply keeps running each returned function until there are no more functions to run.
+Em vez de funções chamando funções, a pilha nunca passa da profundidade um, porque cada função apenas retorna a próxima função que deveria ser chamada. Um laço simplesmente continua executando cada função retornada até não haver mais funções para rodar.
 
-One advantage with trampolines is you aren't limited to environments that support PTC; another is that each function call is regular, not PTC optimized, so it may run quicker.
+Uma vantagem dos trampolins é que você não fica limitado a ambientes que suportam PTC; outra é que cada chamada de função é normal, não otimizada por PTC, então pode rodar mais rápido.
 
-Let's sketch out a `trampoline(..)` utility:
+Vamos esboçar um utilitário `trampoline(..)`:
 
 ```js
 function trampoline(fn) {
@@ -660,9 +660,9 @@ function trampoline(fn) {
 }
 ```
 
-As long as a function is returned, the loop keeps going, executing that function and capturing its return, then checking its type. Once a non-function comes back, the trampoline assumes the function calling is complete, and just gives back the value.
+Enquanto uma função for retornada, o laço continua, executando essa função, capturando seu retorno e checando seu tipo. Quando volta algo que não é função, o trampolim assume que a chamada de funções terminou e simplesmente devolve o valor.
 
-Because each continuation needs to return another continuation, we'll need to use the earlier trick of forward-passing the partial result as an argument. Here's how we could use this utility with our earlier example of summation of a list of numbers:
+Como cada continuação precisa retornar outra continuação, vamos precisar usar o truque anterior de passar adiante o resultado parcial como argumento. Veja como poderíamos usar esse utilitário com nosso exemplo anterior de somatório de uma lista de números:
 
 ```js
 var sum = trampoline(
@@ -681,18 +681,18 @@ for (let i=0; i<20000; i++) {
 sum( ...xs );                   // 199990000
 ```
 
-The downside is that a trampoline requires you to wrap your recursive function in the trampoline driving function; moreover, just like CPS, closures are created for each continuation. However, unlike CPS, each continuation function returned runs and finishes right away, so the engine won't have to accumulate a growing amount of closure memory while the call stack depth of the problem is exhausted.
+O lado ruim é que um trampolim exige que você envolva sua função recursiva na função condutora do trampolim; além disso, assim como no CPS, closures são criadas para cada continuação. Porém, diferente do CPS, cada função de continuação retornada roda e termina na hora, então o engine não precisa acumular uma quantidade crescente de memória de closures enquanto a profundidade da pilha de chamadas do problema é esgotada.
 
-Beyond execution and memory performance, the advantage of trampolines over CPS is that they're less intrusive on the declarative recursion form, in that you don't have to change the function signature to receive a continuation function argument. Trampolines are not ideal, but they can be effective in your balancing act between imperative looping code and declarative recursion.
+Além da performance de execução e de memória, a vantagem dos trampolins sobre o CPS é que eles são menos intrusivos na forma declarativa de recursão, no sentido de que você não precisa mudar a assinatura da função para receber um argumento de função de continuação. Trampolins não são ideais, mas podem ser eficazes no seu malabarismo entre código imperativo com laços e recursão declarativa.
 
-## Summary
+## Resumo
 
-Recursion is when a function recursively calls itself. Heh. A recursive definition for recursion. Get it!?
+Recursão é quando uma função chama a si mesma recursivamente. Heh. Uma definição recursiva de recursão. Sacou!?
 
-Direct recursion is a function that makes at least one call to itself, and it keeps dispatching to itself until it satisfies a base condition. Multiple recursion (like binary recursion) is when a function calls itself multiple times. Mutual recursion is when two or more functions recursively loop by *mutually* calling each other.
+Recursão direta é uma função que faz pelo menos uma chamada a si mesma e continua despachando para si até satisfazer uma condição de base. Recursão múltipla (como a recursão binária) é quando uma função chama a si mesma várias vezes. Recursão mútua é quando duas ou mais funções fazem um laço recursivo chamando umas às outras *mutuamente*.
 
-The upside of recursion is that it's more declarative and thus typically more readable. The downside is usually performance, but more memory constraints even than execution speed.
+O lado bom da recursão é que ela é mais declarativa e, portanto, costuma ser mais legível. O lado ruim normalmente é a performance, mas mais ainda as restrições de memória do que a velocidade de execução.
 
-Tail calls alleviate the memory pressure by reusing/discarding stack frames. JavaScript requires strict mode and proper tail calls (PTC) to take advantage of this "optimization". There are several techniques we can mix-n-match to refactor a non-PTC recursive function to PTC form, or at least avoid the memory constraints by flattening the stack.
+Chamadas de cauda aliviam a pressão de memória reutilizando/descartando quadros de pilha. O JavaScript exige modo estrito e chamadas de cauda próprias (PTC) para aproveitar essa "otimização". Existem várias técnicas que podemos misturar e combinar para refatorar uma função recursiva não PTC para a forma PTC, ou pelo menos evitar as restrições de memória achatando a pilha.
 
-Remember: recursion should be used to make code more readable. If you misuse or abuse recursion, the readability will end up worse than the imperative form. Don't do that!
+Lembre-se: a recursão deve ser usada para deixar o código mais legível. Se você usar mal ou abusar da recursão, a legibilidade vai acabar pior que a da forma imperativa. Não faça isso!

@@ -1,61 +1,61 @@
 # Functional-Light JavaScript
-# Chapter 2: The Nature Of Functions
+# Capítulo 2: A Natureza das Funções
 
-Functional Programming is **not just programming with the `function` keyword.** Oh, if only it was that easy -- I could end the book right here! Nevertheless, functions really *are* at the center of FP. And it's how we use functions that makes our code *functional*.
+Programação Funcional **não é só programar com a palavra-chave `function`.** Ah, se fosse fácil assim — eu poderia encerrar o livro aqui mesmo! Ainda assim, funções *são* de fato o centro da FP. E é o jeito como usamos funções que torna nosso código *funcional*.
 
-But how sure are you that you know what *function* really means?
+Mas quão certo você está de que sabe o que *função* realmente significa?
 
-In this chapter, we're going to lay the groundwork for the rest of the book by exploring all the foundational aspects of functions. Actually, this is a review of all the things even a non-FP programmer should know about functions. But certainly if we want to get the most out of FP concepts, it's essential we *know* functions inside and out.
+Neste capítulo, vamos preparar o terreno para o resto do livro explorando todos os aspectos fundamentais das funções. Na verdade, isso é uma revisão de tudo o que até um programador não-FP deveria saber sobre funções. Mas, com certeza, se queremos tirar o máximo proveito dos conceitos de FP, é essencial *conhecer* funções de ponta a ponta.
 
-Brace yourself, because there's a lot more to the function than you may have realized.
+Prepare-se, porque tem muito mais em uma função do que você talvez tenha percebido.
 
-## What Is a Function?
+## O que é uma função?
 
-The question "What is a function?" superficially seems to have an obvious answer: a function is a collection of code that can be executed one or more times.
+A pergunta "O que é uma função?" superficialmente parece ter uma resposta óbvia: uma função é uma coleção de código que pode ser executada uma ou mais vezes.
 
-While this definition is reasonable, it's missing some very important essence that is the core of a *function* as it applies to FP. So let's dig below the surface to understand functions more completely.
+Embora essa definição seja razoável, falta nela uma essência muito importante, que é o âmago de uma *função* no sentido que se aplica à FP. Então vamos cavar abaixo da superfície para entender funções de forma mais completa.
 
-### Brief Math Review
+### Uma rápida revisão de matemática
 
-I know I've promised we'd stay away from math as much as possible, but bear with me for a moment as we quickly observe some fundamental things about functions and graphs from algebra before we proceed.
+Eu sei que prometi que ficaríamos longe da matemática o máximo possível, mas tenha paciência comigo por um instante enquanto observamos rapidinho algumas coisas fundamentais sobre funções e gráficos, vindas da álgebra, antes de prosseguir.
 
-Do you remember learning anything about `f(x)` back in school? What about the equation `y = f(x)`?
+Você lembra de ter aprendido algo sobre `f(x)` na escola? E sobre a equação `y = f(x)`?
 
-Let's say an equation is defined like this: <code>f(x) = 2x<sup>2</sup> + 3</code>. What does that mean? What does it mean to graph that equation? Here's the graph:
+Digamos que uma equação seja definida assim: <code>f(x) = 2x<sup>2</sup> + 3</code>. O que isso significa? O que significa plotar essa equação em um gráfico? Aqui está o gráfico:
 
 <p align="center">
     <img src="images/fig1.png" width="40%">
 </p>
 
-What you can notice is that for any value of `x`, say `2`, if you plug it into the equation, you get `11`. What is `11`, though? It's the *return value* of the `f(x)` function, which earlier we said represents a `y` value.
+O que você pode notar é que, para qualquer valor de `x`, digamos `2`, se você o colocar na equação, obtém `11`. Mas o que é `11`? É o *valor de retorno* da função `f(x)`, que antes dissemos representar um valor `y`.
 
-In other words, we can choose to interpret the input and output values as a point at `(2,11)` on that curve in the graph. And for every value of `x` we plug in, we get another `y` value that pairs with it as a coordinate for a point. Another is `(0,3)`, and another is `(-1,5)`. Put all those points together, and you have the graph of that parabolic curve as shown here.
+Em outras palavras, podemos optar por interpretar os valores de entrada e saída como um ponto em `(2,11)` naquela curva do gráfico. E para cada valor de `x` que colocamos, obtemos outro valor `y` que se combina com ele como coordenada de um ponto. Outro é `(0,3)`, e outro é `(-1,5)`. Junte todos esses pontos e você tem o gráfico daquela curva parabólica como mostrado aqui.
 
-So what's any of this got to do with FP?
+Então o que tudo isso tem a ver com FP?
 
-In math, a function always takes input(s), and always gives an output. A term you'll often hear around FP is "morphism"; this is a fancy way of describing a set of values that maps to another set of values, like the inputs of a function related to the outputs of that function.
+Na matemática, uma função sempre recebe entrada(s) e sempre dá uma saída. Um termo que você vai ouvir bastante em torno da FP é "morfismo"; é um jeito elegante de descrever um conjunto de valores que mapeia para outro conjunto de valores, como as entradas de uma função relacionadas às saídas dessa função.
 
-In algebraic math, those inputs and outputs are often interpreted as components of coordinates to be graphed. In our programs, however, we can define functions with all sorts of input(s) and output(s), even though they'll rarely be interpreted as a visually plotted curve on a graph.
+Na matemática algébrica, essas entradas e saídas costumam ser interpretadas como componentes de coordenadas a serem plotadas. Nos nossos programas, porém, podemos definir funções com todo tipo de entrada(s) e saída(s), mesmo que raramente elas sejam interpretadas como uma curva visualmente plotada num gráfico.
 
-### Function vs Procedure
+### Função vs procedimento
 
-So why all the talk of math and graphs? Because essentially Functional Programming is about embracing using functions as *functions* in this mathematical sense.
+Então por que toda essa conversa de matemática e gráficos? Porque, essencialmente, Programação Funcional é sobre abraçar o uso de funções como *funções* nesse sentido matemático.
 
-You may be more accustomed to thinking of functions as procedures. What's the difference? A procedure is an arbitrary collection of functionality. It may have inputs, it may not. It may have an output (`return` value), it may not.
+Você talvez esteja mais acostumado a pensar em funções como procedimentos. Qual é a diferença? Um procedimento é uma coleção arbitrária de funcionalidade. Pode ter entradas, pode não ter. Pode ter uma saída (valor de `return`), pode não ter.
 
-A function takes input(s) and definitely always has a `return` value.
+Uma função recebe entrada(s) e definitivamente sempre tem um valor de `return`.
 
-If you plan to do Functional Programming, **you should be using functions as much as possible**, and trying to avoid procedures wherever possible. All your `function`s should take input(s) and return output(s).
+Se você pretende fazer Programação Funcional, **deveria usar funções o máximo possível**, e tentar evitar procedimentos sempre que der. Todas as suas `function`s deveriam receber entrada(s) e retornar saída(s).
 
-Why? The answer to that will have many levels of meaning that we'll uncover throughout this book.
+Por quê? A resposta para isso terá muitos níveis de significado que vamos desvendar ao longo deste livro.
 
-## Function Input
+## Entrada de função
 
-So far, we can conclude that functions must expect input. But let's dig into how function inputs work.
+Até aqui, podemos concluir que funções precisam esperar entrada. Mas vamos mergulhar em como as entradas de função funcionam.
 
-You sometimes hear people refer to these inputs as "arguments" and sometimes as "parameters". So what's that all about?
+Você às vezes ouve as pessoas se referirem a essas entradas como "argumentos" e às vezes como "parâmetros". Então, o que é isso?
 
-*Arguments* are the values you pass in, and *parameters* are the named variables inside the function that receive those passed-in values. Example:
+*Argumentos* são os valores que você passa, e *parâmetros* são as variáveis nomeadas dentro da função que recebem esses valores passados. Exemplo:
 
 ```js
 function foo(x,y) {
@@ -67,15 +67,15 @@ var a = 3;
 foo( a, a * 2 );
 ```
 
-`a` and `a * 2` (actually, the result of `a * 2`, which is `6`) are the *arguments* to the `foo(..)` call. `x` and `y` are the *parameters* that receive the argument values (`3` and `6`, respectively).
+`a` e `a * 2` (na verdade, o resultado de `a * 2`, que é `6`) são os *argumentos* da chamada `foo(..)`. `x` e `y` são os *parâmetros* que recebem os valores dos argumentos (`3` e `6`, respectivamente).
 
-**Note:** In JavaScript, there's no requirement that the number of *arguments* matches the number of *parameters*. If you pass more *arguments* than you have declared *parameters* to receive them, the values pass in just fine untouched. These values can be accessed in a few different ways, including the old-school `arguments` object you may have heard of before. If you pass fewer *arguments* than the declared *parameters*, each unmatched parameter is treated as an "undefined" variable, meaning it's present and available in the scope of the function, but just starts out with the empty `undefined` value.
+**Nota:** Em JavaScript, não existe exigência de que o número de *argumentos* corresponda ao número de *parâmetros*. Se você passar mais *argumentos* do que *parâmetros* declarados para recebê-los, os valores passam sem problema, intactos. Esses valores podem ser acessados de algumas formas diferentes, incluindo o velho objeto `arguments` do qual você talvez já tenha ouvido falar. Se você passar menos *argumentos* do que *parâmetros* declarados, cada parâmetro sem correspondência é tratado como uma variável "undefined", ou seja, ele está presente e disponível no escopo da função, mas começa com o valor vazio `undefined`.
 
-### Defaulting Parameters
+### Parâmetros com valor padrão
 
-As of ES6, parameters can declare *default values*. In the case where the argument for that parameter is not passed, or it's passed the value `undefined`, the default assignment expression is substituted.
+A partir do ES6, parâmetros podem declarar *valores padrão*. No caso em que o argumento para aquele parâmetro não é passado, ou recebe o valor `undefined`, a expressão de atribuição padrão é substituída.
 
-Consider:
+Considere:
 
 ```js
 function foo(x = 3) {
@@ -88,11 +88,11 @@ foo( null );            // null
 foo( 0 );               // 0
 ```
 
-It's always a good practice to think about any default cases that can aid the usability of your functions. However, defaulting parameters can lead to more complexity in terms of reading and understanding the variations of how a function is called. Be judicious in how much you rely on this feature.
+É sempre uma boa prática pensar em quaisquer casos padrão que possam ajudar na usabilidade das suas funções. No entanto, parâmetros com valor padrão podem trazer mais complexidade na hora de ler e entender as variações de como uma função é chamada. Seja criterioso quanto ao quanto você depende desse recurso.
 
-### Counting Inputs
+### Contando entradas
 
-The number of arguments a function "expects" -- how many arguments you'll likely want to pass to it -- is determined by the number of parameters that are declared:
+O número de argumentos que uma função "espera" — quantos argumentos você provavelmente vai querer passar para ela — é determinado pelo número de parâmetros declarados:
 
 ```js
 function foo(x,y,z) {
@@ -100,11 +100,11 @@ function foo(x,y,z) {
 }
 ```
 
-`foo(..)` *expects* three arguments, because it has three declared parameters. This count has a special term: arity. Arity is the number of parameters in a function declaration. The arity of `foo(..)` is `3`.
+`foo(..)` *espera* três argumentos, porque tem três parâmetros declarados. Essa contagem tem um termo especial: aridade. Aridade é o número de parâmetros em uma declaração de função. A aridade de `foo(..)` é `3`.
 
-Furthermore, a function with arity 1 is also called "unary", a function with arity 2 is also called "binary", and a function with arity 3 or higher is called "n-ary".
+Além disso, uma função com aridade 1 também é chamada de "unária", uma função com aridade 2 também é chamada de "binária", e uma função com aridade 3 ou mais é chamada de "n-ária".
 
-You may wish to inspect a function reference during the runtime of a program to determine its arity. This can be done with the `length` property of that function reference:
+Você pode querer inspecionar uma referência de função durante a execução de um programa para determinar sua aridade. Isso pode ser feito com a propriedade `length` dessa referência de função:
 
 ```js
 function foo(x,y,z) {
@@ -114,9 +114,9 @@ function foo(x,y,z) {
 foo.length;             // 3
 ```
 
-One reason for determining the arity during execution would be if a piece of code received a function reference from multiple sources, and sent different values depending on the arity of each.
+Um motivo para determinar a aridade durante a execução seria se um trecho de código recebesse uma referência de função de múltiplas fontes e enviasse valores diferentes dependendo da aridade de cada uma.
 
-For example, imagine a case where an `fn` function reference could expect one, two, or three arguments, but you always want to just pass a variable `x` in the last position:
+Por exemplo, imagine um caso em que uma referência de função `fn` pudesse esperar um, dois ou três argumentos, mas você sempre quisesse passar apenas uma variável `x` na última posição:
 
 ```js
 // `fn` is set to some function reference
@@ -133,9 +133,9 @@ else if (fn.length == 3) {
 }
 ```
 
-**Tip:** The `length` property of a function is read-only and it's determined at the time you declare the function. It should be thought of as essentially a piece of metadata that describes something about the intended usage of the function.
+**Dica:** A propriedade `length` de uma função é somente leitura e é determinada no momento em que você declara a função. Ela deve ser pensada como, essencialmente, um pedaço de metadados que descreve algo sobre o uso pretendido da função.
 
-One gotcha to be aware of is that certain kinds of parameter list variations can make the `length` property of the function report something different than you might expect:
+Uma pegadinha a se observar é que certos tipos de variações na lista de parâmetros podem fazer a propriedade `length` da função reportar algo diferente do que você talvez espere:
 
 ```js
 function foo(x,y = 2) {
@@ -155,7 +155,7 @@ bar.length;             // 1
 baz.length;             // 1
 ```
 
-What about counting the number of arguments the current function call received? This was once trivial, but now the situation is slightly more complicated. Each function has an `arguments` object (array-like) available that holds a reference to each of the arguments passed in. You can then inspect the `length` property of `arguments` to figure out how many were actually passed:
+E quanto a contar o número de argumentos que a chamada atual da função recebeu? Isso antes era trivial, mas agora a situação é um pouco mais complicada. Cada função tem um objeto `arguments` (semelhante a array) disponível, que guarda uma referência a cada um dos argumentos passados. Você pode então inspecionar a propriedade `length` de `arguments` para descobrir quantos foram realmente passados:
 
 ```js
 function foo(x,y,z) {
@@ -165,23 +165,23 @@ function foo(x,y,z) {
 foo( 3, 4 );    // 2
 ```
 
-As of ES5 (and strict mode, specifically), `arguments` is considered by some to be sort of deprecated; many avoid using it if possible. In JS, we "never" break backward compatibility no matter how helpful that may be for future progress, so `arguments` will never be removed. But it's now commonly suggested that you avoid using it whenever possible.
+A partir do ES5 (e do modo estrito, especificamente), `arguments` é considerado por alguns como meio que obsoleto; muitos evitam usá-lo se possível. Em JS, nós "nunca" quebramos a compatibilidade com versões anteriores, por mais que isso pudesse ajudar no progresso futuro, então `arguments` nunca será removido. Mas hoje em dia é comum sugerirem que você evite usá-lo sempre que possível.
 
-However, I suggest that `arguments.length`, and only that, is OK to keep using for those cases where you need to care about the passed number of arguments. A future version of JS might possibly add a feature that offers the ability to determine the number of arguments passed without consulting `arguments.length`; if that happens, then we can fully drop usage of `arguments`!
+Contudo, eu sugiro que `arguments.length`, e só ele, é OK continuar usando naqueles casos em que você precisa se importar com o número de argumentos passados. Uma versão futura de JS talvez adicione um recurso que ofereça a capacidade de determinar o número de argumentos passados sem consultar `arguments.length`; se isso acontecer, aí podemos abandonar de vez o uso de `arguments`!
 
-Be careful: **never** access arguments positionally, like `arguments[1]`. Stick to `arguments.length` only, and only if you must.
+Cuidado: **nunca** acesse argumentos por posição, como `arguments[1]`. Fique só com `arguments.length`, e só se você precisar.
 
-Except, how will you access an argument that was passed in a position beyond the declared parameters? I'll answer that in a moment; but first, take a step back and ask yourself, "Why would I want to do that?" Seriously. Think about that closely for a minute.
+Só que, como você vai acessar um argumento que foi passado numa posição além dos parâmetros declarados? Eu respondo isso daqui a pouco; mas primeiro, dê um passo atrás e se pergunte: "Por que eu iria querer fazer isso?" Sério. Pense nisso com atenção por um minuto.
 
-It should be pretty rare that this occurs; it shouldn't be something you regularly expect or rely on when writing your functions. If you find yourself in such a scenario, spend an extra 20 minutes trying to design the interaction with that function in a different way. Name that extra argument even if it's exceptional.
+Deveria ser bem raro que isso acontecesse; não deveria ser algo que você espera ou em que se apoia regularmente ao escrever suas funções. Se você se pegar numa situação dessas, gaste uns 20 minutos a mais tentando projetar a interação com essa função de outra forma. Dê um nome a esse argumento extra, mesmo que seja excepcional.
 
-A function signature that accepts an indeterminate amount of arguments is referred to as a variadic function. Some people prefer this style of function design, but I think you'll find that often the FPer wants to avoid these where possible.
+Uma assinatura de função que aceita uma quantidade indeterminada de argumentos é chamada de função variádica. Algumas pessoas preferem esse estilo de design de função, mas acho que você vai notar que, muitas vezes, quem faz FP quer evitar isso quando possível.
 
-OK, enough harping on that point.
+OK, chega de insistir nesse ponto.
 
-Say you do need to access the arguments in a positional array-like way, possibly because you're accessing an argument that doesn't have a formal parameter at that position. How do we do it?
+Digamos que você precise mesmo acessar os argumentos de um jeito posicional, semelhante a array, talvez porque esteja acessando um argumento que não tem um parâmetro formal naquela posição. Como fazemos isso?
 
-ES6 to the rescue! Let's declare our function with the `...` operator -- variously referred to as "spread", "rest", or (my preference) "gather":
+O ES6 ao resgate! Vamos declarar nossa função com o operador `...` — chamado de várias formas: "spread", "rest" ou (minha preferência) "gather" (juntar):
 
 ```js
 function foo(x,y,z,...args) {
@@ -189,7 +189,7 @@ function foo(x,y,z,...args) {
 }
 ```
 
-See the `...args` in the parameter list? That's an ES6 declarative form that tells the engine to collect (ahem, "gather") all remaining arguments (if any) not assigned to named parameters, and put them in a real array named `args`. `args` will always be an array, even if it's empty. But it **will not** include values that are assigned to the `x`, `y`, and `z` parameters, only anything else that's passed in beyond those first three values:
+Viu o `...args` na lista de parâmetros? É uma forma declarativa do ES6 que diz ao motor para coletar (hã, "juntar") todos os argumentos restantes (se houver) não atribuídos a parâmetros nomeados, e colocá-los num array de verdade chamado `args`. `args` sempre será um array, mesmo que vazio. Mas ele **não** incluirá os valores atribuídos aos parâmetros `x`, `y` e `z`, apenas qualquer outra coisa passada além desses três primeiros valores:
 
 ```js
 function foo(x,y,z,...args) {
@@ -202,11 +202,11 @@ foo( 1, 2, 3, 4 );      // 1 2 3 [ 4 ]
 foo( 1, 2, 3, 4, 5 );   // 1 2 3 [ 4, 5 ]
 ```
 
-So, if you *really* want to design a function that can account for an arbitrary number of arguments to be passed in, use `...args` (or whatever name you like) on the end. Now, you'll have a real, non-deprecated, non-yucky array to access those argument values from.
+Então, se você *realmente* quer projetar uma função que dê conta de um número arbitrário de argumentos passados, use `...args` (ou o nome que preferir) no final. Agora você terá um array de verdade, não obsoleto e não nojento, de onde acessar esses valores de argumento.
 
-Just pay attention to the fact that the value `4` is at position `0` of that `args`, not position `3`. And its `length` value won't include those three `1`, `2`, and `3` values. `...args` gathers everything else, not including the `x`, `y`, and `z`.
+Só preste atenção ao fato de que o valor `4` está na posição `0` desse `args`, não na posição `3`. E o `length` dele não vai incluir aqueles três valores `1`, `2` e `3`. `...args` junta todo o resto, sem incluir `x`, `y` e `z`.
 
-You *can* use the `...` operator in the parameter list even if there's no other formal parameters declared:
+Você *pode* usar o operador `...` na lista de parâmetros mesmo que não haja outros parâmetros formais declarados:
 
 ```js
 function foo(...args) {
@@ -214,11 +214,11 @@ function foo(...args) {
 }
 ```
 
-Now `args` will be the full array of arguments, whatever they are, and you can use `args.length` to know exactly how many arguments have been passed in. And you're safe to use `args[1]` or `args[317]` if you so choose. Please don't pass in 318 arguments, though.
+Agora `args` será o array completo de argumentos, sejam eles quais forem, e você pode usar `args.length` para saber exatamente quantos argumentos foram passados. E você está à vontade para usar `args[1]` ou `args[317]`, se quiser. Só não passe 318 argumentos, por favor.
 
-### Arrays of Arguments
+### Arrays de argumentos
 
-What if you wanted to pass along an array of values as the arguments to a function call?
+E se você quisesse passar um array de valores como os argumentos de uma chamada de função?
 
 ```js
 function foo(...args) {
@@ -230,9 +230,9 @@ var arr = [ 1, 2, 3, 4, 5 ];
 foo( ...arr );                      // 4
 ```
 
-Our new friend `...` is used, but now not just in the parameter list; it's also used in the argument list at the call-site. It has the opposite behavior in this context. In a parameter list, we said it *gathered* arguments together. In an argument list, it *spreads* them out. So the contents of `arr` are actually spread out as individual arguments to the `foo(..)` call. Do you see how that's different from just passing in a reference to the whole `arr` array?
+Nosso novo amigo `...` é usado, mas agora não só na lista de parâmetros; ele também é usado na lista de argumentos no local da chamada. Nesse contexto, ele tem o comportamento oposto. Na lista de parâmetros, dissemos que ele *junta* argumentos. Na lista de argumentos, ele os *espalha*. Então o conteúdo de `arr` é de fato espalhado como argumentos individuais para a chamada `foo(..)`. Você percebe como isso é diferente de simplesmente passar uma referência ao array `arr` inteiro?
 
-By the way, multiple values and `...` spreadings can be interleaved, as you see fit:
+Aliás, múltiplos valores e espalhamentos com `...` podem ser intercalados, como você achar melhor:
 
 ```js
 var arr = [ 2 ];
@@ -240,15 +240,15 @@ var arr = [ 2 ];
 foo( 1, ...arr, 3, ...[4,5] );      // 4
 ```
 
-Think of `...` in this symmetric sense: in a value-list position, it *spreads*. In an assignment position -- like a parameter list, because arguments get *assigned to* parameters -- it *gathers*.
+Pense em `...` nesse sentido simétrico: numa posição de lista de valores, ele *espalha*. Numa posição de atribuição — como numa lista de parâmetros, porque argumentos são *atribuídos a* parâmetros — ele *junta*.
 
-Whichever behavior you invoke, `...` makes working with arrays of arguments much easier. Gone are the days of `slice(..)`, `concat(..)`, and `apply(..)` to wrangle our argument value arrays.
+Seja qual for o comportamento que você invoque, `...` torna o trabalho com arrays de argumentos muito mais fácil. Foram-se os dias de `slice(..)`, `concat(..)` e `apply(..)` para manipular nossos arrays de valores de argumento.
 
-**Tip:** Actually, these methods are not entirely useless. There will be a few places we rely on them throughout the code in this book. But certainly in most places, `...` will be much more declaratively readable, and preferable as a result.
+**Dica:** Na verdade, esses métodos não são de todo inúteis. Haverá alguns lugares em que vamos depender deles ao longo do código deste livro. Mas certamente na maioria dos lugares, `...` será muito mais legível de forma declarativa, e preferível por isso.
 
-### Parameter Destructuring
+### Desestruturação de parâmetros
 
-Consider the variadic `foo(..)` from the previous section:
+Considere a `foo(..)` variádica da seção anterior:
 
 ```js
 function foo(...args) {
@@ -258,7 +258,7 @@ function foo(...args) {
 foo( ...[1,2,3] );
 ```
 
-What if we wanted to change that interaction so the caller of our function passes in an array of values instead of individual argument values? Just drop the two `...` usages:
+E se quiséssemos mudar essa interação para que quem chama nossa função passe um array de valores em vez de valores de argumento individuais? É só tirar os dois usos de `...`:
 
 ```js
 function foo(args) {
@@ -268,11 +268,11 @@ function foo(args) {
 foo( [1,2,3] );
 ```
 
-Simple enough. But what if now we wanted to give a parameter name to each of the first two values in the passed-in array? We aren't declaring individual parameters anymore, so it seems we lost that ability.
+Simples o bastante. Mas e se agora quiséssemos dar um nome de parâmetro a cada um dos dois primeiros valores do array passado? Não estamos mais declarando parâmetros individuais, então parece que perdemos essa capacidade.
 
-Thankfully, ES6 destructuring is the answer. Destructuring is a way to declare a *pattern* for the kind of structure (object, array, etc.) that you expect to see, and how decomposition (assignment) of its individual parts should be processed.
+Felizmente, a desestruturação do ES6 é a resposta. Desestruturação é uma forma de declarar um *padrão* para o tipo de estrutura (objeto, array etc.) que você espera ver, e como a decomposição (atribuição) de suas partes individuais deve ser processada.
 
-Consider:
+Considere:
 
 <a name="funcparamdestr"></a>
 
@@ -284,13 +284,13 @@ function foo( [x,y,...args] = [] ) {
 foo( [1,2,3] );
 ```
 
-Do you spot the `[ .. ]` brackets around the parameter list now? This is called array parameter destructuring.
+Você percebe os colchetes `[ .. ]` em volta da lista de parâmetros agora? Isso se chama desestruturação de parâmetro de array.
 
-In this example, destructuring tells the engine that an array is expected in this assignment position (aka parameter). The pattern says to take the first value of that array and assign to a local parameter variable called `x`, the second to `y`, and whatever is left is *gathered* into `args`.
+Neste exemplo, a desestruturação diz ao motor que um array é esperado nessa posição de atribuição (também conhecida como parâmetro). O padrão diz para pegar o primeiro valor desse array e atribuir a uma variável de parâmetro local chamada `x`, o segundo a `y`, e o que sobrar é *juntado* em `args`.
 
-### The Importance of Declarative Style
+### A importância do estilo declarativo
 
-Considering the destructured `foo(..)` we just looked at, we could instead have processed the parameters manually:
+Considerando a `foo(..)` desestruturada que acabamos de ver, poderíamos, em vez disso, ter processado os parâmetros manualmente:
 
 ```js
 function foo(params) {
@@ -302,45 +302,19 @@ function foo(params) {
 }
 ```
 
-But here we highlight a principle we only briefly introduced in [Chapter 1](ch1.md/#readability): declarative code communicates more effectively than imperative code.
+Mas aqui destacamos um princípio que só apresentamos brevemente no [Capítulo 1]ch1.md/#legibilidade: código declarativo comunica mais efetivamente do que código imperativo.
 
-Declarative code (for example, the destructuring in the former `foo(..)` snippet, or the `...` operator usages) focuses on what the outcome of a piece of code should be.
+Código declarativo (por exemplo, a desestruturação no primeiro trecho de `foo(..)`, ou os usos do operador `...`) foca em qual deve ser o resultado de um trecho de código.
 
-Imperative code (such as the manual assignments in the latter snippet) focuses more on how to get the outcome. If you later read such imperative code, you have to mentally execute all of it to understand the desired outcome. The outcome is *coded* there, but it's not as clear because it's clouded by the details of *how* we get there.
+Código imperativo (como as atribuições manuais no segundo trecho) foca mais em como chegar ao resultado. Se você depois ler esse código imperativo, tem que executá-lo mentalmente inteiro para entender o resultado desejado. O resultado está *codificado* ali, mas não é tão claro porque fica nublado pelos detalhes de *como* chegamos lá.
 
-The earlier `foo(..)` is regarded as more readable, because the destructuring hides the unnecessary details of *how* to manage the parameter inputs; the reader is free to focus only on *what* we will do with those parameters. That's clearly the most important concern, so it's what the reader should be focused on to understand the code most completely.
+A `foo(..)` anterior é considerada mais legível, porque a desestruturação esconde os detalhes desnecessários de *como* gerenciar as entradas dos parâmetros; o leitor fica livre para focar só no *que* faremos com esses parâmetros. Essa é claramente a preocupação mais importante, então é nela que o leitor deveria estar focado para entender o código o mais completamente possível.
 
-Wherever possible, and to whatever degrees our language and our libraries/frameworks will let us, **we should be striving for declarative, self-explanatory code.**
+Sempre que possível, e em qualquer grau que nossa linguagem e nossas bibliotecas/frameworks permitirem, **deveríamos buscar código declarativo e autoexplicativo.**
 
-## Named Arguments
+## Argumentos nomeados
 
-Just as we can destructure array parameters, we can destructure object parameters:
-
-```js
-function foo( {x,y} = {} ) {
-    console.log( x, y );
-}
-
-foo( {
-    y: 3
-} );                    // undefined 3
-```
-
-We pass in an object as the single argument, and it's destructured into two separate parameter variables `x` and `y`, which are assigned the values of those corresponding property names from the object passed in. It didn't matter that the `x` property wasn't on the object; it just ended up as a variable with `undefined` like you'd expect.
-
-But the part of parameter object destructuring I want you to pay attention to is the object being passed into `foo(..)`.
-
-With a normal call-site like `foo(undefined,3)`, position is used to map from argument to parameter; we put the `3` in the second position to get it assigned to a `y` parameter. But at this new kind of call-site where parameter destructuring is involved, a simple object-property indicates which parameter (`y`) the argument value `3` should be assigned to.
-
-We didn't have to account for `x` in *that* call-site because in effect we didn't care about `x`. We just omitted it, instead of having to do something distracting like passing `undefined` as a positional placeholder.
-
-Some languages have an explicit feature for this: named arguments. In other words, at the call-site, labeling an input value to indicate which parameter it maps to. JavaScript doesn't have named arguments, but parameter object destructuring is the next best thing.
-
-Another FP-related benefit of using an object destructuring to pass in potentially multiple arguments is that a function that only takes one parameter (the object) is much easier to compose with another function's single output. Much more on that in [Chapter 4](ch4.md).
-
-### Unordered Parameters
-
-Another key benefit is that named arguments, by virtue of being specified as object properties, are not fundamentally ordered. That means we can specify inputs in whatever order we want:
+Assim como podemos desestruturar parâmetros de array, podemos desestruturar parâmetros de objeto:
 
 ```js
 function foo( {x,y} = {} ) {
@@ -352,17 +326,43 @@ foo( {
 } );                    // undefined 3
 ```
 
-We're skipping the `x` parameter by simply omitting it. Or we could specify an `x` argument if we cared to, even if we listed it after `y` in the object literal. The call-site is no longer cluttered by ordered-placeholders like `undefined` to skip a parameter.
+Passamos um objeto como o único argumento, e ele é desestruturado em duas variáveis de parâmetro separadas, `x` e `y`, às quais são atribuídos os valores das propriedades correspondentes do objeto passado. Não importou que a propriedade `x` não estivesse no objeto; ela simplesmente acabou como uma variável com `undefined`, como você esperaria.
 
-Named arguments are much more flexible, and attractive from a readability perspective, especially when the function in question can take three, four, or more inputs.
+Mas a parte da desestruturação de parâmetro de objeto que eu quero que você observe é o objeto passado para `foo(..)`.
 
-**Tip:** If this style of function arguments seems useful or interesting to you, check out coverage of my [FPO library in Appendix C](apC.md/#bonus-fpo).
+Numa chamada normal como `foo(undefined,3)`, a posição é usada para mapear do argumento para o parâmetro; colocamos o `3` na segunda posição para que ele seja atribuído a um parâmetro `y`. Mas nesse novo tipo de local de chamada, em que a desestruturação de parâmetros está envolvida, uma simples propriedade de objeto indica a qual parâmetro (`y`) o valor do argumento `3` deve ser atribuído.
 
-## Function Output
+Não tivemos que dar conta de `x` *naquele* local de chamada porque, na prática, não nos importávamos com `x`. Simplesmente o omitimos, em vez de ter que fazer algo distrativo como passar `undefined` como marcador de posição.
 
-Let's shift our attention from a function's inputs to its output.
+Algumas linguagens têm um recurso explícito para isso: argumentos nomeados. Em outras palavras, no local da chamada, rotular um valor de entrada para indicar a qual parâmetro ele mapeia. JavaScript não tem argumentos nomeados, mas a desestruturação de parâmetro de objeto é a melhor coisa seguinte.
 
-In JavaScript, functions always return a value. These three functions all have identical `return` behavior:
+Outro benefício relacionado à FP de usar desestruturação de objeto para passar potencialmente múltiplos argumentos é que uma função que aceita apenas um parâmetro (o objeto) é muito mais fácil de compor com a saída única de outra função. Muito mais sobre isso no [Capítulo 4](ch4.md).
+
+### Parâmetros sem ordem
+
+Outro benefício-chave é que argumentos nomeados, por serem especificados como propriedades de objeto, não são fundamentalmente ordenados. Isso significa que podemos especificar entradas na ordem que quisermos:
+
+```js
+function foo( {x,y} = {} ) {
+    console.log( x, y );
+}
+
+foo( {
+    y: 3
+} );                    // undefined 3
+```
+
+Estamos pulando o parâmetro `x` simplesmente omitindo-o. Ou poderíamos especificar um argumento `x` se nos importássemos, mesmo listando-o depois de `y` no literal de objeto. O local da chamada não é mais poluído por marcadores de posição ordenados como `undefined` para pular um parâmetro.
+
+Argumentos nomeados são muito mais flexíveis, e atraentes do ponto de vista da legibilidade, especialmente quando a função em questão pode receber três, quatro ou mais entradas.
+
+**Dica:** Se esse estilo de argumentos de função parece útil ou interessante para você, dê uma olhada na cobertura da minha [biblioteca FPO no Apêndice C]apC.md/#bônus-fpo.
+
+## Saída de função
+
+Vamos desviar nossa atenção das entradas de uma função para a saída dela.
+
+Em JavaScript, funções sempre retornam um valor. Estas três funções têm comportamento de `return` idêntico:
 
 ```js
 function foo() {}
@@ -376,11 +376,11 @@ function baz() {
 }
 ```
 
-The `undefined` value is implicitly `return`ed if you have no `return` or if you just have an empty `return;`.
+O valor `undefined` é implicitamente `return`ado se você não tiver um `return` ou se tiver só um `return;` vazio.
 
-But keeping as much with the spirit of FP function definition as possible -- using functions and not procedures -- our functions should always have outputs, which means they should explicitly `return` a value, and usually not `undefined`.
+Mas mantendo o máximo possível do espírito da definição de função da FP — usar funções e não procedimentos — nossas funções deveriam sempre ter saídas, o que significa que deveriam `return`ar explicitamente um valor, e normalmente não `undefined`.
 
-A `return` statement can only return a single value. So if your function needs to return multiple values, your only viable option is to collect them into a compound value like an array or an object:
+Uma instrução `return` só pode retornar um único valor. Então, se sua função precisa retornar múltiplos valores, sua única opção viável é juntá-los num valor composto, como um array ou um objeto:
 
 ```js
 function foo() {
@@ -390,22 +390,22 @@ function foo() {
 }
 ```
 
-Then, we'll assign `x` and `y` from two respective items in the array that comes back from `foo()`:
+Depois, vamos atribuir `x` e `y` a partir de dois itens respectivos do array que volta de `foo()`:
 
 ```js
 var [ x, y ] = foo();
 console.log( x + y );           // 42
 ```
 
-Collecting multiple values into an array (or object) to return, and subsequently destructuring those values back into distinct assignments, is a way to transparently express multiple outputs for a function.
+Juntar múltiplos valores num array (ou objeto) para retornar, e depois desestruturar esses valores de volta em atribuições distintas, é um jeito de expressar de forma transparente múltiplas saídas de uma função.
 
-**Tip:** I'd be remiss if I didn't suggest you take a moment to consider if a function needing multiple outputs could be refactored to avoid that, perhaps separated into two or more smaller single-purpose functions? Sometimes that will be possible, sometimes not; but you should at least consider it.
+**Dica:** Eu seria negligente se não sugerisse que você tirasse um momento para considerar se uma função que precisa de múltiplas saídas poderia ser refatorada para evitar isso, talvez separada em duas ou mais funções menores de propósito único. Às vezes isso será possível, às vezes não; mas você pelo menos deveria considerar.
 
-### Early Returns
+### Retornos antecipados
 
-The `return` statement doesn't just return a value from a function. It's also a flow control structure; it ends the execution of the function at that point. A function with multiple `return` statements thus has multiple possible exit points, meaning that it may be harder to read a function to understand its output behavior if there are many paths that could produce that output.
+A instrução `return` não serve só para retornar um valor de uma função. Ela também é uma estrutura de controle de fluxo; encerra a execução da função naquele ponto. Uma função com múltiplas instruções `return` tem, portanto, múltiplos pontos de saída possíveis, o que significa que pode ser mais difícil ler uma função para entender seu comportamento de saída se houver muitos caminhos que possam produzir essa saída.
 
-Consider:
+Considere:
 
 ```js
 function foo(x) {
@@ -423,15 +423,15 @@ function foo(x) {
 }
 ```
 
-Pop quiz: without cheating and running this code in your browser, what does `foo(2)` return? What about `foo(4)`? And `foo(8)`? And `foo(12)`?
+Quiz rápido: sem trapacear rodando esse código no navegador, o que `foo(2)` retorna? E `foo(4)`? E `foo(8)`? E `foo(12)`?
 
-How confident are you in your answers? How much mental tax did you pay to get those answers? I got it wrong the first two times I tried to think it through, and I wrote it!
+Quão confiante você está nas suas respostas? Quanto imposto mental você pagou para chegar a elas? Eu errei nas duas primeiras vezes que tentei pensar nisso, e fui eu que escrevi!
 
-I think part of the readability problem here is that we're using `return` not just to return different values, but also as a flow control construct to quit a function's execution early in certain cases. There are obviously better ways to write that flow control (the `if` logic, etc.), but I also think there are ways to make the output paths more obvious.
+Acho que parte do problema de legibilidade aqui é que estamos usando `return` não só para retornar valores diferentes, mas também como uma construção de controle de fluxo para encerrar a execução de uma função mais cedo em certos casos. Obviamente existem jeitos melhores de escrever esse controle de fluxo (a lógica `if` etc.), mas também acho que existem jeitos de tornar os caminhos de saída mais óbvios.
 
-**Note:** The answers to the pop quiz are `2`, `2`, `8`, and `13`.
+**Nota:** As respostas do quiz são `2`, `2`, `8` e `13`.
 
-Consider this version of the code:
+Considere esta versão do código:
 
 ```js
 function foo(x) {
@@ -461,17 +461,17 @@ function foo(x) {
 }
 ```
 
-This version is unquestionably more verbose. But I would argue it's slightly simpler logic to follow, because every branch where `retValue` can get set is *guarded* by the condition that checks if it's already been set.
+Esta versão é inquestionavelmente mais verbosa. Mas eu argumentaria que a lógica é um pouco mais simples de acompanhar, porque toda ramificação em que `retValue` pode ser definido é *protegida* pela condição que verifica se ele já foi definido.
 
-Rather than `return`ing from the function early, we used normal flow control (`if` logic) to determine the `retValue`'s assignment. At the end, we simply `return retValue`.
+Em vez de `return`ar da função mais cedo, usamos controle de fluxo normal (lógica `if`) para determinar a atribuição de `retValue`. No final, simplesmente `return retValue`.
 
-I'm not unconditionally saying that you should always have a single `return`, or that you should never do early `return`s, but I do think you should be careful about the flow control part of `return` creating more implicitness in your function definitions. Try to figure out the most explicit way to express the logic; that will often be the best way.
+Não estou dizendo incondicionalmente que você deveria sempre ter um único `return`, ou que nunca deveria fazer `return`s antecipados, mas acho que você deveria ter cuidado com a parte de controle de fluxo do `return` criando mais implicitismo nas definições das suas funções. Tente descobrir o jeito mais explícito de expressar a lógica; muitas vezes esse será o melhor jeito.
 
-### Un`return`ed Outputs
+### Saídas não `return`adas
 
-One technique that you've probably used in most code you've written, and maybe didn't even think about it much, is to have a function output some or all of its values by simply changing variables outside itself.
+Uma técnica que você provavelmente já usou na maior parte do código que escreveu, e talvez nem tenha pensado muito nisso, é fazer uma função produzir parte ou todos os seus valores simplesmente alterando variáveis fora dela mesma.
 
-Remember our <code>f(x) = 2x<sup>2</sup> + 3</code> function from earlier in the chapter? We could have defined it like this in JS:
+Lembra da nossa função <code>f(x) = 2x<sup>2</sup> + 3</code> de mais cedo no capítulo? Poderíamos tê-la definido assim em JS:
 
 ```js
 var y;
@@ -485,7 +485,7 @@ f( 2 );
 y;                      // 11
 ```
 
-I know this is a silly example; we could just as easily have `return`d the value instead of setting it into `y` from within the function:
+Sei que este é um exemplo bobo; poderíamos facilmente ter `return`ado o valor em vez de defini-lo em `y` de dentro da função:
 
 ```js
 function f(x) {
@@ -497,13 +497,13 @@ var y = f( 2 );
 y;                      // 11
 ```
 
-Both functions accomplish the same task, so is there any reason we should pick one version over the other? **Yes, absolutely.**
+Ambas as funções realizam a mesma tarefa, então existe algum motivo para preferirmos uma versão à outra? **Sim, com certeza.**
 
-One way to explain the difference is that the `return` in the latter version signals an explicit output, whereas the `y` assignment in the former is an implicit output. You may already have some intuition that guides you in such cases; typically, developers prefer explicit patterns over implicit ones.
+Um jeito de explicar a diferença é que o `return` da última versão sinaliza uma saída explícita, enquanto a atribuição a `y` na primeira é uma saída implícita. Você talvez já tenha alguma intuição que te guia nesses casos; normalmente, desenvolvedores preferem padrões explícitos a implícitos.
 
-But changing a variable in an outer scope, as we did with the `y` assignment inside of `foo(..)`, is just one way of achieving an implicit output. A more subtle example is making changes to non-local values via reference.
+Mas alterar uma variável num escopo externo, como fizemos com a atribuição a `y` dentro de `foo(..)`, é só um jeito de conseguir uma saída implícita. Um exemplo mais sutil é fazer mudanças em valores não locais por referência.
 
-Consider:
+Considere:
 
 ```js
 function sum(list) {
@@ -522,19 +522,19 @@ var nums = [ 1, 3, 9, 27, , 84 ];
 sum( nums );            // 124
 ```
 
-The most obvious output from this function is the sum `124`, which we explicitly `return`ed. But do you spot the other output? Try that code and then inspect the `nums` array. Now do you spot the difference?
+A saída mais óbvia dessa função é a soma `124`, que `return`amos explicitamente. Mas você percebe a outra saída? Experimente esse código e depois inspecione o array `nums`. Agora você percebe a diferença?
 
-Instead of an `undefined` empty slot value in position `4`, now there's a `0`. The harmless looking `list[i] = 0` operation ended up affecting the array value on the outside, even though we operated on a local `list` parameter variable.
+Em vez de um slot vazio com valor `undefined` na posição `4`, agora há um `0`. A operação aparentemente inofensiva `list[i] = 0` acabou afetando o valor do array do lado de fora, mesmo tendo operado sobre uma variável local de parâmetro, `list`.
 
-Why? Because `list` holds a reference-copy of the `nums` reference, not a value-copy of the `[1,3,9,..]` array value. JavaScript uses references and reference-copies for arrays, objects, and functions, so we may create an accidental output from our function all too easily.
+Por quê? Porque `list` guarda uma cópia de referência da referência de `nums`, não uma cópia de valor do array `[1,3,9,..]`. JavaScript usa referências e cópias de referência para arrays, objetos e funções, então podemos criar uma saída acidental da nossa função com muita facilidade.
 
-This implicit function output has a special name in the FP world: side effects. And a function that has *no side effects* also has a special name: pure function. We'll talk a lot more about these in [Chapter 5](ch5.md), but the punchline is that we'll want to prefer pure functions and avoid side effects wherever possible.
+Essa saída implícita de função tem um nome especial no mundo da FP: efeitos colaterais. E uma função que *não tem efeitos colaterais* também tem um nome especial: função pura. Vamos falar muito mais sobre isso no [Capítulo 5](ch5.md), mas a moral da história é que vamos querer preferir funções puras e evitar efeitos colaterais sempre que possível.
 
-## Functions of Functions
+## Funções de funções
 
-Functions can receive and return values of any type. A function that receives or returns one or more other function values has the special name: higher-order function.
+Funções podem receber e retornar valores de qualquer tipo. Uma função que recebe ou retorna um ou mais valores de outras funções tem o nome especial: função de ordem superior.
 
-Consider:
+Considere:
 
 ```js
 function forEach(list,fn) {
@@ -549,9 +549,9 @@ forEach( [1,2,3,4,5], function each(val){
 // 1 2 3 4 5
 ```
 
-`forEach(..)` is a higher-order function because it receives a function as an argument.
+`forEach(..)` é uma função de ordem superior porque recebe uma função como argumento.
 
-A higher-order function can also output another function, like:
+Uma função de ordem superior também pode produzir outra função, como:
 
 ```js
 function foo() {
@@ -565,7 +565,7 @@ var f = foo();
 f( "Hello!" );          // HELLO!
 ```
 
-`return` is not the only way to "output" an inner function:
+`return` não é o único jeito de "produzir" uma função interna:
 
 ```js
 function foo() {
@@ -581,17 +581,17 @@ function bar(func) {
 foo();                  // HELLO!
 ```
 
-Functions that treat other functions as values are higher-order functions by definition. FPers write these all the time!
+Funções que tratam outras funções como valores são, por definição, funções de ordem superior. Quem faz FP escreve essas o tempo todo!
 
-### Keeping Scope
+### Mantendo o escopo
 
-One of the most powerful things in all of programming, and especially in FP, is how a function behaves when it's inside another function's scope. When the inner function makes reference to a variable from the outer function, this is called closure.
+Uma das coisas mais poderosas de toda a programação, e especialmente da FP, é como uma função se comporta quando está dentro do escopo de outra função. Quando a função interna faz referência a uma variável da função externa, isso se chama closure.
 
-Defined pragmatically:
+Definido de forma pragmática:
 
-> Closure is when a function remembers and accesses variables from outside of its own scope, even when that function is executed in a different scope.
+> Closure é quando uma função lembra e acessa variáveis de fora do seu próprio escopo, mesmo quando essa função é executada num escopo diferente.
 
-Consider:
+Considere:
 
 ```js
 function foo(msg) {
@@ -607,11 +607,11 @@ var helloFn = foo( "Hello!" );
 helloFn();              // HELLO!
 ```
 
-The `msg` parameter variable in the scope of `foo(..)` is referenced inside the inner function. When `foo(..)` is executed and the inner function is created, it captures the access to the `msg` variable, and retains that access even after being `return`ed.
+A variável de parâmetro `msg` no escopo de `foo(..)` é referenciada dentro da função interna. Quando `foo(..)` é executada e a função interna é criada, ela captura o acesso à variável `msg` e mantém esse acesso mesmo depois de ser `return`ada.
 
-Once we have `helloFn`, a reference to the inner function, `foo(..)` has finished and it would seem as if its scope should have gone away, meaning the `msg` variable would no longer exist. But that doesn't happen, because the inner function has a closure over `msg` that keeps it alive. The closed over `msg` variable survives for as long as the inner function (now referenced by `helloFn` in a different scope) stays around.
+Uma vez que temos `helloFn`, uma referência à função interna, `foo(..)` já terminou e pareceria que seu escopo deveria ter ido embora, o que significaria que a variável `msg` não existiria mais. Mas isso não acontece, porque a função interna tem um closure sobre `msg` que a mantém viva. A variável `msg` capturada sobrevive enquanto a função interna (agora referenciada por `helloFn`, num escopo diferente) continuar existindo.
 
-Let's look at a few more examples of closure in action:
+Vamos ver mais alguns exemplos de closure em ação:
 
 ```js
 function person(name) {
@@ -627,9 +627,9 @@ fred();                 // I am Fred
 susan();                // I am Susan
 ```
 
-The inner function `identify()` has closure over the parameter `name`.
+A função interna `identify()` tem closure sobre o parâmetro `name`.
 
-The access that closure enables is not restricted to merely reading the variable's original value -- it's not just a snapshot but rather a live link. You can update the value, and that new current state remains remembered until the next access:
+O acesso que o closure habilita não se restringe a meramente ler o valor original da variável — não é só um instantâneo, mas sim um vínculo vivo. Você pode atualizar o valor, e esse novo estado atual continua lembrado até o próximo acesso:
 
 ```js
 function runningCounter(start) {
@@ -648,9 +648,9 @@ score();                // 2
 score( 13 );            // 15
 ```
 
-**Warning:** For reasons that we'll explore in more depth later in the book, this example of using closure to remember a state that changes (`val`) is probably something you'll want to avoid where possible.
+**Atenção:** Por motivos que vamos explorar com mais profundidade mais adiante no livro, este exemplo de usar closure para lembrar um estado que muda (`val`) é provavelmente algo que você vai querer evitar quando possível.
 
-If you have an operation that needs two inputs, one of which you know now but the other will be specified later, you can use closure to remember the first input:
+Se você tem uma operação que precisa de duas entradas, sendo que uma você já conhece agora e a outra será especificada depois, pode usar closure para lembrar a primeira entrada:
 
 ```js
 function makeAdder(x) {
@@ -670,11 +670,11 @@ addTo10( 90 );          // 100
 addTo37( 13 );          // 50
 ```
 
-Normally, a `sum(..)` function would take both an `x` and `y` input to add them together. But in this example we receive and remember (via closure) the `x` value(s) first, while the `y` value(s) are separately specified later.
+Normalmente, uma função `sum(..)` receberia tanto uma entrada `x` quanto uma `y` para somá-las. Mas neste exemplo recebemos e lembramos (via closure) o(s) valor(es) de `x` primeiro, enquanto o(s) valor(es) de `y` são especificados separadamente depois.
 
-**Note:** This technique of specifying inputs in successive function calls is very common in FP, and comes in two forms: partial application and currying. We'll dive into them more thoroughly in [Chapter 3](ch3.md/#some-now-some-later).
+**Nota:** Essa técnica de especificar entradas em chamadas de função sucessivas é muito comum em FP, e vem em duas formas: aplicação parcial e currying. Vamos mergulhar nelas mais a fundo no [Capítulo 3]ch3.md/#alguns-agora-outros-depois.
 
-Of course, since functions are just values in JS, we can remember function values via closure:
+Claro, como funções são só valores em JS, podemos lembrar valores de função via closure:
 
 ```js
 function formatter(formatFn) {
@@ -695,25 +695,25 @@ lower( "WOW" );             // wow
 upperFirst( "hello" );      // Hello
 ```
 
-Instead of distributing/repeating the `toUpperCase()` and `toLowerCase()` logic all over our code, FP encourages us to create simple functions that encapsulate -- a fancy way of saying wrapping up -- that behavior.
+Em vez de distribuir/repetir a lógica de `toUpperCase()` e `toLowerCase()` por todo o nosso código, a FP nos incentiva a criar funções simples que encapsulam — um jeito elegante de dizer "embrulham" — esse comportamento.
 
-Specifically, we create two simple unary functions `lower(..)` and `upperFirst(..)`, because those functions will be much easier to wire up to work with other functions in the rest of our program.
+Especificamente, criamos duas funções unárias simples, `lower(..)` e `upperFirst(..)`, porque essas funções serão muito mais fáceis de conectar para trabalhar com outras funções no resto do nosso programa.
 
-**Tip:** Did you spot how `upperFirst(..)` could have used `lower(..)`?
+**Dica:** Você percebeu como `upperFirst(..)` poderia ter usado `lower(..)`?
 
-We'll use closure heavily throughout the rest of the text. It may just be the most important foundational practice in all of FP, if not programming as a whole. Make sure you're really comfortable with it!
+Vamos usar closure intensamente ao longo do resto do texto. Pode ser que seja a prática fundamental mais importante de toda a FP, se não da programação como um todo. Garanta que você esteja realmente confortável com ela!
 
-## Syntax
+## Sintaxe
 
-Before we move on from this primer on functions, let's take a moment to discuss their syntax.
+Antes de seguirmos adiante neste aquecimento sobre funções, vamos tirar um momento para discutir a sintaxe delas.
 
-More than many other parts of this text, the discussions in this section are mostly opinion and preference, whether you agree with the views presented here or take opposite ones. These ideas are highly subjective, though many people seem to feel rather absolutely about them.
+Mais do que muitas outras partes deste texto, as discussões nesta seção são em grande parte opinião e preferência, seja você concorde com as visões apresentadas aqui ou adote as opostas. Essas ideias são altamente subjetivas, embora muitas pessoas pareçam sentir-se bastante categóricas a respeito delas.
 
-Ultimately, you get to decide.
+No fim, quem decide é você.
 
-### What's in a Name?
+### O que há em um nome?
 
-Syntactically speaking, function declarations require the inclusion of a name:
+Falando sintaticamente, declarações de função exigem a inclusão de um nome:
 
 ```js
 function helloMyNameIs() {
@@ -721,7 +721,7 @@ function helloMyNameIs() {
 }
 ```
 
-But function expressions can come in both named and anonymous forms:
+Mas expressões de função podem vir tanto na forma nomeada quanto na anônima:
 
 ```js
 foo( function namedFunctionExpr(){
@@ -733,15 +733,15 @@ bar( function(){    // <-- look, no name!
 } );
 ```
 
-What exactly do we mean by anonymous, by the way? Specifically, functions have a `name` property that holds the string value of the name the function was given syntactically, such as `"helloMyNameIs"` or `"namedFunctionExpr"`. This `name` property is most notably used by the console/developer tools of your JS environment to list the function when it participates in a stack trace (usually from an exception).
+A propósito, o que exatamente queremos dizer com anônima? Especificamente, funções têm uma propriedade `name` que guarda o valor de string do nome dado à função sintaticamente, como `"helloMyNameIs"` ou `"namedFunctionExpr"`. Essa propriedade `name` é usada mais notavelmente pelo console/ferramentas de desenvolvedor do seu ambiente JS para listar a função quando ela participa de um stack trace (normalmente de uma exceção).
 
-Anonymous functions are generally displayed as `(anonymous function)`.
+Funções anônimas geralmente são exibidas como `(anonymous function)`.
 
-If you've ever had to debug a JS program from nothing but a stack trace of an exception, you probably have felt the pain of seeing `(anonymous function)` appear line after line. This listing doesn't give a developer any clue whatsoever as to the path the exception came from. It's not doing the developer any favors.
+Se você já teve que depurar um programa JS a partir de nada além de um stack trace de exceção, provavelmente sentiu a dor de ver `(anonymous function)` aparecer linha após linha. Essa listagem não dá ao desenvolvedor pista alguma sobre o caminho de onde veio a exceção. Não está fazendo favor nenhum ao desenvolvedor.
 
-If you name your function expressions, the name is always used. So if you use a good name like `handleProfileClicks` instead of `foo`, you'll get much more helpful stack traces.
+Se você nomear suas expressões de função, o nome é sempre usado. Então, se você usar um bom nome como `handleProfileClicks` em vez de `foo`, vai obter stack traces muito mais úteis.
 
-As of ES6, anonymous function expressions are in certain cases aided by *name inferencing*. Consider:
+A partir do ES6, expressões de função anônimas são, em certos casos, auxiliadas por *inferência de nome*. Considere:
 
 ```js
 var x = function(){};
@@ -749,9 +749,9 @@ var x = function(){};
 x.name;         // x
 ```
 
-If the engine is able to guess what name you *probably* want the function to take, it will go ahead and do so.
+Se o motor consegue adivinhar qual nome você *provavelmente* quer que a função tenha, ele simplesmente o usa.
 
-But beware, not all syntactic forms benefit from name inferencing. Probably the most common place a function expression shows up is as an argument to a function call:
+Mas cuidado: nem todas as formas sintáticas se beneficiam da inferência de nome. Provavelmente o lugar mais comum em que uma expressão de função aparece é como argumento de uma chamada de função:
 
 ```js
 function foo(fn) {
@@ -764,11 +764,11 @@ foo( x );               // x
 foo( function(){} );    //
 ```
 
-When the name can't be inferred from the immediate surrounding syntax, it remains an empty string. Such a function will be reported as `(anonymous function)` in a stack trace should one occur.
+Quando o nome não pode ser inferido pela sintaxe ao redor imediata, ele permanece uma string vazia. Uma função dessas será reportada como `(anonymous function)` num stack trace, caso ocorra.
 
-There are other benefits to a function being named besides the debugging question. First, the syntactic name (aka lexical name) is useful for internal self-reference. Self-reference is necessary for recursion (both sync and async) and also helpful with event handlers.
+Existem outros benefícios em uma função ser nomeada além da questão de depuração. Primeiro, o nome sintático (também chamado de nome léxico) é útil para autorreferência interna. A autorreferência é necessária para recursão (tanto síncrona quanto assíncrona) e também ajuda com manipuladores de eventos.
 
-Consider these different scenarios:
+Considere estes diferentes cenários:
 
 ```js
 // sync recursion:
@@ -811,9 +811,9 @@ document.getElementById( "onceBtn" )
     }, false );
 ```
 
-In all these cases, the named function's lexical name was a useful and reliable self-reference from inside itself.
+Em todos esses casos, o nome léxico da função nomeada foi uma autorreferência útil e confiável de dentro dela mesma.
 
-Moreover, even in simple cases with one-liner functions, naming them tends to make code more self-explanatory and thus easier to read for those who haven't read it before:
+Além disso, mesmo em casos simples com funções de uma linha só, nomeá-las tende a tornar o código mais autoexplicativo e, portanto, mais fácil de ler para quem nunca o leu antes:
 
 ```js
 people.map( function getPreferredName(person){
@@ -822,9 +822,9 @@ people.map( function getPreferredName(person){
 // ..
 ```
 
-The function name `getPreferredName(..)` tells the reader something about what the mapping operation is intending to do that is not entirely obvious from just its code. This name label helps the code be more readable.
+O nome de função `getPreferredName(..)` diz ao leitor algo sobre o que a operação de mapeamento pretende fazer que não é de todo óbvio só pelo código dela. Esse rótulo de nome ajuda o código a ser mais legível.
 
-Another place where anonymous function expressions are common is with immediately invoked function expressions (IIFEs):
+Outro lugar em que expressões de função anônimas são comuns é com expressões de função imediatamente invocadas (IIFEs):
 
 ```js
 (function(){
@@ -834,7 +834,7 @@ Another place where anonymous function expressions are common is with immediatel
 })();
 ```
 
-You virtually never see IIFEs using names for their function expressions, but they should. Why? For all the same reasons we just went over: stack trace debugging, reliable self-reference, and readability. If you can't come up with any other name for your IIFE, at least use the word IIFE:
+Você praticamente nunca vê IIFEs usando nomes para suas expressões de função, mas deveriam. Por quê? Por todos os mesmos motivos que acabamos de ver: depuração de stack trace, autorreferência confiável e legibilidade. Se você não conseguir bolar nenhum outro nome para sua IIFE, pelo menos use a palavra IIFE:
 
 ```js
 (function IIFE(){
@@ -844,25 +844,25 @@ You virtually never see IIFEs using names for their function expressions, but th
 })();
 ```
 
-What I'm getting at is there are multiple reasons why **named functions are always more preferable to anonymous functions.** As a matter of fact, I'd go so far as to say that there's basically never a case where an anonymous function is more preferable. They just don't really have any advantage over their named counterparts.
+Onde quero chegar é que existem múltiplos motivos pelos quais **funções nomeadas são sempre preferíveis a funções anônimas.** Na verdade, eu iria tão longe a ponto de dizer que basicamente nunca existe um caso em que uma função anônima seja mais preferível. Elas simplesmente não têm vantagem alguma sobre suas contrapartes nomeadas.
 
-It's incredibly easy to write anonymous functions, because it's one less name we have to devote our mental attention to figuring out.
+É incrivelmente fácil escrever funções anônimas, porque é um nome a menos ao qual temos que dedicar nossa atenção mental para bolar.
 
-I'll be honest; I'm as guilty of this as anyone. I don't like to struggle with naming. The first few names I come up with for a function are usually bad. I have to revisit the naming over and over. I'd much rather just punt with a good ol' anonymous function expression.
+Vou ser honesto: sou tão culpado disso quanto qualquer um. Não gosto de me debater com nomes. Os primeiros nomes que penso para uma função geralmente são ruins. Tenho que revisitar a nomeação de novo e de novo. Preferiria muito mais simplesmente desistir com uma boa e velha expressão de função anônima.
 
-But we're trading ease-of-writing for pain-of-reading. This is not a good trade-off. Being lazy or uncreative enough to not want to figure out names for your functions is an all too common, but poor, excuse for using anonymous functions.
+Mas estamos trocando facilidade de escrita por dor de leitura. Esse não é um bom trade-off. Ser preguiçoso ou pouco criativo a ponto de não querer bolar nomes para suas funções é uma desculpa comum demais, mas fraca, para usar funções anônimas.
 
-**Name every single function.** And if you sit there stumped, unable to come up with a good name for some function you've written, I'd strongly suggest you don't fully understand that function's purpose yet -- or it's just too broad or abstract. You need to go back and re-design the function until this is more clear. And by that point, a name will become more apparent.
+**Dê nome a cada uma das funções.** E se você ficar ali travado, incapaz de bolar um bom nome para alguma função que escreveu, eu sugeriria fortemente que você ainda não entende plenamente o propósito dessa função — ou que ela é ampla ou abstrata demais. Você precisa voltar e reprojetar a função até isso ficar mais claro. E a essa altura, um nome ficará mais aparente.
 
-In my practice, if I don't have a good name to use for a function, I name it `TODO` initially. I'm certain that I'll at least catch that later when I search for "TODO" comments before committing code.
+Na minha prática, se não tenho um bom nome para usar numa função, eu a nomeio `TODO` inicialmente. Tenho certeza de que pelo menos vou pegar isso depois, quando procurar por comentários "TODO" antes de commitar o código.
 
-I can testify from my own experience that in the struggle to name something well, I usually have come to understand it better, later, and often even refactor its design for improved readability and maintainability.
+Posso testemunhar pela minha própria experiência que, na luta para nomear algo bem, eu geralmente acabei entendendo aquilo melhor, depois, e muitas vezes até refatorei seu design para melhorar a legibilidade e a manutenibilidade.
 
-This time investment is well worth it.
+Esse investimento de tempo vale muito a pena.
 
-### Functions Without `function`
+### Funções sem `function`
 
-So far we've been using the full canonical syntax for functions. But you've no doubt also heard all the buzz around the ES6 `=>` arrow function syntax.
+Até agora estivemos usando a sintaxe canônica completa para funções. Mas você sem dúvida também já ouviu todo o burburinho em torno da sintaxe de função de seta `=>` do ES6.
 
 Compare:
 
@@ -876,19 +876,19 @@ people.map( function getPreferredName(person){
 people.map( person => person.nicknames[0] || person.firstName );
 ```
 
-Whoa.
+Uau.
 
-The keyword `function` is gone, so is `return`, the parentheses (`( )`), the curly braces (`{ }`), and the innermost semicolon (`;`). In place of all that, we used a so-called fat arrow symbol (`=>`).
+A palavra-chave `function` sumiu, e também `return`, os parênteses (`( )`), as chaves (`{ }`) e o ponto e vírgula mais interno (`;`). No lugar de tudo isso, usamos um tal símbolo de seta gorda (`=>`).
 
-But there's another thing we omitted. Did you spot it? The `getPreferredName` function name.
+Mas tem outra coisa que omitimos. Você percebeu? O nome da função, `getPreferredName`.
 
-That's right; `=>` arrow functions are lexically anonymous; there's no way to syntactically provide it a name. Their names can be inferred like regular functions, but again, the most common case of function expression values passed as arguments won't get any assistance in that way. Bummer.
+Isso mesmo; funções de seta `=>` são lexicalmente anônimas; não há jeito de fornecer sintaticamente um nome a elas. Seus nomes podem ser inferidos como nas funções regulares, mas, de novo, o caso mais comum de valores de expressão de função passados como argumentos não recebe nenhuma ajuda desse jeito. Que droga.
 
-If `person.nicknames` isn't defined for some reason, an exception will be thrown, meaning this `(anonymous function)` will be at the top of the stack trace. Ugh.
+Se `person.nicknames` não estiver definido por algum motivo, uma exceção será lançada, o que significa que essa `(anonymous function)` estará no topo do stack trace. Eca.
 
-Honestly, the anonymity of `=>` arrow functions is a `=>` dagger to the heart, for me. I cannot abide by the loss of naming. It's harder to read, harder to debug, and impossible to self-reference.
+Honestamente, o anonimato das funções de seta `=>` é uma `=>` punhalada no coração, para mim. Não consigo tolerar a perda da nomeação. É mais difícil de ler, mais difícil de depurar e impossível de autorreferenciar.
 
-But if that wasn't bad enough, the other slap in the face is that there's a whole bunch of subtle syntactic variations that you must wade through if you have different scenarios for your function definition. I'm not going to cover all of them in detail here, but briefly:
+Mas se isso não fosse ruim o bastante, o outro tapa na cara é que existe um monte de variações sintáticas sutis pelas quais você precisa atravessar se tiver cenários diferentes para a definição da sua função. Não vou cobrir todas elas em detalhe aqui, mas, brevemente:
 
 ```js
 people.map( person => person.nicknames[0] || person.firstName );
@@ -908,25 +908,25 @@ people.map( person =>
 );
 ```
 
-The case for excitement over `=>` in the FP world is primarily that it follows almost exactly from the mathematical notation for functions, especially in FP languages like Haskell. The shape of `=>` arrow function syntax communicates mathematically.
+O argumento para o entusiasmo em torno de `=>` no mundo da FP é principalmente que ela segue quase exatamente a notação matemática para funções, especialmente em linguagens FP como Haskell. A forma da sintaxe de função de seta `=>` comunica matematicamente.
 
-Digging even further, I'd suggest that the argument in favor of `=>` is that by using much lighter-weight syntax, we reduce the visual boundaries between functions which lets us use simple function expressions much like we'd use lazy expressions -- another favorite of the FPer.
+Cavando ainda mais fundo, eu sugeriria que o argumento a favor de `=>` é que, usando uma sintaxe muito mais leve, reduzimos as fronteiras visuais entre funções, o que nos deixa usar expressões de função simples quase como usaríamos expressões preguiçosas — outra favorita de quem faz FP.
 
-I think most FPers are going to wave off the concerns I'm sharing. They love anonymous functions and they love saving on syntax. But like I said before: you decide.
+Acho que a maioria dos praticantes de FP vai dispensar as preocupações que estou compartilhando. Eles amam funções anônimas e amam economizar sintaxe. Mas, como disse antes: você decide.
 
-**Note:** Though I do not prefer to use `=>` in practice in my production code, they are useful in quick code explorations. Moreover, we will use arrow functions in many places throughout the rest of this book -- especially when we present typical FP utilities -- where conciseness is preferred to optimize for the limited physical space in code snippets. Make your own determinations whether this approach will make your own production-ready code more or less readable.
+**Nota:** Embora eu não prefira usar `=>` na prática no meu código de produção, elas são úteis em explorações rápidas de código. Além disso, vamos usar funções de seta em muitos lugares ao longo do resto deste livro — especialmente quando apresentarmos utilitários típicos de FP — onde a concisão é preferida para otimizar o espaço físico limitado nos trechos de código. Tire suas próprias conclusões sobre se essa abordagem tornará seu próprio código pronto para produção mais ou menos legível.
 
-## What's This?
+## O que é `this`?
 
-If you're not familiar with the `this` binding rules in JavaScript, I recommend checking out my book *You Don't Know JS: this & Object Prototypes*. For the purposes of this section, I'll assume you know how `this` gets determined for a function call (one of the four rules). But even if you're still fuzzy on *this*, the good news is we're going to conclude that you shouldn't be using `this` if you're trying to do FP.
+Se você não está familiarizado com as regras de vinculação de `this` em JavaScript, recomendo dar uma olhada no meu livro *You Don't Know JS: this & Object Prototypes*. Para os propósitos desta seção, vou presumir que você sabe como `this` é determinado numa chamada de função (uma das quatro regras). Mas, mesmo que você ainda esteja confuso sobre *this*, a boa notícia é que vamos concluir que você não deveria usar `this` se está tentando fazer FP.
 
-**Note:** We're tackling a topic that we'll ultimately conclude we shouldn't use. Why!? Because the topic of `this` has implications for other topics covered later in this book. For example, our notions of function purity are impacted by `this` being essentially an implicit input to a function (see [Chapter 5](ch5.md)). Additionally, our perspective on `this` affects whether we choose array methods (`arr.map(..)`) versus standalone utilities (`map(..,arr)`) (see [Chapter 9](ch9.md)). Understanding `this` is essential to understanding why `this` really should *not* be part of your FP!
+**Nota:** Estamos abordando um tópico sobre o qual, no fim, vamos concluir que não deveríamos usar. Por quê!? Porque o tópico de `this` tem implicações para outros tópicos cobertos mais adiante neste livro. Por exemplo, nossas noções de pureza de função são impactadas pelo fato de `this` ser essencialmente uma entrada implícita para uma função (veja o [Capítulo 5](ch5.md)). Além disso, nossa perspectiva sobre `this` afeta se escolhemos métodos de array (`arr.map(..)`) em vez de utilitários independentes (`map(..,arr)`) (veja o [Capítulo 9](ch9.md)). Entender `this` é essencial para entender por que `this` realmente *não* deveria fazer parte da sua FP!
 
-JavaScript `function`s have a `this` keyword that's automatically bound per function call. The `this` keyword can be described in many different ways, but I prefer to say it provides an object context for the function to run against.
+As `function`s de JavaScript têm uma palavra-chave `this` que é automaticamente vinculada por chamada de função. A palavra-chave `this` pode ser descrita de muitos jeitos diferentes, mas prefiro dizer que ela fornece um contexto de objeto para a função rodar contra.
 
-`this` is an implicit parameter input for your function.
+`this` é uma entrada implícita de parâmetro para sua função.
 
-Consider:
+Considere:
 
 ```js
 function sum() {
@@ -947,7 +947,7 @@ var s = sum.bind( context );
 s();                        // 3
 ```
 
-Of course, if `this` can be input into a function implicitly, the same object context could be sent in as an explicit argument:
+Claro, se `this` pode ser entrada numa função implicitamente, o mesmo contexto de objeto poderia ser enviado como um argumento explícito:
 
 ```js
 function sum(ctx) {
@@ -962,9 +962,9 @@ var context = {
 sum( context );
 ```
 
-Simpler. And this kind of code will be a lot easier to deal with in FP. It's much easier to wire multiple functions together, or use any of the other input wrangling techniques we will get into in the next chapter, when inputs are always explicit. Doing them with implicit inputs like `this` ranges from awkward to nearly impossible depending on the scenario.
+Mais simples. E esse tipo de código será muito mais fácil de lidar em FP. É muito mais fácil conectar múltiplas funções juntas, ou usar qualquer uma das outras técnicas de manipulação de entradas que veremos no próximo capítulo, quando as entradas são sempre explícitas. Fazê-las com entradas implícitas como `this` varia de desajeitado a quase impossível, dependendo do cenário.
 
-There are other tricks we can leverage in a `this`-based system, including prototype-delegation (also covered in detail in *You Don't Know JS: this & Object Prototypes*):
+Existem outros truques que podemos aproveitar num sistema baseado em `this`, incluindo delegação de protótipo (também coberta em detalhe em *You Don't Know JS: this & Object Prototypes*):
 
 ```js
 var Auth = {
@@ -997,11 +997,11 @@ var Login = Object.assign( Object.create( Auth ), {
 Login.doLogin( "fred", "123456" );
 ```
 
-**Note:** `Object.assign(..)` is an ES6+ utility for doing a shallow assignment copy of properties from one or more source objects to a single target object: `Object.assign( target, source1, ... )`.
+**Nota:** `Object.assign(..)` é um utilitário ES6+ para fazer uma cópia de atribuição rasa de propriedades de um ou mais objetos de origem para um único objeto de destino: `Object.assign( target, source1, ... )`.
 
-In case you're having trouble parsing what this code does: we have two separate objects `Login` and `Auth`, where `Login` performs prototype-delegation to `Auth`. Through delegation and the implicit `this` context sharing, these two objects virtually compose during the `this.authorize()` function call, so that properties/methods on `this` are dynamically shared with the `Auth.authorize(..)` function.
+Caso você esteja tendo dificuldade em analisar o que esse código faz: temos dois objetos separados, `Login` e `Auth`, em que `Login` realiza delegação de protótipo para `Auth`. Por meio da delegação e do compartilhamento implícito do contexto `this`, esses dois objetos praticamente se compõem durante a chamada `this.authorize()`, de modo que propriedades/métodos em `this` são compartilhados dinamicamente com a função `Auth.authorize(..)`.
 
-*This* code doesn't fit with various principles of FP for a variety of reasons, but one of the obvious hitches is the implicit `this` sharing. We could be more explicit about it and keep code closer to FP-friendly style:
+*Esse* código não se encaixa em vários princípios da FP por uma variedade de motivos, mas um dos problemas óbvios é o compartilhamento implícito de `this`. Poderíamos ser mais explícitos quanto a isso e manter o código mais próximo do estilo amigável à FP:
 
 ```js
 // ..
@@ -1026,18 +1026,18 @@ doLogin(user,pw) {
 // ..
 ```
 
-From my perspective, the problem is not with using objects to organize behavior. It's that we're trying to use implicit input instead of being explicit about it. When I'm wearing my FP hat, I want to leave `this` stuff on the shelf.
+Da minha perspectiva, o problema não está em usar objetos para organizar comportamento. Está em tentarmos usar entrada implícita em vez de sermos explícitos quanto a ela. Quando estou com meu chapéu de FP, quero deixar as coisas de `this` na prateleira.
 
-## Summary
+## Resumo
 
-Functions are powerful.
+Funções são poderosas.
 
-But let's be clear what a function is. It's not just a collection of statements/operations. Specifically, a function needs one or more inputs (ideally, just one!) and an output.
+Mas sejamos claros sobre o que é uma função. Não é só uma coleção de instruções/operações. Especificamente, uma função precisa de uma ou mais entradas (idealmente, só uma!) e uma saída.
 
-Functions inside of functions can have closure over outer variables and remember them for later. This is one of the most important concepts in all of programming, and a fundamental foundation of FP.
+Funções dentro de funções podem ter closure sobre variáveis externas e lembrá-las para depois. Esse é um dos conceitos mais importantes de toda a programação, e um alicerce fundamental da FP.
 
-Be careful of anonymous functions, especially `=>` arrow functions. They're convenient to write, but they shift the cost from author to reader. The whole reason we're studying FP here is to write more readable code, so don't be so quick to jump on that bandwagon.
+Cuidado com funções anônimas, especialmente funções de seta `=>`. Elas são convenientes de escrever, mas transferem o custo do autor para o leitor. A razão inteira de estarmos estudando FP aqui é escrever código mais legível, então não se apresse tanto a pular nessa onda.
 
-Don't use `this`-aware functions. Just don't.
+Não use funções que conhecem `this`. Simplesmente não use.
 
-You should now be developing a clear and colorful perspective in your mind of what *function* means in Functional Programming. It's time to start wrangling functions to get them to interoperate, and the next chapter teaches you a variety of critical techniques you'll need along the way.
+Você agora deveria estar desenvolvendo uma perspectiva clara e colorida na sua mente sobre o que *função* significa em Programação Funcional. Está na hora de começar a domar funções para fazê-las interoperar, e o próximo capítulo te ensina uma variedade de técnicas críticas que você vai precisar pelo caminho.

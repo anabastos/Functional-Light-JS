@@ -1,21 +1,21 @@
 # Functional-Light JavaScript
-# Chapter 1: Why Functional Programming?
+# Capítulo 1: Por que Programação Funcional?
 
-> Functional programmer: (noun) One who names variables "x", names functions "f", and names code patterns "zygohistomorphic prepromorphism"
+> Programador funcional: (substantivo) Aquele que dá o nome "x" às variáveis, "f" às funções e "zygohistomorphic prepromorphism" aos padrões de código
 >
 > James Iry @jamesiry 5/13/15
 >
 > https://twitter.com/jamesiry/status/598547781515485184
 
-Functional Programming (FP) is not a new concept by any means. It's been around almost the entire history of programming. However, and I'm not sure it's fair to say, but... it sure hasn't seemed like as mainstream of a concept in the overall developer world until perhaps the last few years. I think FP has more been the realm of academics.
+Programação Funcional (FP) não é, de jeito nenhum, um conceito novo. Ela existe praticamente ao longo da história inteira da programação. Porém, e não sei se é justo dizer isso, mas... não pareceu ser um conceito tão mainstream no mundo dos desenvolvedores em geral até, talvez, os últimos anos. Acho que a FP era mais um território de acadêmicos.
 
-That's all changing, though. A groundswell of interest is growing around FP, not just at the languages level but even in libraries and frameworks. You very well might be reading this text because you've finally realized FP is something you can't ignore any longer. Or maybe you're like me and you've tried to learn FP many times before but struggled to wade through all the terms or mathematical notation.
+Mas isso está mudando. Um movimento de interesse cresce em torno da FP, não só no nível das linguagens, mas até em bibliotecas e frameworks. É bem possível que você esteja lendo este texto porque finalmente percebeu que a FP é algo que não dá mais para ignorar. Ou talvez você seja como eu: já tentou aprender FP várias vezes, mas travou ao tentar atravessar todos os termos e toda a notação matemática.
 
-This first chapter's purpose is to answer questions like "Why should I use FP style with my code?" and "How does Functional-Light JavaScript compare to what others say about FP?" After we've laid that groundwork, throughout the rest of the book we'll uncover, piece by piece, the techniques and patterns for writing JS in Functional-Light style.
+O propósito deste primeiro capítulo é responder a perguntas como "Por que eu deveria usar o estilo FP no meu código?" e "Como o Functional-Light JavaScript se compara ao que os outros dizem sobre FP?". Depois de prepararmos esse terreno, ao longo do resto do livro vamos destrinchar, peça por peça, as técnicas e os padrões para escrever JS no estilo Functional-Light.
 
-## At a Glance
+## De relance
 
-Let's briefly illustrate the notion of "Functional-Light JavaScript" with a before-and-after snapshot of code. Consider:
+Vamos ilustrar rapidamente a ideia de "Functional-Light JavaScript" com um retrato de antes e depois do código. Considere:
 
 ```js
 var numbers = [4,10,0,27,42,17,15,-6,58];
@@ -48,7 +48,7 @@ function outputMsg() {
 }
 ```
 
-Now consider a very different style that accomplishes exactly the same outcome:
+Agora considere um estilo bem diferente que chega exatamente ao mesmo resultado:
 
 ```js
 var sumOnlyFavorites = FP.compose( [
@@ -72,158 +72,158 @@ function sum(x,y) { return x + y; }
 function constructMsg(v) { return `The magic number is: ${v}`; }
 ```
 
-Once you understand FP and Functional-Light, this is likely how you'd *read* and mentally process that second snippet:
+Depois que você entender FP e Functional-Light, provavelmente é assim que você vai *ler* e processar mentalmente esse segundo trecho:
 
-> We're first creating a function called `sumOnlyFavorites(..)` that's a combination of three other functions. We combine two filters, one checking if a value is greater-than-or-equal to 10 and one for less-than-or-equal to 20. Then we include the `sum(..)` reducer in the transducer composition. The resulting `sumOnlyFavorites(..)` function is a reducer that checks if a value passes both filters, and if so, adds the value to an accumulator value.
+> Primeiro criamos uma função chamada `sumOnlyFavorites(..)` que é a combinação de três outras funções. Combinamos dois filtros: um verifica se um valor é maior-ou-igual a 10, e outro, se é menor-ou-igual a 20. Então incluímos o redutor `sum(..)` na composição do transdutor. A função resultante, `sumOnlyFavorites(..)`, é um redutor que verifica se um valor passa nos dois filtros e, se passar, soma o valor a um acumulador.
 >
-> Then we make another function called `printMagicNumber(..)` which first reduces a list of numbers using that `sumOnlyFavorites(..)` reducer we just defined, resulting in a sum of only numbers that passed the *favorite* checks. Then `printMagicNumber(..)` pipes that final sum into `constructMsg(..)`, which creates a string value that finally goes into `console.log(..)`.
+> Depois criamos outra função, `printMagicNumber(..)`, que primeiro reduz uma lista de números usando aquele redutor `sumOnlyFavorites(..)` que acabamos de definir, resultando na soma apenas dos números que passaram nas verificações de *favoritos*. Em seguida, `printMagicNumber(..)` canaliza essa soma final para `constructMsg(..)`, que cria um valor string que por fim vai para `console.log(..)`.
 
-All those moving pieces *speak* to an FP developer in ways that likely seem highly unfamiliar to you right now. This book will help you *speak* that same kind of reasoning so that it's as readable to you as any other code, if not more so!
+Todas essas peças em movimento *falam* com um desenvolvedor FP de um jeito que, provavelmente, parece muito estranho para você agora. Este livro vai te ajudar a *falar* esse mesmo tipo de raciocínio, para que ele fique tão legível para você quanto qualquer outro código — se não mais!
 
-A few other quick remarks about this code comparison:
+Mais alguns comentários rápidos sobre essa comparação de código:
 
-* It's likely that for many readers, the former snippet feels closer to comfortable/readable/maintainable than the latter snippet. It's entirely OK if that's the case. You're in exactly the right spot. I'm confident that if you stick it out through the whole book, and practice everything we talk about, that second snippet will eventually become a lot more natural, maybe even preferable!
+* É provável que, para muitos leitores, o primeiro trecho pareça mais confortável/legível/fácil de manter do que o segundo. Não tem problema nenhum se for esse o caso. Você está exatamente no lugar certo. Tenho certeza de que, se você aguentar até o fim do livro e praticar tudo o que discutirmos, esse segundo trecho vai acabar ficando bem mais natural — talvez até preferível!
 
-* You might have done the task significantly or entirely different from either snippet presented. That's OK, too. This book won't be prescriptive in dictating that you should do something a specific way. The goal is to illustrate the pros/cons of various patterns and enable you to make those decisions. By the end of this book, how you would approach the task may fall a little closer to the second snippet than it does right now.
+* Talvez você tenha feito a tarefa de um jeito bem diferente, ou totalmente diferente, de qualquer um dos trechos apresentados. Também não tem problema. Este livro não vai ser prescritivo, ditando que você deve fazer algo de um jeito específico. O objetivo é ilustrar os prós e contras de vários padrões e te capacitar a tomar essas decisões. No fim do livro, a sua abordagem para a tarefa talvez fique um pouco mais próxima do segundo trecho do que está agora.
 
-* It's also possible that you're already a seasoned FP developer who's scanning through the start of this book to see if it has anything useful for you to read. That second snippet certainly has some bits that are quite familiar. But I'm also betting that you thought, "Hmmm, I wouldn't have done it *that* way..." a couple of times. That's OK, and entirely reasonable.
+* Também é possível que você já seja um desenvolvedor FP experiente, folheando o começo deste livro para ver se tem algo útil para ler. Esse segundo trecho certamente tem partes bem familiares. Mas também aposto que você pensou "Hmmm, eu não teria feito *assim*..." algumas vezes. Tudo bem, e perfeitamente razoável.
 
-    This is not a traditional, canonical FP book. We'll at times seem quite heretical in our approaches. We're seeking to strike a pragmatic balance between the clear undeniable benefits of FP, and the need to ship workable, maintainable JS without having to tackle a daunting mountain of math/notation/terminology. This is not *your* FP, it's "Functional-Light JavaScript".
+    Este não é um livro de FP tradicional e canônico. Às vezes vamos parecer bem heréticos nas nossas abordagens. Buscamos um equilíbrio pragmático entre os benefícios claros e inegáveis da FP e a necessidade de entregar JS viável e fácil de manter sem ter que encarar uma montanha intimidadora de matemática/notação/terminologia. Esta não é *a sua* FP, é o "Functional-Light JavaScript".
 
-Whatever your reasons for reading this book, welcome!
+Quaisquer que sejam os seus motivos para ler este livro, seja bem-vindo!
 
-## Confidence
+## Confiança
 
-I have a very simple premise that sort of underlies everything I do as a teacher of software development (in JavaScript): code that you cannot trust is code that you do not understand. The reverse is true also: code that you don't understand is code you can't trust. Furthermore, if you cannot trust or understand your code, then you can't have any confidence whatsoever that the code you write is suitable to the task. You run the program and basically just cross your fingers.
+Tenho uma premissa bem simples que, de certo modo, sustenta tudo o que faço como professor de desenvolvimento de software (em JavaScript): código em que você não pode confiar é código que você não entende. O contrário também vale: código que você não entende é código em que você não pode confiar. E mais: se você não pode confiar nem entender o seu código, então não pode ter confiança nenhuma de que o código que escreve serve para a tarefa. Você roda o programa e basicamente torce.
 
-What do I mean by trust? I mean that you can verify, by reading and reasoning, not just executing, that you understand what a piece of code *will* do; you aren't just relying on what it *should* do. More often than is perhaps prudent, we tend to rely on running test suites to verify our programs' correctness. I don't mean to suggest tests are bad. But I do think we should aspire to be able to understand our code well enough that we know the test suite will pass before it runs.
+O que quero dizer com confiar? Quero dizer que você consegue verificar — lendo e raciocinando, não apenas executando — que entende o que um trecho de código *vai* fazer; você não está só contando com o que ele *deveria* fazer. Mais vezes do que talvez fosse prudente, tendemos a depender da execução de suítes de teste para verificar a correção dos nossos programas. Não quero sugerir que testes sejam ruins. Mas acho que deveríamos almejar entender nosso código bem o suficiente para saber que a suíte de testes vai passar antes de ela rodar.
 
-The techniques that form the foundation of FP are designed from the mindset of having far more confidence over our programs just by reading them. Someone who understands FP, and who's disciplined enough to diligently use it throughout their programs, will write code that they **and others** can read and verify that the program will do what they want.
+As técnicas que formam a base da FP foram projetadas com a mentalidade de ter muito mais confiança nos nossos programas só por lê-los. Alguém que entende FP — e que tem disciplina para usá-la diligentemente nos seus programas — vai escrever código que **ela e os outros** conseguem ler e verificar que o programa fará o que querem.
 
-Confidence is also increased when we use techniques that avoid or minimize likely sources of bugs. That's perhaps one of the biggest selling points of FP: FP programs often have fewer bugs, and the bugs that do exist are usually in more obvious places, so they're easier to find and fix. FP code tends to be more bug-resistant -- certainly not bug-proof, though.
+A confiança também aumenta quando usamos técnicas que evitam ou minimizam fontes prováveis de bugs. Talvez esse seja um dos maiores argumentos de venda da FP: programas FP costumam ter menos bugs, e os bugs que existem geralmente ficam em lugares mais óbvios, então são mais fáceis de achar e corrigir. Código FP tende a ser mais resistente a bugs — certamente não à prova de bugs, porém.
 
-As you journey through this book, you will begin to develop more confidence in the code you write, because you will use patterns and practices that are already well proven; and you'll avoid the most common causes of program bugs!
+Conforme você avança pelo livro, vai começar a desenvolver mais confiança no código que escreve, porque vai usar padrões e práticas já bem comprovados; e vai evitar as causas mais comuns de bugs de programa!
 
-## Communication
+## Comunicação
 
-Why is Functional Programming important? To answer that, we need to take a bigger step back and talk about why programming itself is important.
+Por que a Programação Funcional é importante? Para responder, precisamos dar um passo bem maior para trás e falar sobre por que a programação em si é importante.
 
-It may surprise you to hear this, but I don't believe that code is primarily a set of instructions for the computer. Actually, I think the fact that code instructs the computer is almost a happy accident.
+Pode te surpreender ouvir isso, mas eu não acredito que código seja, primordialmente, um conjunto de instruções para o computador. Na verdade, acho que o fato de o código instruir o computador é quase um acidente feliz.
 
-I believe very deeply that the vastly more important role of code is as a means of communication with other human beings.
+Acredito muito firmemente que o papel bem mais importante do código é ser um meio de comunicação com outros seres humanos.
 
-You probably know by experience that an awful lot of your time spent "coding" is actually spent reading existing code. Very few of us are so privileged as to spend all or most of our time simply banging out all new code and never dealing with code that others (or our past selves) wrote.
+Você provavelmente sabe por experiência que grande parte do seu tempo "programando" é, na verdade, gasta lendo código que já existe. Pouquíssimos de nós têm o privilégio de passar todo o tempo, ou a maior parte dele, simplesmente produzindo código novo e nunca lidando com código que outros (ou nós mesmos no passado) escreveram.
 
-It's widely estimated that developers spend 70% of code maintenance time on reading to understand it. That is eye-opening. 70%. No wonder the global average for a programmer's lines of code written per day is about 10. We spend up to 7 hours of our day just reading the code to figure out where those 10 lines should go!
+É amplamente estimado que desenvolvedores gastam 70% do tempo de manutenção de código lendo para entendê-lo. Isso abre os olhos. 70%. Não é à toa que a média global de linhas de código escritas por dia por um programador seja em torno de 10. Passamos até 7 horas do dia só lendo o código para descobrir onde essas 10 linhas devem ir!
 
-We need to focus a lot more on the readability of our code. And by the way, readability is not just about fewer characters. Readability is actually most impacted by familiarity.<a href="#user-content-footnote-1"><sup>1</sup></a>
+Precisamos focar muito mais na legibilidade do nosso código. E, aliás, legibilidade não é só menos caracteres. Na verdade, o que mais impacta a legibilidade é a familiaridade.<a href="#user-content-footnote-1"><sup>1</sup></a>
 
-If we are going to spend our time concerned with making code that will be more readable and understandable, FP is central in that effort. The principles of FP are well established, deeply studied and vetted, and provably verifiable. Taking the time to learn and employ these FP principles will ultimately lead to more readily and recognizably familiar code for you and others. The increase in code familiarity, and the expediency of that recognition, will improve code readability.
+Se vamos dedicar tempo a fazer código mais legível e compreensível, a FP é central nesse esforço. Os princípios da FP são bem estabelecidos, profundamente estudados e validados, e comprovadamente verificáveis. Tirar tempo para aprender e empregar esses princípios de FP vai, no fim, levar a um código mais prontamente e reconhecidamente familiar para você e para os outros. O aumento da familiaridade com o código, e a rapidez desse reconhecimento, vão melhorar a legibilidade do código.
 
-For example, once you learn what `map(..)` does, you'll be able to almost instantly spot and understand it when you see it in any program. But every time you see a `for` loop, you're going to have to read the whole loop to understand it. The syntax of the `for` loop may be familiar, but the substance of what it's doing is not; that has to be *read*, every time.
+Por exemplo, depois que você aprender o que `map(..)` faz, vai conseguir identificar e entender quase instantaneamente quando vir isso em qualquer programa. Mas, toda vez que você vê um laço `for`, vai ter que ler o laço inteiro para entendê-lo. A sintaxe do laço `for` pode ser familiar, mas a substância do que ele faz não é; ela tem que ser *lida*, toda vez.
 
-By having more code that's recognizable at a glance, and thus spending less time figuring out what the code is doing, our focus is freed up to think about the higher levels of program logic; this is the important stuff that most needs our attention anyway.
+Tendo mais código reconhecível de relance, e assim gastando menos tempo descobrindo o que o código faz, nossa atenção fica livre para pensar nos níveis mais altos da lógica do programa; é isso o que realmente importa e que mais precisa da nossa atenção, de qualquer forma.
 
-FP (at least, without all the terminology weighing it down) is one of the most effective tools for crafting readable code. *That* is why it's so important.
+A FP (pelo menos, sem toda a terminologia pesando em cima) é uma das ferramentas mais eficazes para criar código legível. *É por isso* que ela é tão importante.
 
-## Readability
+## Legibilidade
 
-Readability is not a binary characteristic. It's a largely subjective human factor describing our relationship to code. And it will naturally vary over time as our skills and understanding evolve. I have experienced effects similar to the following figure, and anecdotally many others I've talked to have as well.
+Legibilidade não é uma característica binária. É um fator humano em grande parte subjetivo, que descreve a nossa relação com o código. E ele vai variar naturalmente com o tempo, à medida que nossas habilidades e nosso entendimento evoluem. Já passei por efeitos parecidos com os da figura a seguir, e, pelo que ouço, muitas outras pessoas com quem conversei também.
 
 <p align="center">
     <img src="images/fig17.png" width="50%">
 </p>
 
-You may just find yourself experiencing similar effects as you work through the book. But take heart; if you stick this out, the curve comes back up!
+Talvez você se pegue passando por efeitos parecidos enquanto trabalha pelo livro. Mas anime-se: se você aguentar até o fim, a curva volta a subir!
 
-*Imperative* describes the code most of us probably already write naturally; it's focused on precisely instructing the computer *how* to do something. Declarative code -- the kind we'll be learning to write, which adheres to FP principles -- is code that's more focused on describing the *what* outcome.
+*Imperativo* descreve o código que a maioria de nós provavelmente já escreve naturalmente; ele foca em instruir o computador com precisão sobre *como* fazer algo. Código declarativo — o tipo que vamos aprender a escrever, que adere aos princípios de FP — é o código que foca mais em descrever *qual* resultado.
 
-Let's revisit the two code snippets presented earlier in this chapter.
+Vamos revisitar os dois trechos de código apresentados antes neste capítulo.
 
-The first snippet is imperative, focused almost entirely on *how* to do the tasks; it's littered with `if` statements, `for` loops, temporary variables, reassignments, value mutations, function calls with side effects, and implicit data flow between functions. You certainly *can* trace through its logic to see how the numbers flow and change to the end state, but it's not at all clear or straightforward.
+O primeiro trecho é imperativo, focado quase que inteiramente em *como* executar as tarefas; ele está cheio de instruções `if`, laços `for`, variáveis temporárias, reatribuições, mutações de valores, chamadas de função com efeitos colaterais e fluxo de dados implícito entre funções. Você certamente *consegue* percorrer a lógica dele para ver como os números fluem e mudam até o estado final, mas não é nem um pouco claro ou direto.
 
-The second snippet is more declarative; it does away with most of those aforementioned imperative techniques. Notice there's no explicit conditionals, loops, side effects, reassignments, or mutations; instead, it employs well-known (to the FP world, anyway!) and trustable patterns like filtering, reduction, transducing, and composition. The focus shifts from low-level *how* to higher level *what* outcomes.
+O segundo trecho é mais declarativo; ele dispensa a maioria dessas técnicas imperativas que citei. Repare que não há condicionais explícitos, laços, efeitos colaterais, reatribuições ou mutações; em vez disso, ele emprega padrões conhecidos (no mundo da FP, pelo menos!) e confiáveis, como filtragem, redução, transdução e composição. O foco se desloca do *como* de baixo nível para o *qual* resultado de nível mais alto.
 
-Instead of messing with an `if` statement to test a number, we delegate that to a well-known FP utility like `gte(..)` (greater-than-or-equal-to), and then focus on the more important task of combining that filter with another filter and a summation function.
+Em vez de mexer com uma instrução `if` para testar um número, delegamos isso a um utilitário FP bem conhecido, como `gte(..)` (maior-ou-igual-a), e então focamos na tarefa mais importante: combinar esse filtro com outro filtro e uma função de soma.
 
-Moreover, the flow of data through the second program is explicit:
+Além disso, o fluxo de dados pelo segundo programa é explícito:
 
-1. A list of numbers goes into `printMagicNumber(..)`.
-2. One at a time those numbers are processed by `sumOnlyFavorites(..)`, resulting in a single number total of only our favorite kinds of numbers.
-3. That total is converted to a message string with `constructMsg(..)`.
-4. The message string is printed to the console with `console.log(..)`.
+1. Uma lista de números entra em `printMagicNumber(..)`.
+2. Um de cada vez, esses números são processados por `sumOnlyFavorites(..)`, resultando em um único número total, só com os tipos de número favoritos.
+3. Esse total é convertido em uma string de mensagem com `constructMsg(..)`.
+4. A string de mensagem é impressa no console com `console.log(..)`.
 
-You may still feel this approach is convoluted, and that the imperative snippet was easier to understand. You're much more accustomed to it; familiarity has a profound influence on our judgments of readability. By the end of this book, though, you will have internalized the benefits of the second snippet's declarative approach, and that familiarity will spring its readability to life.
+Você ainda pode achar essa abordagem convoluta, e o trecho imperativo mais fácil de entender. Você está muito mais acostumado com ele; a familiaridade tem uma influência profunda nos nossos julgamentos de legibilidade. No fim do livro, porém, você terá internalizado os benefícios da abordagem declarativa do segundo trecho, e essa familiaridade vai dar vida à legibilidade dele.
 
-I know asking you to believe that at this point is a leap of faith.
+Sei que pedir para você acreditar nisso neste ponto é um ato de fé.
 
-It takes a lot more effort, and sometimes more code, to improve its readability as I'm suggesting, and to minimize or eliminate many of the mistakes that lead to bugs. Quite honestly, when I started writing this book, I could never have written (or even fully understood!) that second snippet. As I'm now further along on my journey of learning, it's more natural and comfortable.
+É preciso bem mais esforço, e às vezes mais código, para melhorar a legibilidade como estou sugerindo, e para minimizar ou eliminar muitos dos erros que levam a bugs. Honestamente, quando comecei a escrever este livro, eu jamais teria conseguido escrever (ou mesmo entender direito!) aquele segundo trecho. Conforme agora estou mais adiantado na minha jornada de aprendizado, ele ficou mais natural e confortável.
 
-If you're hoping that FP refactoring, like a magic silver bullet, will quickly transform your code to be more graceful, elegant, clever, resilient, and concise -- that it will come easy in the short term -- unfortunately that's just not a realistic expectation.
+Se você espera que a refatoração para FP, como uma bala de prata mágica, transforme rapidamente seu código em algo mais gracioso, elegante, esperto, resiliente e conciso — que isso venha fácil no curto prazo —, infelizmente essa não é uma expectativa realista.
 
-FP is a very different way of thinking about how code should be structured, to make the flow of data much more obvious and to help your reader follow your thinking. It will take time. This effort is eminently worthwhile, but it can be an arduous journey.
+A FP é um jeito bem diferente de pensar sobre como o código deve ser estruturado, para tornar o fluxo de dados muito mais óbvio e ajudar o seu leitor a acompanhar o seu raciocínio. Vai levar tempo. Esse esforço vale muito a pena, mas pode ser uma jornada árdua.
 
-It still often takes me multiple attempts at refactoring a snippet of imperative code into more declarative FP, before I end up with something that's clear enough for me to understand later. I've found converting to FP is a slow iterative process rather than a quick binary flip from one paradigm to another.
+Ainda costumo precisar de várias tentativas para refatorar um trecho de código imperativo em FP mais declarativa antes de chegar a algo claro o suficiente para eu entender depois. Descobri que converter para FP é um processo iterativo lento, e não uma virada binária rápida de um paradigma para outro.
 
-I also apply the "teach it later" test to every piece of code I write. After I've written a piece of code, I leave it alone for a few hours or days, then come back and try to read it with fresh eyes, and pretend as if I need to teach or explain it to someone else. Usually, it's jumbled and confusing the first few passes, so I tweak it and repeat!
+Também aplico o teste do "ensinar depois" a cada pedaço de código que escrevo. Depois de escrever um trecho de código, deixo ele quieto por algumas horas ou dias, volto e tento lê-lo com olhos frescos, fingindo que preciso ensiná-lo ou explicá-lo para outra pessoa. Normalmente, nas primeiras passadas, ele está embaralhado e confuso, então ajusto e repito!
 
-I'm not trying to dampen your spirits. I really want you to hack through these weeds. I am glad I did it. I can finally start to see the curve bending upward toward improved readability. The effort has been worth it. It will be for you, too.
+Não estou tentando desanimar você. Eu realmente quero que você atravesse esse mato. Fico feliz por ter feito isso. Finalmente começo a ver a curva se inclinando para cima, na direção de uma legibilidade melhor. O esforço valeu a pena. Também vai valer para você.
 
-## Perspective
+## Perspectiva
 
-Most other FP texts seem to take a top-down approach, but we're going to go the opposite direction: working from the ground up, we'll uncover the basic foundational principles that I believe formal FPers would admit are the scaffolding for everything they do. But for the most part we'll stay arm's length away from most of the intimidating terminology or mathematical notation that can so easily frustrate learners.
+A maioria dos outros textos sobre FP parece adotar uma abordagem de cima para baixo, mas vamos na direção oposta: trabalhando de baixo para cima, vamos destrinchar os princípios fundamentais básicos que, acredito, os FPers formais admitiriam ser o andaime de tudo o que fazem. Mas, na maior parte do tempo, vamos nos manter a uma distância segura da maior parte da terminologia intimidante ou da notação matemática que tão facilmente frustra quem está aprendendo.
 
-I believe it's less important what you call something and more important that you understand what it is and how it works. That's not to say there's no importance to shared terminology -- it undoubtedly eases communication among seasoned professionals. But for the learner, I've found it can be distracting.
+Acredito que importa menos como você chama uma coisa e mais que você entenda o que ela é e como funciona. Isso não quer dizer que terminologia compartilhada não tenha importância — sem dúvida ela facilita a comunicação entre profissionais experientes. Mas, para quem está aprendendo, descobri que ela pode distrair.
 
-So this book will try to focus more on the base concepts and less on the fancy fluff. That's not to say there won't be terminology; there definitely will be. But don't get too wrapped up in the sophisticated words. Wherever necessary, look beyond them to the ideas.
+Então este livro vai tentar focar mais nos conceitos básicos e menos no enfeite sofisticado. Isso não quer dizer que não haverá terminologia; vai haver, com certeza. Mas não se enrole demais nas palavras sofisticadas. Onde for necessário, olhe além delas, para as ideias.
 
-I call the less formal practice herein "Functional-Light Programming" because I think where the formalism of true FP suffers is that it can be quite overwhelming if you're not already accustomed to formal thought. I'm not just guessing; this is my own personal story. Even after teaching FP and writing this book, I can still say that the formalism of terms and notation in FP is very, very difficult for me to process. I've tried, and tried, and I can't seem to get through much of it.
+Chamo a prática menos formal deste livro de "Functional-Light Programming" porque acho que onde o formalismo da FP de verdade sofre é no fato de poder ser bem esmagador se você já não estiver acostumado com pensamento formal. Não estou só chutando; esta é a minha história pessoal. Mesmo depois de ensinar FP e escrever este livro, ainda posso dizer que o formalismo dos termos e da notação em FP é muito, muito difícil para mim de processar. Tentei, tentei, e não consigo passar por boa parte dele.
 
-I know many FPers who believe that the formalism itself helps learning. But I think there's clearly a cliff where that only becomes true once you reach a certain comfort with the formalism. If you happen to already have a math background or even some flavors of CS experience, this may come more naturally to you. But some of us don't, and no matter how hard we try, the formalism keeps getting in the way.
+Conheço muitos FPers que acreditam que o formalismo em si ajuda o aprendizado. Mas acho que existe claramente um penhasco onde isso só se torna verdade depois que você alcança certo conforto com o formalismo. Se você já tem formação em matemática ou até alguma experiência com certas variantes de CS, isso pode vir mais naturalmente. Mas alguns de nós não têm, e, por mais que tentemos, o formalismo continua atrapalhando.
 
-So this book introduces the concepts that I believe FP is built on, but comes at it by giving you a boost from below to climb up the cliff wall, rather than condescendingly shouting down at you from the top, prodding you to just figure out how to climb as you go.
+Então este livro apresenta os conceitos sobre os quais acredito que a FP é construída, mas chega a eles te dando um empurrão por baixo para escalar o penhasco, em vez de gritar condescendentemente lá de cima, mandando você descobrir sozinho como escalar no caminho.
 
-## How to Find Balance
+## Como encontrar equilíbrio
 
-If you've been around programming for very long, chances are you've heard the phrase "YAGNI" before: "You Ain't Gonna Need It". This principle primarily comes from extreme programming, and stresses the high risk and cost of building a feature before it's needed.
+Se você está no mundo da programação há bastante tempo, provavelmente já ouviu a expressão "YAGNI": "You Ain't Gonna Need It" (você não vai precisar disso). Esse princípio vem principalmente da programação extrema e ressalta o alto risco e o custo de construir uma feature antes de ela ser necessária.
 
-Sometimes we guess we'll need a feature in the future, build it now believing it'll be easier to do as we build other stuff, then realize we guessed wrong and the feature wasn't needed, or needed to be quite different. Other times we guess right, but build a feature too early, and suck up time from the features that are genuinely needed now; we incur an opportunity cost in diluting our energy.
+Às vezes adivinhamos que vamos precisar de uma feature no futuro, construímos agora acreditando que será mais fácil fazê-lo enquanto construímos outras coisas, e depois percebemos que adivinhamos errado e a feature não era necessária, ou precisava ser bem diferente. Outras vezes adivinhamos certo, mas construímos a feature cedo demais e consumimos tempo das features que são genuinamente necessárias agora; pagamos um custo de oportunidade diluindo nossa energia.
 
-YAGNI challenges us to remember: even if it's counterintuitive in a situation, we often should postpone building something until it's presently needed. We tend to exaggerate our mental estimates of the future refactoring cost of adding it later when it is needed. Odds are, it won't be as hard to do later as we might assume.
+YAGNI nos desafia a lembrar: mesmo que pareça contraintuitivo numa situação, muitas vezes devemos adiar a construção de algo até que ele seja necessário no presente. Tendemos a exagerar nossas estimativas mentais do custo futuro de refatoração para adicioná-lo depois, quando for necessário. As chances são de que não será tão difícil fazer depois quanto supomos.
 
-As it applies to functional programming, I would offer this admonition: there will be plenty of interesting and compelling patterns discussed in this text, but just because you find some pattern exciting to apply, it may not necessarily be appropriate to do so in a given part of your code.
+Aplicando isso à programação funcional, eu faria esta advertência: haverá muitos padrões interessantes e envolventes discutidos neste texto, mas só porque você acha um padrão empolgante de aplicar, isso não significa necessariamente que seja apropriado fazê-lo em determinada parte do seu código.
 
-This is where I will differ from many formal FPers: just because you *can* apply FP to something doesn't mean you *should* apply FP to it. Moreover, there are many ways to slice a problem, and even though you may have learned a more sophisticated approach that is more "future-proof" to maintenance and extensibility, a simpler FP pattern might be more than sufficient in that spot.
+É aqui que vou divergir de muitos FPers formais: só porque você *pode* aplicar FP a algo não significa que você *deve* aplicar FP a isso. Além disso, há muitas maneiras de fatiar um problema e, mesmo que você tenha aprendido uma abordagem mais sofisticada e mais "à prova de futuro" para manutenção e extensibilidade, um padrão FP mais simples pode ser mais que suficiente naquele ponto.
 
-Generally, I'd recommend seeking balance in what you code, and to be conservative in your application of FP concepts as you get the hang of things. Default to the YAGNI principle in deciding if a certain pattern or abstraction will help that part of the code be more readable or if it's just introducing clever sophistication that isn't (yet) warranted.
+Em geral, recomendo buscar equilíbrio no que você codifica e ser conservador na aplicação de conceitos de FP enquanto você pega o jeito. Use o princípio YAGNI por padrão para decidir se determinado padrão ou abstração vai ajudar aquela parte do código a ficar mais legível ou se está apenas introduzindo uma sofisticação esperta que não é (ainda) justificada.
 
-> Reminder, any extensibility point that’s never used isn’t just wasted effort, it’s likely to also get in your way as well
+> Lembrete: qualquer ponto de extensibilidade que nunca é usado não é só esforço desperdiçado, é provável que também atrapalhe você
 >
 > Jeremy D. Miller @jeremydmiller 2/20/15
 >
 > https://twitter.com/jeremydmiller/status/568797862441586688
 
-Remember, every single line of code you write has a reader cost associated with it. That reader may be another team member, or even your future self. Neither of those readers will be impressed with overly clever, unnecessary sophistication just to show off your FP prowess.
+Lembre-se: cada linha de código que você escreve tem um custo de leitura associado. Esse leitor pode ser outro membro da equipe, ou até você mesmo no futuro. Nenhum desses leitores vai ficar impressionado com uma sofisticação desnecessariamente esperta, exagerada só para exibir a sua proeza em FP.
 
-The best code is the code that is most readable in the future because it strikes exactly the right balance between what it can/should be (idealism) and what it must be (pragmatism).
+O melhor código é o mais legível no futuro, porque ele encontra exatamente o equilíbrio certo entre o que pode/deve ser (idealismo) e o que precisa ser (pragmatismo).
 
-## Resources
+## Recursos
 
-I have drawn on a great many different resources to be able to compose this text. I believe you, too, may benefit from them, so I wanted to take a moment to point them out.
+Recorri a muitos recursos diferentes para conseguir compor este texto. Acredito que você também possa se beneficiar deles, então quis reservar um momento para apontá-los.
 
-### Books
+### Livros
 
-Some FP/JavaScript books that you should definitely read:
+Alguns livros de FP/JavaScript que você definitivamente deveria ler:
 
-* [Professor Frisby's Mostly Adequate Guide to Functional Programming](https://drboolean.gitbooks.io/mostly-adequate-guide/content/ch1.html) by [Brian Lonsdorf](https://twitter.com/drboolean)
-* [JavaScript Allongé](https://leanpub.com/javascriptallongesix) by [Reg Braithwaite](https://twitter.com/raganwald)
-* [Functional JavaScript](http://shop.oreilly.com/product/0636920028857.do) by [Michael Fogus](https://twitter.com/fogus)
+* [Professor Frisby's Mostly Adequate Guide to Functional Programming](https://drboolean.gitbooks.io/mostly-adequate-guide/content/ch1.html) de [Brian Lonsdorf](https://twitter.com/drboolean)
+* [JavaScript Allongé](https://leanpub.com/javascriptallongesix) de [Reg Braithwaite](https://twitter.com/raganwald)
+* [Functional JavaScript](http://shop.oreilly.com/product/0636920028857.do) de [Michael Fogus](https://twitter.com/fogus)
 
 ### Blogs/sites
 
-Some other authors and content you should check out:
+Alguns outros autores e conteúdos que você deveria conferir:
 
-* [Fun Fun Function Videos](https://www.youtube.com/watch?v=BMUiFMZr7vk) by [Mattias P Johansson](https://twitter.com/mpjme)
+* [Fun Fun Function Videos](https://www.youtube.com/watch?v=BMUiFMZr7vk) de [Mattias P Johansson](https://twitter.com/mpjme)
 * [Awesome FP JS](https://github.com/stoeffel/awesome-fp-js)
 * [Kris Jenkins](http://blog.jenkster.com/2015/12/what-is-functional-programming.html)
 * [Eric Elliott](https://medium.com/@_ericelliott)
@@ -233,31 +233,31 @@ Some other authors and content you should check out:
 * [Functional Programming Jargon](https://github.com/hemanth/functional-programming-jargon#functional-programming-jargon)
 * [Functional Programming Exercises](https://github.com/InceptionCode/Functional-Programming-Exercises)
 
-### Libraries
+### Bibliotecas
 
-The code snippets in this book largely do not rely on libraries. Each operation that we discover, we'll derive how to implement it in standalone, plain ol' JavaScript. However, as you begin to build more of your real code with FP, you'll soon want a library to provide optimized and highly reliable versions of these commonly accepted utilities.
+Os trechos de código deste livro, em grande parte, não dependem de bibliotecas. Cada operação que descobrirmos, vamos derivar como implementá-la em JavaScript autônomo e puro. Porém, conforme você começar a construir mais do seu código real com FP, logo vai querer uma biblioteca que ofereça versões otimizadas e altamente confiáveis desses utilitários comumente aceitos.
 
-By the way, you need to check the documentation for the library functions you use to ensure you know how they work. There will be a lot of similarities in many of them to the code we build on in this text, but there will undoubtedly be some differences, even between popular libraries.
+Aliás, você precisa consultar a documentação das funções de biblioteca que usar para garantir que sabe como elas funcionam. Haverá muitas semelhanças, em muitas delas, com o código que construímos neste texto, mas sem dúvida haverá algumas diferenças, até entre bibliotecas populares.
 
-Here are a few popular FP libraries for JavaScript that are a great place to start your exploration with:
+Aqui estão algumas bibliotecas FP populares para JavaScript que são um ótimo ponto de partida para a sua exploração:
 
 * [Ramda](http://ramdajs.com)
 * [lodash/fp](https://github.com/lodash/lodash/wiki/FP-Guide)
 * [functional.js](http://functionaljs.com/)
 * [Immutable.js](https://github.com/facebook/immutable-js)
 
-[Appendix C takes a deeper look at these libraries](apC.md/#stuff-to-investigate) and others.
+[O Apêndice C examina essas bibliotecas com mais profundidade]apC.md/#coisas-para-investigar, e outras também.
 
-## Summary
+## Resumo
 
-You may have a variety of reasons for starting to read this book, and different expectations of what you'll get out of it. This chapter has explained why I want you to read the book and what I want you to get out of the journey. It also helps you articulate to others (like your fellow developers) why they should come on the journey with you!
+Você pode ter vários motivos para começar a ler este livro, e expectativas diferentes sobre o que vai tirar dele. Este capítulo explicou por que quero que você leia o livro e o que quero que você tire da jornada. Ele também te ajuda a explicar para os outros (como seus colegas desenvolvedores) por que eles deveriam vir junto na jornada!
 
-Functional programming is about writing code that is based on proven principles so we can gain a level of confidence and trust over the code we write and read. We shouldn't be content to write code that we anxiously *hope* works, and then abruptly breathe a sigh of relief when the test suite passes. We should *know* what it will do before we run it, and we should be absolutely confident that we've communicated all these ideas in our code for the benefit of other readers (including our future selves).
+Programação funcional é sobre escrever código baseado em princípios comprovados, para ganharmos um nível de confiança e segurança sobre o código que escrevemos e lemos. Não deveríamos nos contentar em escrever código que *esperamos* ansiosamente que funcione e depois soltar um suspiro de alívio quando a suíte de testes passa. Deveríamos *saber* o que ele vai fazer antes de rodá-lo, e deveríamos ter absoluta confiança de que comunicamos todas essas ideias no nosso código para o benefício dos outros leitores (incluindo nós mesmos no futuro).
 
-This is the heart of Functional-Light JavaScript. The goal is to learn to effectively communicate with our code but not have to suffocate under mountains of notation or terminology to get there.
+Esse é o coração do Functional-Light JavaScript. O objetivo é aprender a nos comunicar efetivamente com o nosso código, sem ter que sufocar sob montanhas de notação ou terminologia para chegar lá.
 
-The journey to learning functional programming starts with deeply understanding the nature of what a function is. That's what we tackle in the next chapter.
+A jornada para aprender programação funcional começa com o entendimento profundo da natureza do que é uma função. É disso que tratamos no próximo capítulo.
 
 ----
 
-<a name="footnote-1"><sup>1</sup></a>Buse, Raymond P. L., and Westley R. Weimer. “Learning a Metric for Code Readability.” IEEE Transactions on Software Engineering, IEEE Press, July 2010, dl.acm.org/citation.cfm?id=1850615.
+<a name="footnote-1"><sup>1</sup></a>Buse, Raymond P. L., e Westley R. Weimer. “Learning a Metric for Code Readability.” IEEE Transactions on Software Engineering, IEEE Press, julho de 2010, dl.acm.org/citation.cfm?id=1850615.

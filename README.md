@@ -24,29 +24,30 @@ Mas o que eu quero é ser capaz de aplicar alguns principios básicos de FP ao s
 
 ## Livro
 
-[Índice](manuscript/README.md/#table-of-contents)
+[Índice]manuscript/README.md/#índice
 
-* [Preâmbulo](manuscript/foreword.md/#foreword) (por [Brian Lonsdorf, aka "Prof Frisby"](https://twitter.com/DrBoolean))
-* [Prefácio](manuscript/preface.md/#preface)
-* [Capítulo 1: Porquê Programação Funcional?](manuscript/ch1.md/#Chapter-1-why-functional-programming)
-* [Capítulo 2: A Natureza Das Funções](manuscript/ch2.md/#chapter-2-the-nature-of-functions)
-* [Capítulo 3: Lidando Com Entradas De Funções](manuscript/ch3.md/#chapter-3-managing-function-inputs)
-* [Capítulo 4: Compondo Funções](manuscript/ch4.md/#chapter-4-composing-functions)
-* [Capítulo 5: Reduzindo Efeitos Coláterais](manuscript/ch5.md/#chapter-5-reducing-side-effects)
-* [Capítulo 6: Imutabilidade De Valores](manuscript/ch6.md/#chapter-6-value-immutability)
-* [Capítulo 7: Closure vs Objeto](manuscript/ch7.md/#chapter-7-closure-vs-object)
-* [Capítulo 8: Recursão](manuscript/ch8.md/#chapter-8-recursion)
-* [Capítulo 9: Operações Em Lista](manuscript/ch9.md/#chapter-9-list-operations)
-* [Capítulo 10: Async Funcional](manuscript/ch10.md/#chapter-10-functional-async)
-* [Capítulo 11: Juntando Tudo](manuscript/ch11.md/#chapter-11-putting-it-all-together)
-* [Appendix A: Transduzindo](manuscript/apA.md/#appendix-a-transducing)
-* [Appendix B: A humilde monada](manuscript/apB.md/#appendix-b-the-humble-monad)
-* [Appendix C: Bibliotecas FP](manuscript/apC.md/#appendix-c-fp-libraries)
+* [Preâmbulo]manuscript/foreword.md/#preâmbulo (por [Brian Lonsdorf, aka "Prof Frisby"](https://twitter.com/DrBoolean))
+* [Prefácio](manuscript/preface.md/#prefácio)
+* [Capítulo 1: Porquê Programação Funcional?]manuscript/ch1.md/#capítulo-1-por-que-programação-funcional
+* [Capítulo 2: A Natureza Das Funções]manuscript/ch2.md/#capítulo-2-a-natureza-das-funções
+* [Capítulo 3: Lidando Com Entradas De Funções]manuscript/ch3.md/#capítulo-3-lidando-com-entradas-de-funções
+* [Capítulo 4: Compondo Funções]manuscript/ch4.md/#capítulo-4-compondo-funções
+* [Capítulo 5: Reduzindo Efeitos Coláterais]manuscript/ch5.md/#capítulo-5-reduzindo-efeitos-colaterais
+* [Capítulo 6: Imutabilidade De Valores]manuscript/ch6.md/#capítulo-6-imutabilidade-de-valores
+* [Capítulo 7: Closure vs Objeto]manuscript/ch7.md/#capítulo-7-closure-vs-objeto
+* [Capítulo 8: Recursão]manuscript/ch8.md/#capítulo-8-recursão
+* [Capítulo 9: Operações Em Lista]manuscript/ch9.md/#capítulo-9-operações-em-lista
+* [Capítulo 10: Async Funcional]manuscript/ch10.md/#capítulo-10-async-funcional
+* [Capítulo 11: Juntando Tudo]manuscript/ch11.md/#capítulo-11-juntando-tudo
+* [Appendix A: Transduzindo]manuscript/apA.md/#apêndice-a-transduzindo
+* [Appendix B: A humilde monada]manuscript/apB.md/#apêndice-b-a-humilde-mônada
+* [Appendix C: Bibliotecas FP]manuscript/apC.md/#apêndice-c-bibliotecas-de-fp
 
 ## Tradução
 
-Este livro ainda está sendo traduzido para o português pelo fork do [Lambda Study Group](https://github.com/lambda-study-group/Functional-Light-JS)!
-Para colaborar você pode criar uma issue especificando quais partes você quer traduzir e em seguida enviar o PR referenciando a issue.
+Este livro está **traduzido do começo ao fim para o português** (pt-BR) no fork do [Lambda Study Group](https://github.com/lambda-study-group/Functional-Light-JS): preâmbulo, prefácio, os 11 capítulos e os três apêndices.
+
+Achou um trecho estranho, um termo fora do glossário ou um link quebrado? Abre uma issue ou manda PR — correção de texto é sempre bem-vinda.
 
 ## Publicação
 

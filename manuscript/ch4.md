@@ -1,41 +1,41 @@
 # Functional-Light JavaScript
-# Chapter 4: Composing Functions
+# Capítulo 4: Compondo Funções
 
-By now, I hope you're feeling much more comfortable with what it means to use functions for functional programming.
+A essa altura, espero que você já esteja bem mais à vontade com o que significa usar funções para programação funcional.
 
-A functional programmer sees every function in their program like a simple little Lego piece. They recognize the blue 2x2 brick at a glance, and know exactly how it works and what they can do with it. When they begin building a bigger, more complex Lego model, as they need each next piece, they already have an instinct for which of their many spare pieces to grab.
+Um programador funcional enxerga cada função do seu programa como uma pecinha de Lego. Ele reconhece o tijolo azul 2x2 de relance, sabe exatamente como funciona e o que pode fazer com ele. Quando começa a montar um modelo de Lego maior e mais complexo, na medida em que precisa de cada peça seguinte, já tem instinto para saber qual das suas muitas peças sobressalentes pegar.
 
-But sometimes you take the blue 2x2 brick and the gray 4x1 brick and put them together in a certain way, and you realize, "that's a useful piece that I need often".
+Mas às vezes você pega o tijolo azul 2x2 e o tijolo cinza 4x1, encaixa os dois de um jeito específico, e percebe: "essa é uma peça útil, que eu preciso o tempo todo".
 
-So now you've come up with a new "piece", a combination of two other pieces, and you can reach for that kind of piece now anytime you need it. It's more effective to recognize and use this compound blue-gray L-brick thing where it's needed than to separately think about assembling the two individual bricks each time.
+Então agora você inventou uma nova "peça", a combinação de duas outras peças, e pode recorrer a esse tipo de peça sempre que precisar. É mais eficaz reconhecer e usar esse bloco composto azul-cinza em L onde ele é necessário do que pensar em montar os dois tijolos separados a cada vez.
 
-Functions come in a variety of shapes and sizes. And we can define a certain combination of them to make a new compound function that will be handy in various parts of the program. This process of using functions together is called composition.
+Funções vêm em vários formatos e tamanhos. E podemos definir uma certa combinação delas para criar uma nova função composta que será útil em várias partes do programa. Esse processo de usar funções em conjunto se chama composição.
 
-Composition is how an FPer models the flow of data through the program. In some senses, it's the most foundational concept in all of FP, because without it, you can't declaratively model data and state changes. In other words, everything else in FP would collapse without composition.
+Composição é como um programador funcional modela o fluxo de dados pelo programa. De certo modo, é o conceito mais fundamental de toda a FP, porque sem ela você não consegue modelar dados e mudanças de estado de forma declarativa. Em outras palavras, todo o resto da FP desabaria sem a composição.
 
-## Output to Input
+## Saída para Entrada
 
-We've already seen a few examples of composition. For example, our discussion of [`unary(..)` in Chapter 3](ch3.md/#user-content-unary) included this expression: [`[..].map(unary(parseInt))`](ch3.md/#user-content-mapunary). Think about what's happening there.
+Já vimos alguns exemplos de composição. Por exemplo, nossa discussão de [`unary(..)` no Capítulo 3](ch3.md/#user-content-unary) incluía esta expressão: [`[..].map(unary(parseInt))`](ch3.md/#user-content-mapunary). Pense no que está acontecendo ali.
 
-To compose two functions together, pass the output of the first function call as the input of the second function call. In `map(unary(parseInt))`, the `unary(parseInt)` call returns a value (a function); that value is directly passed as an argument to `map(..)`, which returns an array.
+Para compor duas funções, você passa a saída da primeira chamada como entrada da segunda chamada. Em `map(unary(parseInt))`, a chamada `unary(parseInt)` retorna um valor (uma função); esse valor é passado diretamente como argumento para `map(..)`, que retorna um array.
 
-To take a step back and visualize the conceptual flow of data, consider:
+Para dar um passo atrás e visualizar o fluxo conceitual dos dados, considere:
 
 ```txt
 arrayValue <-- map <-- unary <-- parseInt
 ```
 
-`parseInt` is the input to `unary(..)`. The output of `unary(..)` is the input to `map(..)`. The output of `map(..)` is `arrayValue`. This is the composition of `map(..)` and `unary(..)`.
+`parseInt` é a entrada de `unary(..)`. A saída de `unary(..)` é a entrada de `map(..)`. A saída de `map(..)` é `arrayValue`. Essa é a composição de `map(..)` e `unary(..)`.
 
-**Note:** The right-to-left orientation here is on purpose, though it may seem strange at this point in your learning. We'll come back to explain that more fully later.
+**Nota:** A orientação da direita para a esquerda aqui é proposital, ainda que pareça estranha neste ponto do seu aprendizado. Vamos voltar a explicar isso com mais calma depois.
 
-Think of this flow of data like a conveyor belt in a candy factory, where each operation is a step in the process of cooling, cutting, and wrapping a piece of candy. We'll use the candy factory metaphor throughout this chapter to explain what composition is.
+Pense nesse fluxo de dados como uma esteira numa fábrica de doces, em que cada operação é uma etapa do processo de esfriar, cortar e embrulhar um doce. Vamos usar a metáfora da fábrica de doces ao longo deste capítulo para explicar o que é composição.
 
 <p align="center">
     <img src="images/fig2.png">
 </p>
 
-Let's examine composition in action one step at a time. Consider these two utilities you might have in your program:
+Vamos examinar a composição em ação, uma etapa de cada vez. Considere estas duas utilidades que você pode ter no seu programa:
 
 ```js
 function words(str) {
@@ -61,9 +61,9 @@ function unique(list) {
 }
 ```
 
-`words(..)` splits a string into an array of words. `unique(..)` takes a list of words and filters it to not have any repeat words in it.
+`words(..)` divide uma string num array de palavras. `unique(..)` recebe uma lista de palavras e a filtra para que não sobre nenhuma palavra repetida.
 
-To use these two utilities to analyze a string of text:
+Para usar essas duas utilidades na análise de um texto:
 
 ```js
 var text = "To compose two functions together, pass the \
@@ -79,35 +79,35 @@ wordsUsed;
 // "input","second"]
 ```
 
-We name the array output of `words(..)` as `wordsFound`. The input of `unique(..)` is also an array, so we can pass the `wordsFound` into it.
+Chamamos de `wordsFound` o array que sai de `words(..)`. A entrada de `unique(..)` também é um array, então podemos passar `wordsFound` para ela.
 
-Back to the candy factory assembly line: the first machine takes as "input" the melted chocolate, and its "output" is a chunk of formed and cooled chocolate. The next machine a little down the assembly line takes as its "input" the chunk of chocolate, and its "output" is a cut-up piece of chocolate candy. Next, a machine on the line takes small pieces of chocolate candy from the conveyor belt and outputs wrapped candies ready to bag and ship.
+De volta à linha de montagem da fábrica de doces: a primeira máquina recebe como "entrada" o chocolate derretido, e sua "saída" é um bloco de chocolate moldado e resfriado. A máquina seguinte, um pouco mais adiante na linha, recebe como "entrada" o bloco de chocolate, e sua "saída" é um doce de chocolate já cortado. Em seguida, uma máquina da linha pega os pedacinhos de doce da esteira e entrega balas embrulhadas, prontas para ensacar e despachar.
 
 <img src="images/fig3.png" align="right" width="9%" hspace="20">
 
-The candy factory is fairly successful with this process, but as with all businesses, management keeps searching for ways to grow.
+A fábrica de doces vai razoavelmente bem com esse processo, mas, como toda empresa, a diretoria não para de procurar formas de crescer.
 
-To keep up with demand for more candy production, they decide to take out the conveyor belt contraption and just stack all three machines on top of one another, so that the output valve of one is connected directly to the input valve of the one below it. There's no longer sprawling wasted space where a chunk of chocolate slowly and noisily rumbles down a conveyor belt from the first machine to the second.
+Para acompanhar a demanda por mais produção de doces, eles decidem tirar a geringonça da esteira e simplesmente empilhar as três máquinas uma sobre a outra, de modo que a válvula de saída de uma fique ligada direto na válvula de entrada da que está logo abaixo. Não existe mais aquele espaço enorme desperdiçado onde um bloco de chocolate descia devagar e barulhento pela esteira da primeira máquina até a segunda.
 
-This innovation saves a lot of room on the factory floor, so management is happy they'll get to make more candy each day!
+Essa inovação economiza muito espaço no chão de fábrica, então a diretoria fica feliz, certa de que vai produzir mais doces por dia!
 
-The code equivalent of this improved candy factory configuration is to skip the intermediate step (the `wordsFound` variable in the earlier snippet), and just use the two function calls together:
+O equivalente em código dessa configuração melhorada da fábrica é pular a etapa intermediária (a variável `wordsFound` do trecho anterior) e simplesmente usar as duas chamadas de função juntas:
 
 ```js
 var wordsUsed = unique( words( text ) );
 ```
 
-**Note:** Though we typically read the function calls left-to-right -- `unique(..)` and then `words(..)` -- the order of operations will actually be more right-to-left, or inner-to-outer. `words(..)` will run first and then `unique(..)`. Later we'll talk about a pattern that matches the order of execution to our natural left-to-right reading, called `pipe(..)`.
+**Nota:** Embora normalmente leiamos as chamadas de função da esquerda para a direita — `unique(..)` e depois `words(..)` — a ordem das operações na verdade é mais da direita para a esquerda, ou de dentro para fora. `words(..)` vai rodar primeiro, e depois `unique(..)`. Mais adiante vamos falar de um padrão que faz a ordem de execução coincidir com a nossa leitura natural da esquerda para a direita, chamado `pipe(..)`.
 
-The stacked machines are working fine, but it's kind of clunky to have the wires hanging out all over the place. The more of these machine-stacks they create, the more cluttered the factory floor gets. And the effort to assemble and maintain all these machine stacks is awfully time intensive.
+As máquinas empilhadas até funcionam, mas é meio desajeitado ficar com fios pendurados para todo lado. Quanto mais dessas pilhas de máquinas eles criam, mais bagunçado fica o chão de fábrica. E o esforço para montar e manter todas essas pilhas consome um tempo danado.
 
 <img src="images/fig4.png" align="left" width="15%" hspace="20">
 
-One morning, an engineer at the candy factory has a great idea. She figures that it'd be much more efficient if she made an outer box to hide all the wires; on the inside, all three of the machines are hooked up together, and on the outside everything is now neat and tidy. On the top of this fancy new machine is a valve to pour in melted chocolate and on the bottom is a valve that spits out wrapped chocolate candies. Brilliant!
+Certa manhã, uma engenheira da fábrica de doces tem uma grande ideia. Ela percebe que seria muito mais eficiente fazer uma caixa externa para esconder todos os fios; por dentro, as três máquinas ficam ligadas entre si, e por fora tudo fica limpo e organizado. No topo dessa nova e elegante máquina há uma válvula para despejar o chocolate derretido, e na parte de baixo uma válvula que cospe as balas de chocolate embrulhadas. Genial!
 
-This single compound machine is much easier to move around and install wherever the factory needs it. The workers on the factory floor are even happier because they don't need to fidget with buttons and dials on three individual machines anymore; they quickly prefer using the single fancy machine.
+Essa única máquina composta é muito mais fácil de transportar e instalar onde a fábrica precisar dela. Os trabalhadores do chão de fábrica ficam ainda mais felizes, porque não precisam mais mexer em botões e mostradores de três máquinas separadas; rapidinho eles passam a preferir a máquina única e elegante.
 
-Relating back to the code: we now realize that the pairing of `words(..)` and `unique(..)` in that specific order of execution (think: compound Lego) is something we could use in several other parts of our application. So, let's define a compound function that combines them:
+Voltando ao código: agora percebemos que o par `words(..)` e `unique(..)`, nessa ordem específica de execução (pense: Lego composto), é algo que poderíamos usar em várias outras partes da aplicação. Então vamos definir uma função composta que junta as duas:
 
 ```js
 function uniqueWords(str) {
@@ -115,27 +115,27 @@ function uniqueWords(str) {
 }
 ```
 
-`uniqueWords(..)` takes a string and returns an array. It's a composition of the two functions: `unique(..)` and `words(..)`; it creates this flow of data:
+`uniqueWords(..)` recebe uma string e retorna um array. É uma composição das duas funções, `unique(..)` e `words(..)`; ela cria este fluxo de dados:
 
 ```txt
 wordsUsed <-- unique <-- words <-- text
 ```
 
-You probably recognize it by now: the unfolding revolution in candy factory design is function composition.
+Você provavelmente já reconheceu: a revolução em curso no design da fábrica de doces é a composição de funções.
 
-### Machine Making
+### Construindo Máquinas
 
-The candy factory is humming along nicely, and thanks to all the saved space, they now have plenty of room to try out making new kinds of candies. Building on the earlier success, management is keen to keep inventing new fancy compound machines for their growing candy assortment.
+A fábrica de doces vai tocando bem, e graças a todo o espaço economizado agora sobra lugar de sobra para experimentar novos tipos de doce. Em cima do sucesso anterior, a diretoria está animada para continuar inventando novas máquinas compostas e elegantes para o sortimento crescente de doces.
 
-But the factory engineers struggle to keep up, because each time a new kind of fancy compound machine needs to be made, they spend quite a bit of time making the new outer box and fitting the individual machines into it.
+Mas os engenheiros da fábrica penam para acompanhar, porque cada vez que é preciso fazer um novo tipo de máquina composta e elegante, eles gastam um bom tempo construindo a nova caixa externa e encaixando as máquinas individuais dentro dela.
 
-So the factory engineers contact an industrial machine vendor for help. They're amazed to find out that this vendor offers a **machine-making** machine! As incredible as it sounds, they purchase a machine that can take a couple of the factory's smaller machines -- the chocolate cooling one and the cutting one, for example -- and wire them together automatically, even wrapping a nice clean bigger box around them. This is surely going to make the candy factory really take off!
+Então os engenheiros procuram um fornecedor de máquinas industriais. Ficam espantados ao descobrir que o fornecedor oferece uma máquina **fabricante de máquinas**! Por incrível que pareça, eles compram uma máquina capaz de pegar um par das máquinas menores da fábrica — a de resfriar chocolate e a de cortar, por exemplo — e ligá-las automaticamente, ainda embrulhando tudo numa caixa maior, limpinha. Isso certamente vai fazer a fábrica de doces decolar!
 
 <p align="center">
     <img src="images/fig5.png" width="50%">
 </p>
 
-Back to code land, let's consider a utility called `compose2(..)` that creates a composition of two functions automatically, exactly the same way we did manually:
+De volta à terra do código, vamos considerar uma utilidade chamada `compose2(..)` que cria a composição de duas funções automaticamente, exatamente do mesmo jeito que fizemos à mão:
 
 ```js
 function compose2(fn2,fn1) {
@@ -151,23 +151,23 @@ var compose2 =
             fn2( fn1( origValue ) );
 ```
 
-Did you notice that we defined the parameter order as `fn2,fn1`, and furthermore that it's the second function listed (aka `fn1` parameter name) that runs first, then the first function listed (`fn2`)? In other words, the functions compose from right-to-left.
+Você notou que definimos a ordem dos parâmetros como `fn2,fn1`, e mais: que é a segunda função listada (ou seja, o parâmetro `fn1`) que roda primeiro, e depois a primeira função listada (`fn2`)? Em outras palavras, as funções se compõem da direita para a esquerda.
 
-That may seem like a strange choice, but there are some reasons for it. Most typical FP libraries define their `compose(..)` to work right-to-left in terms of ordering, so we're sticking with that convention.
+Pode parecer uma escolha estranha, mas há motivos para ela. A maioria das bibliotecas de FP típicas define seu `compose(..)` para trabalhar da direita para a esquerda em termos de ordenação, então vamos seguir essa convenção.
 
-But why? I think the easiest explanation (but perhaps not the most historically accurate) is that we're listing them to match the order they are written in code manually, or rather the order we encounter them when reading from left-to-right.
+Mas por quê? Acho que a explicação mais fácil (mas talvez não a mais historicamente precisa) é que listamos as funções na ordem em que elas são escritas no código manual, ou melhor, na ordem em que as encontramos ao ler da esquerda para a direita.
 
-`unique(words(str))` lists the functions in the left-to-right order `unique, words`, so we make our `compose2(..)` utility accept them in that order, too. The execution order is right-to-left, but the code order is left-to-right. Pay close attention to keep those distinct in your mind.
+`unique(words(str))` lista as funções na ordem da esquerda para a direita `unique, words`, então fazemos nossa utilidade `compose2(..)` aceitá-las nessa ordem também. A ordem de execução é da direita para a esquerda, mas a ordem no código é da esquerda para a direita. Preste bem atenção para manter essas duas coisas distintas na cabeça.
 
-Now, the more efficient definition of the candy making machine is:
+Agora, a definição mais eficiente da máquina de fazer doces é:
 
 ```js
 var uniqueWords = compose2( unique, words );
 ```
 
-### Composition Variation
+### Variação de Composição
 
-It may seem like the `<-- unique <-- words` combination is the only order these two functions can be composed. But we could actually compose them in the opposite order to create a utility with a bit of a different purpose:
+Pode parecer que a combinação `<-- unique <-- words` é a única ordem em que essas duas funções podem ser compostas. Mas na verdade podemos compô-las na ordem oposta para criar uma utilidade com uma finalidade um pouco diferente:
 
 ```js
 var letters = compose2( words, unique );
@@ -177,15 +177,15 @@ chars;
 // ["h","o","w","a","r","e","y","u","n"]
 ```
 
-This works because the `words(..)` utility, for value-type safety sake, first coerces its input to a string using `String(..)`. So the array that `unique(..)` returns -- now the input to `words(..)` -- becomes the string `"H,o,w, ,a,r,e,y,u,n,?"`, and then the rest of the behavior in `words(..)` processes that string into the `chars` array.
+Isso funciona porque a utilidade `words(..)`, por segurança com tipos de valor, primeiro converte sua entrada em string usando `String(..)`. Então o array que `unique(..)` retorna — agora a entrada de `words(..)` — vira a string `"H,o,w, ,a,r,e,y,u,n,?"`, e o resto do comportamento de `words(..)` processa essa string no array `chars`.
 
-Admittedly, this is a contrived example. But the point is that function compositions are not always unidirectional. Sometimes we put the gray brick on top of the blue brick, and sometimes we put the blue brick on top.
+Reconheço que este é um exemplo forçado. Mas o ponto é que composições de funções nem sempre são unidirecionais. Às vezes colocamos o tijolo cinza em cima do azul, e às vezes colocamos o azul em cima.
 
-The candy factory better be careful if they try to feed the wrapped candies into the machine that mixes and cools the chocolate!
+É melhor a fábrica de doces tomar cuidado se tentar colocar as balas embrulhadas na máquina que mistura e resfria o chocolate!
 
-## General Composition
+## Composição Geral
 
-If we can define the composition of two functions, we can just keep going to support composing any number of functions. The general data visualization flow for any number of functions being composed looks like this:
+Se conseguimos definir a composição de duas funções, basta continuar para suportar a composição de qualquer número de funções. O fluxo geral de visualização de dados para qualquer número de funções compostas fica assim:
 
 ```txt
 finalValue <-- func1 <-- func2 <-- ... <-- funcN <-- origValue
@@ -195,9 +195,9 @@ finalValue <-- func1 <-- func2 <-- ... <-- funcN <-- origValue
     <img src="images/fig6.png" width="50%">
 </p>
 
-Now the candy factory owns the best machine of all: a machine that can take any number of separate smaller machines and spit out a big fancy machine that does every step in order. That's one heck of a candy operation! It's Willy Wonka's dream!
+Agora a fábrica de doces tem a melhor máquina de todas: uma máquina que pega qualquer número de máquinas menores separadas e cospe uma máquina grande e elegante que executa cada etapa na ordem. É uma operação de doces e tanto! É o sonho do Willy Wonka!
 
-We can implement a general `compose(..)` utility like this:
+Podemos implementar uma utilidade `compose(..)` geral assim:
 
 <a name="generalcompose"></a>
 
@@ -233,9 +233,9 @@ var compose =
         };
 ```
 
-**Warning:** `fns` is a collected array of arguments, not a passed-in array, and as such, it's local to `compose(..)`. It may be tempting to think the `[...fns]` would thus be unnecessary. However, in this particular implementation, `.pop()` inside the inner `composed(..)` function is mutating the list, so if we didn't make a copy each time, the returned composed function could only be used reliably once. We'll revisit this hazard in [Chapter 6](ch6.md/#user-content-hiddenmutation).
+**Atenção:** `fns` é um array de argumentos coletados, não um array passado de fora, e por isso é local a `compose(..)`. É tentador pensar que o `[...fns]` seria, então, desnecessário. Porém, nesta implementação específica, o `.pop()` dentro da função interna `composed(..)` está mutando a lista, então, se não fizéssemos uma cópia a cada vez, a função composta retornada só poderia ser usada de forma confiável uma vez. Vamos revisitar esse perigo no [Capítulo 6](ch6.md/#user-content-hiddenmutation).
 
-Now let's look at an example of composing more than two functions. Recalling our `uniqueWords(..)` composition example, let's add a `skipShortWords(..)` to the mix:
+Agora vejamos um exemplo de composição de mais de duas funções. Lembrando do nosso exemplo de composição `uniqueWords(..)`, vamos acrescentar um `skipShortWords(..)` à mistura:
 
 ```js
 function skipShortWords(words) {
@@ -251,7 +251,7 @@ function skipShortWords(words) {
 }
 ```
 
-Let's define `biggerWords(..)` that includes `skipShortWords(..)`. The manual composition equivalent is `skipShortWords( unique( words( text ) ) )`, so let's do that with `compose(..)`:
+Vamos definir `biggerWords(..)`, que inclui `skipShortWords(..)`. O equivalente em composição manual é `skipShortWords( unique( words( text ) ) )`, então vamos fazer isso com `compose(..)`:
 
 ```js
 var text = "To compose two functions together, pass the \
@@ -267,9 +267,9 @@ wordsUsed;
 // "function","input","second"]
 ```
 
-To do something more interesting with composition, let's use [`partialRight(..)`, which we first looked at in Chapter 3](ch3.md/#user-content-partialright). We can build a right-partial application of `compose(..)` itself, pre-specifying the second and third arguments (`unique(..)` and `words(..)`, respectively); we'll call it `filterWords(..)`.
+Para fazer algo mais interessante com composição, vamos usar [`partialRight(..)`, que vimos pela primeira vez no Capítulo 3](ch3.md/#user-content-partialright). Podemos construir uma aplicação parcial à direita do próprio `compose(..)`, pré-especificando o segundo e o terceiro argumentos (`unique(..)` e `words(..)`, respectivamente); vamos chamá-la de `filterWords(..)`.
 
-Then, we can complete the composition multiple times by calling `filterWords(..)`, but with different first-arguments respectively:
+Depois, podemos completar a composição várias vezes chamando `filterWords(..)`, mas com primeiros argumentos diferentes a cada vez:
 
 ```js
 // Note: uses a `<= 4` check instead of the `> 4` check
@@ -289,23 +289,23 @@ shorterWords( text );
 // ["to","two","pass","the","of","call","as"]
 ```
 
-Take a moment to consider what the right-partial application on `compose(..)` gives us. It allows us to specify ahead of time the first step(s) of a composition, and then create specialized variations of that composition with different subsequent steps (`biggerWords(..)` and `shorterWords(..)`). This is one of the most powerful tricks of FP!
+Pare um instante para pensar no que a aplicação parcial à direita sobre `compose(..)` nos dá. Ela permite especificar de antemão a(s) primeira(s) etapa(s) de uma composição, e então criar variações especializadas dessa composição com etapas subsequentes diferentes (`biggerWords(..)` e `shorterWords(..)`). Esse é um dos truques mais poderosos da FP!
 
-You can also `curry(..)` a composition instead of partial application, though because of right-to-left ordering, you might more often want to `curry( reverseArgs(compose), ..)` rather than just `curry( compose, ..)` itself.
+Você também pode fazer `curry(..)` de uma composição em vez de aplicação parcial, embora, por causa da ordenação da direita para a esquerda, você vá querer mais frequentemente `curry( reverseArgs(compose), ..)` do que simplesmente `curry( compose, ..)`.
 
-**Note:** Because `curry(..)` (at least [the way we implemented it in Chapter 3](ch3.md/#user-content-curry)) relies on either detecting the arity (`length`) or having it manually specified, and `compose(..)` is a variadic function, you'll need to manually specify the intended arity like `curry(.. , 3)`.
+**Nota:** Como `curry(..)` (pelo menos [do jeito que implementamos no Capítulo 3](ch3.md/#user-content-curry)) depende de detectar a aridade (`length`) ou de tê-la especificada manualmente, e `compose(..)` é uma função variádica, você vai precisar especificar a aridade pretendida à mão, tipo `curry(.. , 3)`.
 
-### Alternative Implementations
+### Implementações Alternativas
 
-While you may very well never implement your own `compose(..)` to use in production, and rather just use a library's implementation as provided, I've found that understanding how it works under the covers actually helps solidify general FP concepts very well.
+Talvez você nunca implemente seu próprio `compose(..)` para usar em produção, e use apenas a implementação de alguma biblioteca como ela vem. Mas eu descobri que entender como isso funciona por baixo dos panos ajuda muito a consolidar os conceitos gerais de FP.
 
-So let's examine some different implementation options for `compose(..)`. We'll also see there are some pros/cons to each implementation, especially performance.
+Então vamos examinar algumas opções diferentes de implementação de `compose(..)`. Também vamos ver que cada implementação tem seus prós e contras, especialmente em desempenho.
 
-We'll be looking at the [`reduce(..)` utility in detail in Chapter 9](ch9.md/#reduce), but for now, just know that it reduces a list (array) to a single finite value. It's like a fancy loop.
+Vamos olhar a [utilidade `reduce(..)` em detalhe no Capítulo 9]ch9.md/#redução, mas por ora basta saber que ela reduz uma lista (array) a um único valor finito. É tipo um loop chique.
 
-For example, if you did an addition-reduction across a list of numbers (such as `[1,2,3,4,5,6]`), you'd loop over them adding them together as you go. The reduction would add `1` to `2`, and add that result to `3`, and then add that result to `4`, and so on, resulting in the final summation: `21`.
+Por exemplo, se você fizesse uma redução por soma numa lista de números (como `[1,2,3,4,5,6]`), você percorreria a lista somando conforme avança. A redução somaria `1` com `2`, somaria esse resultado com `3`, depois somaria esse resultado com `4`, e assim por diante, chegando à soma final: `21`.
 
-The original version of `compose(..)` uses a loop and eagerly (aka, immediately) calculates the result of one call to pass into the next call. This is a reduction of a list of functions, so we can do that same thing with `reduce(..)`:
+A versão original de `compose(..)` usa um loop e calcula de imediato (ou seja, ansiosamente) o resultado de uma chamada para passar à seguinte. Isso é uma redução de uma lista de funções, então podemos fazer a mesma coisa com `reduce(..)`:
 
 <a name="composereduce"></a>
 
@@ -328,15 +328,15 @@ var compose = (...fns) =>
         );
 ```
 
-**Note:** This implementation of `compose(..)` uses `[...fns].reverse().reduce(..)` to reduce from right-to-left. We'll [revisit `compose(..)` in Chapter 9](ch9.md/#user-content-composereduceright), instead using `reduceRight(..)` for that purpose.
+**Nota:** Esta implementação de `compose(..)` usa `[...fns].reverse().reduce(..)` para reduzir da direita para a esquerda. Vamos [revisitar `compose(..)` no Capítulo 9](ch9.md/#user-content-composereduceright), usando `reduceRight(..)` para essa finalidade.
 
-Notice that the `reduce(..)` looping happens each time the final `composed(..)` function is run, and that each intermediate `result(..)` is passed along to the next iteration as the input to the next call.
+Repare que o loop do `reduce(..)` acontece toda vez que a função final `composed(..)` roda, e que cada `result(..)` intermediário é repassado à iteração seguinte como entrada da próxima chamada.
 
-The advantage of this implementation is that the code is more concise and also that it uses a well-known FP construct: `reduce(..)`. And the performance of this implementation is also similar to the original `for`-loop version.
+A vantagem desta implementação é que o código é mais conciso e também usa uma construção de FP bem conhecida: `reduce(..)`. E o desempenho dela também é parecido com o da versão original com loop `for`.
 
-However, this implementation is limited in that the outer composed function (aka, the first function in the composition) can only receive a single argument. Most other implementations pass along all arguments to that first call. If every function in the composition is unary, this is no big deal. But if you need to pass multiple arguments to that first call, you'd want a different implementation.
+Porém, esta implementação tem a limitação de que a função composta externa (ou seja, a primeira função da composição) só pode receber um único argumento. A maioria das outras implementações repassa todos os argumentos para essa primeira chamada. Se toda função da composição for unária, isso não é problema. Mas se você precisa passar vários argumentos para essa primeira chamada, vai querer outra implementação.
 
-To fix that first call single-argument limitation, we can still use `reduce(..)` but produce a lazy-evaluation function wrapping:
+Para corrigir essa limitação de argumento único na primeira chamada, podemos continuar usando `reduce(..)`, mas produzindo um empacotamento com avaliação preguiçosa:
 
 ```js
 function compose(...fns) {
@@ -356,25 +356,25 @@ var compose =
         );
 ```
 
-Notice that we return the result of the `reduce(..)` call directly, which is itself a function, not a computed result. *That* function lets us pass in as many arguments as we want, passing them all down the line to the first function call in the composition, then bubbling up each result through each subsequent call.
+Repare que retornamos diretamente o resultado da chamada `reduce(..)`, que é em si uma função, e não um resultado calculado. *Essa* função nos deixa passar quantos argumentos quisermos, repassando todos eles pela linha até a primeira chamada da composição, e depois fazendo cada resultado subir de volta por cada chamada seguinte.
 
-Instead of calculating the running result and passing it along as the `reduce(..)` looping proceeds, this implementation runs the `reduce(..)` looping **once** up front at composition time, and defers all the function call calculations -- referred to as lazy calculation. Each partial result of the reduction is a successively more wrapped function.
+Em vez de calcular o resultado corrente e repassá-lo conforme o loop do `reduce(..)` avança, esta implementação roda o loop do `reduce(..)` **uma única vez**, logo de início, no momento da composição, e adia todos os cálculos das chamadas de função — o que chamamos de cálculo preguiçoso. Cada resultado parcial da redução é uma função cada vez mais envolvida.
 
-When you call the final composed function and provide one or more arguments, all the levels of the big nested function, from the inner most call to the outer, are executed in reverse succession (not via a loop).
+Quando você chama a função composta final e fornece um ou mais argumentos, todos os níveis da função grande e aninhada, da chamada mais interna à mais externa, são executados em sucessão inversa (não por um loop).
 
-The performance characteristics will potentially be different than in the previous `reduce(..)`-based implementation. Here, `reduce(..)` only runs once to produce a big composed function, and then this composed function call simply executes all its nested functions each call. In the former version, `reduce(..)` would be run for every call.
+As características de desempenho potencialmente serão diferentes das da implementação anterior, baseada em `reduce(..)`. Aqui, `reduce(..)` roda só uma vez para produzir uma função composta grande, e depois essa chamada de função composta simplesmente executa todas as suas funções aninhadas a cada chamada. Na versão anterior, o `reduce(..)` rodava a cada chamada.
 
-Your mileage may vary on which implementation is better, but keep in mind that this latter implementation isn't limited in argument count the way the former one is.
+Os resultados podem variar quanto a qual implementação é melhor, mas tenha em mente que esta última não tem a limitação de quantidade de argumentos que a anterior tem.
 
-We could also define `compose(..)` using recursion. The recursive definition for `compose(fn1,fn2, .. fnN)` would look like:
+Também podemos definir `compose(..)` usando recursão. A definição recursiva de `compose(fn1,fn2, .. fnN)` ficaria assim:
 
 ```txt
 compose( compose(fn1,fn2, .. fnN-1), fnN );
 ```
 
-**Note:** We will cover recursion more fully in [Chapter 8](ch8.md), so if this approach seems confusing, don't worry for now. Or, go read that chapter then come back and re-read this note. :)
+**Nota:** Vamos cobrir recursão com mais detalhe no [Capítulo 8](ch8.md), então, se essa abordagem parecer confusa, não se preocupe por enquanto. Ou vá ler aquele capítulo, depois volte e releia esta nota. :)
 
-Here's how we implement `compose(..)` with recursion:
+Veja como implementamos `compose(..)` com recursão:
 
 ```js
 function compose(...fns) {
@@ -406,19 +406,19 @@ var compose =
     };
 ```
 
-I think the benefit of a recursive implementation is mostly conceptual. I personally find it much easier to think about a repetitive action in recursive terms instead of in a loop where I have to track the running result, so I prefer the code to express it that way.
+Acho que o benefício de uma implementação recursiva é sobretudo conceitual. Pessoalmente, acho muito mais fácil pensar numa ação repetitiva em termos recursivos do que num loop em que preciso acompanhar o resultado corrente, então prefiro que o código expresse isso desse jeito.
 
-Others will find the recursive approach quite a bit more daunting to mentally juggle. I invite you to make your own evaluations.
+Outras pessoas vão achar a abordagem recursiva bem mais assustadora de acompanhar mentalmente. Convido você a tirar suas próprias conclusões.
 
-## Reordered Composition
+## Composição Reordenada
 
-We talked earlier about the right-to-left ordering of standard `compose(..)` implementations. The advantage is in listing the arguments (functions) in the same order they'd appear if doing the composition manually.
+Falamos antes sobre a ordenação da direita para a esquerda nas implementações padrão de `compose(..)`. A vantagem está em listar os argumentos (funções) na mesma ordem em que eles apareceriam se a composição fosse feita à mão.
 
-The disadvantage is they're listed in the reverse order that they execute, which could be confusing. It was also more awkward to have to use `partialRight(compose, ..)` to pre-specify the *first* function(s) to execute in the composition.
+A desvantagem é que eles ficam listados na ordem inversa da execução, o que pode confundir. Também era mais desajeitado ter que usar `partialRight(compose, ..)` para pré-especificar a(s) *primeira(s)* função(ões) a executar na composição.
 
-The reverse ordering, composing from left-to-right, has a common name: `pipe(..)`. This name is said to come from Unix/Linux land, where multiple programs are strung together by "pipe"ing (`|` operator) the output of the first one in as the input of the second, and so on (i.e., `ls -la | grep "foo" | less`).
+A ordenação inversa, compondo da esquerda para a direita, tem um nome comum: `pipe(..)`. Dizem que o nome vem do mundo Unix/Linux, onde vários programas são encadeados "canalizando" (operador `|`) a saída do primeiro para dentro da entrada do segundo, e assim por diante (ou seja, `ls -la | grep "foo" | less`).
 
-`pipe(..)` is identical to `compose(..)` except it processes through the list of functions in left-to-right order:
+`pipe(..)` é idêntico a `compose(..)`, exceto que processa a lista de funções na ordem da esquerda para a direita:
 
 ```js
 function pipe(...fns) {
@@ -436,29 +436,29 @@ function pipe(...fns) {
 }
 ```
 
-In fact, we could just define `pipe(..)` as the arguments-reversal of `compose(..)`:
+Na verdade, poderíamos simplesmente definir `pipe(..)` como a inversão de argumentos de `compose(..)`:
 
 ```js
 var pipe = reverseArgs( compose );
 ```
 
-That was easy!
+Foi fácil!
 
-Recall this example from general composition earlier:
+Lembre deste exemplo da composição geral de antes:
 
 ```js
 var biggerWords = compose( skipShortWords, unique, words );
 ```
 
-To express that with `pipe(..)`, we just reverse the order we list them in:
+Para expressar isso com `pipe(..)`, basta inverter a ordem em que listamos:
 
 ```js
 var biggerWords = pipe( words, unique, skipShortWords );
 ```
 
-The advantage of `pipe(..)` is that it lists the functions in order of execution, which can sometimes reduce reader confusion. It may be simpler to read the code: `pipe( words, unique, skipShortWords )`, and recognize that it's executing `words(..)` first, then `unique(..)`, and finally `skipShortWords(..)`.
+A vantagem de `pipe(..)` é que ele lista as funções na ordem de execução, o que às vezes reduz a confusão de quem lê. Pode ser mais simples ler o código `pipe( words, unique, skipShortWords )` e reconhecer que está executando `words(..)` primeiro, depois `unique(..)` e, por fim, `skipShortWords(..)`.
 
-`pipe(..)` is also handy if you're in a situation where you want to partially apply the *first* function(s) that execute. Earlier we did that with right-partial application of `compose(..)`.
+`pipe(..)` também é útil quando você quer aplicar parcialmente a(s) *primeira(s)* função(ões) que executam. Antes fizemos isso com aplicação parcial à direita de `compose(..)`.
 
 Compare:
 
@@ -470,17 +470,17 @@ var filterWords = partialRight( compose, unique, words );
 var filterWords = partial( pipe, words, unique );
 ```
 
-As you may recall from our first implementation of [`partialRight(..)` in Chapter 3](ch3.md/#user-content-partialright), it uses `reverseArgs(..)` under the covers, just as our `pipe(..)` now does. So we get the same result either way.
+Como você deve lembrar da nossa primeira implementação de [`partialRight(..)` no Capítulo 3](ch3.md/#user-content-partialright), ela usa `reverseArgs(..)` por baixo dos panos, exatamente como nosso `pipe(..)` faz agora. Então chegamos ao mesmo resultado de qualquer jeito.
 
-*In this specific case*, the slight performance advantage to using `pipe(..)` is, because we're not trying to preserve the right-to-left argument order of `compose(..)`, we don't need to reverse the argument order back, like we do inside `partialRight(..)`. So `partial(pipe, ..)` is a little more efficient here than `partialRight(compose, ..)`.
+*Neste caso específico*, a leve vantagem de desempenho de usar `pipe(..)` vem do fato de que, como não estamos tentando preservar a ordem de argumentos da direita para a esquerda do `compose(..)`, não precisamos inverter a ordem dos argumentos de volta, como fazemos dentro de `partialRight(..)`. Então `partial(pipe, ..)` é um pouco mais eficiente aqui do que `partialRight(compose, ..)`.
 
-## Abstraction
+## Abstração
 
-Abstraction plays heavily into our reasoning about composition, so let's examine it in more detail.
+A abstração pesa muito no nosso raciocínio sobre composição, então vamos examiná-la com mais detalhe.
 
-Similar to how partial application and currying (see [Chapter 3](ch3.md/#some-now-some-later)) allow a progression from generalized to specialized functions, we can abstract by pulling out the generality between two or more tasks. The general part is defined once, so as to avoid repetition. To perform each task's specialization, the general part is parameterized.
+Assim como aplicação parcial e currying (veja o [Capítulo 3]ch3.md/#alguns-agora-outros-depois) permitem uma progressão de funções generalizadas para especializadas, podemos abstrair extraindo a generalidade comum entre duas ou mais tarefas. A parte geral é definida uma vez só, para evitar repetição. Para realizar a especialização de cada tarefa, a parte geral é parametrizada.
 
-For example, consider this (obviously contrived) code:
+Por exemplo, considere este código (obviamente forçado):
 
 ```js
 function saveComment(txt) {
@@ -496,9 +496,9 @@ function trackEvent(evt) {
 }
 ```
 
-Both of these utilities are storing a value in a data source. That's the generality. The specialty is that one of them sticks the value at the end of an array, while the other sets the value at a property name of an object.
+As duas utilidades estão armazenando um valor numa fonte de dados. Essa é a generalidade. A especialidade é que uma delas coloca o valor no fim de um array, enquanto a outra define o valor numa propriedade de um objeto.
 
-So let's abstract:
+Então vamos abstrair:
 
 ```js
 function storeData(store,location,value) {
@@ -518,13 +518,13 @@ function trackEvent(evt) {
 }
 ```
 
-The general task of referencing a property on an object (or array, thanks to JS's convenient operator overloading of `[ ]`) and setting its value is abstracted into its own function `storeData(..)`. While this utility only has a single line of code right now, one could envision other general behavior that was common across both tasks, such as generating a unique numeric ID or storing a timestamp with the value.
+A tarefa geral de referenciar uma propriedade num objeto (ou array, graças à conveniente sobrecarga de operador do `[ ]` em JS) e definir seu valor foi abstraída numa função própria, `storeData(..)`. Embora essa utilidade tenha só uma linha de código agora, dá para imaginar outros comportamentos gerais comuns às duas tarefas, como gerar um ID numérico único ou guardar um timestamp junto com o valor.
 
-If we repeat the common general behavior in multiple places, we run the maintenance risk of changing some instances but forgetting to change others. There's a principle at play in this kind of abstraction, often referred to as "don't repeat yourself" (DRY).
+Se repetirmos o comportamento geral comum em vários lugares, corremos o risco de manutenção de mudar algumas instâncias e esquecer outras. Há um princípio em jogo nesse tipo de abstração, frequentemente chamado de "don't repeat yourself" (DRY).
 
-DRY strives to have only one definition in a program for any given task. An alternative aphorism to motivate DRY coding is that programmers are just generally lazy and don't want to do unnecessary work.
+DRY busca ter uma única definição no programa para cada tarefa. Um outro aforismo para motivar a codificação DRY é que programadores são, no geral, preguiçosos e não querem fazer trabalho desnecessário.
 
-Abstraction can be taken too far. Consider:
+A abstração pode ser levada longe demais. Considere:
 
 ```js
 function conditionallyStoreData(store,location,value,checkFn) {
@@ -550,45 +550,45 @@ function trackEvent(evt) {
 }
 ```
 
-In an effort to be DRY and avoid repeating an `if` statement, we moved the conditional into the general abstraction. We also assumed that we *may* have checks for non-empty strings or non-`undefined` values elsewhere in the program in the future, so we might as well DRY those out, too!
+No esforço de ser DRY e evitar repetir um `if`, movemos a condicional para dentro da abstração geral. Também assumimos que *talvez* tenhamos, no futuro, verificações de strings não vazias ou de valores não `undefined` em outros pontos do programa, então é bom já deixar essas verificações DRY também!
 
-This code *is* more DRY, but to an overkill extent. Programmers must be careful to apply the appropriate levels of abstraction to each part of their program, no more, no less.
+Este código *é* mais DRY, mas até demais. Programadores precisam tomar cuidado para aplicar o nível adequado de abstração a cada parte do programa, nem mais, nem menos.
 
-Regarding our greater discussion of function composition in this chapter, it might seem like its benefit is this kind of DRY abstraction. But let's not jump to that conclusion, because I think composition actually serves a more important purpose in our code.
+Quanto à nossa discussão maior sobre composição de funções neste capítulo, pode parecer que o benefício dela é esse tipo de abstração DRY. Mas não pule para essa conclusão, porque acho que a composição na verdade serve a um propósito mais importante no nosso código.
 
-Moreover, **composition is helpful even if there's only one occurrence of something** (no repetition to DRY out).
+Além disso, **a composição é útil mesmo quando existe só uma ocorrência de alguma coisa** (nenhuma repetição para eliminar com DRY).
 
-### Separation Enables Focus
+### Separação Permite Foco
 
-Aside from generalization vs. specialization, I think there's another more useful definition for abstraction, as revealed by this quote:
+Além de generalização versus especialização, acho que existe outra definição mais útil de abstração, revelada por esta citação:
 
-> ... abstraction is a process by which the programmer associates a name with a potentially complicated program fragment, which can then be thought of in terms of its purpose of function, rather than in terms of how that function is achieved. By hiding irrelevant details, abstraction reduces conceptual complexity, making it possible for the programmer to focus on a manageable subset of the program text at any particular time.
+> ... abstração é um processo pelo qual o programador associa um nome a um fragmento de programa potencialmente complicado, que pode então ser pensado em termos do seu propósito ou função, em vez de em termos de como essa função é alcançada. Ao esconder detalhes irrelevantes, a abstração reduz a complexidade conceitual, tornando possível ao programador focar num subconjunto administrável do texto do programa a qualquer momento.
 >
 > Michael L. Scott, Programming Language Pragmatics<a href="#user-content-footnote-1"><sup>1</sup></a>
 
-The point this quote makes is that abstraction -- generally, pulling out some piece of code into its own function -- serves the primary purpose of separating apart two pieces of functionality so that it's possible to focus on each piece independently of the other.
+O ponto que essa citação faz é que a abstração — de modo geral, extrair um pedaço de código para uma função própria — serve ao propósito principal de separar duas peças de funcionalidade, de modo que seja possível focar em cada uma delas independentemente da outra.
 
-Note that abstraction in this sense is not really intended to *hide* details, as if to treat things as black boxes we *never* examine.
+Note que abstração, nesse sentido, não tem exatamente a intenção de *esconder* detalhes, como se tratássemos as coisas como caixas-pretas que *nunca* examinamos.
 
-In this quote, "irrelevant", in terms of what is hidden, shouldn't be thought of as an absolute qualitative judgement, but rather relative to what you want to focus on at any given moment. In other words, when we separate X from Y, if I want to focus on X, Y is irrelevant at that moment. At another time, if I want to focus on Y, X is irrelevant at that moment.
+Nessa citação, "irrelevante", no que diz respeito ao que é escondido, não deve ser entendido como um julgamento qualitativo absoluto, mas relativo ao que você quer focar em determinado momento. Em outras palavras, quando separamos X de Y, se eu quero focar em X, Y é irrelevante naquele momento. Em outro momento, se quero focar em Y, X é irrelevante naquele momento.
 
-**We're not abstracting to hide details; we're separating details to improve focus.**
+**Não estamos abstraindo para esconder detalhes; estamos separando detalhes para melhorar o foco.**
 
-Recall that at the outset of this book I stated that FP's goal is to create code that is more readable and understandable. One effective way of doing that is untangling complected (read: tightly braided, as in strands of rope) code into separate, simpler (read: loosely bound) pieces of code. In that way, the reader isn't distracted by the details of one part while looking for the details of the other part.
+Lembre que, no começo do livro, eu disse que o objetivo da FP é criar código mais legível e compreensível. Uma forma eficaz de fazer isso é desembaraçar código complectido (leia: firmemente trançado, como fios de corda) em peças de código separadas e mais simples (leia: frouxamente ligadas). Assim, quem lê não se distrai com os detalhes de uma parte enquanto procura os detalhes da outra.
 
-Our higher goal is not to implement something only once, as it is with the DRY mindset. As a matter of fact, sometimes we'll actually repeat ourselves in code.
+Nosso objetivo maior não é implementar algo só uma vez, como no espírito do DRY. Na verdade, às vezes vamos até repetir código de propósito.
 
-As we [asserted in Chapter 3](ch3.md/#why-currying-and-partial-application), the main goal with abstraction is to implement separate things, separately. We're trying to improve focus, because that improves readability.
+Como [afirmamos no Capítulo 3]ch3.md/#por-que-currying-e-aplicação-parcial, o objetivo principal da abstração é implementar coisas separadas, separadamente. Estamos tentando melhorar o foco, porque isso melhora a legibilidade.
 
-By separating two ideas, we insert a semantic boundary between them, which affords us the ability to focus on each side independent of the other. In many cases, that semantic boundary is something like the name of a function. The function's implementation is focused on *how* to compute something, and the call-site using that function by name is focused on *what* to do with its output. We abstract the *how* from the *what* so they are separate and separately reason'able.
+Ao separar duas ideias, inserimos uma fronteira semântica entre elas, o que nos dá a capacidade de focar em cada lado independentemente do outro. Em muitos casos, essa fronteira semântica é algo como o nome de uma função. A implementação da função foca em *como* calcular alguma coisa, e o ponto de chamada que usa essa função pelo nome foca no *que* fazer com a saída dela. Abstraímos o *como* do *que*, para que fiquem separados e possam ser raciocinados separadamente.
 
-Another way of describing this goal is with imperative vs. declarative programming style. Imperative code is primarily concerned with explicitly stating *how* to accomplish a task. Declarative code states *what* the outcome should be, and leaves the implementation to some other responsibility.
+Outra forma de descrever esse objetivo é com o estilo de programação imperativo versus declarativo. Código imperativo se preocupa principalmente em declarar explicitamente *como* realizar uma tarefa. Código declarativo declara *qual* deve ser o resultado e deixa a implementação para alguma outra responsabilidade.
 
-Declarative code abstracts the *what* from the *how*. Typically declarative coding is favored in readability over imperative, though no program (except of course machine code 1s and 0s) is ever entirely one or the other. The programmer must seek balance between them.
+Código declarativo abstrai o *que* do *como*. Normalmente a codificação declarativa é preferida em legibilidade à imperativa, embora nenhum programa (exceto, claro, código de máquina com 1s e 0s) seja totalmente de um tipo ou de outro. O programador precisa buscar equilíbrio entre os dois.
 
-ES6 added many syntactic affordances that transform old imperative operations into newer declarative forms. Perhaps one of the clearest is destructuring. Destructuring is a pattern for assignment that describes how a compound value (object, array) is taken apart into its constituent values.
+O ES6 acrescentou muitas facilidades sintáticas que transformam operações imperativas antigas em formas declarativas mais novas. Talvez uma das mais claras seja a desestruturação. Desestruturação é um padrão de atribuição que descreve como um valor composto (objeto, array) é desmontado nos valores que o constituem.
 
-Here's an example of array destructuring:
+Veja um exemplo de desestruturação de array:
 
 ```js
 function getData() {
@@ -604,17 +604,17 @@ var b = tmp[3];
 var [ a ,,, b ] = getData();
 ```
 
-The *what* is assigning the first value of the array to `a` and the fourth value to `b`. The *how* is getting a reference to the array (`tmp`) and manually referencing indexes `0` and `3` in assignments to `a` and `b`, respectively.
+O *que* é atribuir o primeiro valor do array a `a` e o quarto valor a `b`. O *como* é obter uma referência ao array (`tmp`) e referenciar manualmente os índices `0` e `3` nas atribuições a `a` e `b`, respectivamente.
 
-Does the array destructuring *hide* the assignment? Depends on your perspective. I'm asserting that it simply separates the *what* from the *how*. The JS engine still does the assignments, but it prevents you from having to be distracted by *how* it's done.
+A desestruturação de array *esconde* a atribuição? Depende do ponto de vista. Eu afirmo que ela simplesmente separa o *que* do *como*. O motor do JS continua fazendo as atribuições, mas isso evita que você precise se distrair com *como* elas são feitas.
 
-Instead, you read `[ a ,,, b ] = ..` and can see the assignment pattern merely telling you *what* will happen. Array destructuring is an example of declarative abstraction.
+Em vez disso, você lê `[ a ,,, b ] = ..` e consegue ver o padrão de atribuição apenas dizendo *o que* vai acontecer. Desestruturação de array é um exemplo de abstração declarativa.
 
-### Composition as Abstraction
+### Composição como Abstração
 
-What's all this have to do with function composition? Function composition is also declarative abstraction.
+O que tudo isso tem a ver com composição de funções? Composição de funções também é abstração declarativa.
 
-Recall the `shorterWords(..)` example from earlier. Let's compare an imperative and declarative definition for it:
+Lembre do exemplo de `shorterWords(..)` de antes. Vamos comparar uma definição imperativa e uma declarativa para ele:
 
 ```js
 // imperative
@@ -626,17 +626,17 @@ function shorterWords(text) {
 var shorterWords = compose( skipLongWords, unique, words );
 ```
 
-The declarative form focuses on the *what* -- these three functions pipe data from a string to a list of shorter words -- and leaves the *how* to the internals of `compose(..)`.
+A forma declarativa foca no *que* — essas três funções canalizam dados de uma string para uma lista de palavras mais curtas — e deixa o *como* para os internos de `compose(..)`.
 
-In a bigger sense, the `shorterWords = compose(..)` line explains the *how* for defining a `shorterWords(..)` utility, leaving this declarative line somewhere else in the code to focus only on the *what*:
+Num sentido maior, a linha `shorterWords = compose(..)` explica o *como* para definir uma utilidade `shorterWords(..)`, deixando esta linha declarativa em outro ponto do código para focar apenas no *que*:
 
 ```js
 shorterWords( text );
 ```
 
-Composition abstracts getting a list of shorter words from the steps it takes to do that.
+A composição abstrai a obtenção de uma lista de palavras mais curtas dos passos necessários para isso.
 
-By contrast, what if we hadn't used composition abstraction?
+Por contraste, e se não tivéssemos usado a abstração por composição?
 
 ```js
 var wordsFound = words( text );
@@ -644,21 +644,21 @@ var uniqueWordsFound = unique( wordsFound );
 skipLongWords( uniqueWordsFound );
 ```
 
-Or even:
+Ou ainda:
 
 ```js
 skipLongWords( unique( words( text ) ) );
 ```
 
-Either of these two versions demonstrates a more imperative style as opposed to the prior declarative style. The reader's focus in those two snippets is inextricably tied to the *how* and less on the *what*.
+Qualquer uma dessas duas versões demonstra um estilo mais imperativo, em contraste com o estilo declarativo anterior. O foco de quem lê nesses dois trechos fica irremediavelmente preso ao *como* e menos no *que*.
 
-Function composition isn't just about saving code with DRY. Even if the usage of `shorterWords(..)` only occurs in one place -- so there's no repetition to avoid! -- separating the *how* from the *what* still improves our code.
+Composição de funções não é só sobre economizar código com DRY. Mesmo que o uso de `shorterWords(..)` aconteça num único lugar — então não há repetição a evitar! — separar o *como* do *que* ainda melhora nosso código.
 
-Composition is a powerful tool for abstraction that transforms imperative code into more readable declarative code.
+Composição é uma ferramenta poderosa de abstração que transforma código imperativo em código declarativo mais legível.
 
-## Revisiting Points
+## Revisitando os Pontos
 
-Now that we've thoroughly covered composition (a trick that will be immensely helpful in many areas of FP), let's watch it in action by revisiting point-free style from [Chapter 3, "No Points"](ch3.md/#no-points) with a scenario that's a fair bit more complex to refactor:
+Agora que cobrimos composição a fundo (um truque que vai ser imensamente útil em muitas áreas da FP), vamos vê-la em ação revisitando o estilo point-free do [Capítulo 3, "Sem Pontos"]ch3.md/#sem-pontos, com um cenário bem mais complexo de refatorar:
 
 ```js
 // given: ajax( url, data, cb )
@@ -673,9 +673,9 @@ getLastOrder( function orderFound(order){
 } );
 ```
 
-The "points" we'd like to remove are the `order` and `person` parameter references.
+Os "pontos" que gostaríamos de remover são as referências aos parâmetros `order` e `person`.
 
-Let's start by trying to get the `person` "point" out of the `personFound(..)` function. To do so, let's first define:
+Vamos começar tentando tirar o "ponto" `person` da função `personFound(..)`. Para isso, primeiro vamos definir:
 
 ```js
 function extractName(person) {
@@ -683,7 +683,7 @@ function extractName(person) {
 }
 ```
 
-Consider that this operation could instead be expressed in generic terms: extracting any property by name off of any object. Let's call such a utility `prop(..)`:
+Considere que essa operação poderia ser expressa em termos genéricos: extrair qualquer propriedade, pelo nome, de qualquer objeto. Vamos chamar essa utilidade de `prop(..)`:
 
 ```js
 function prop(name,obj) {
@@ -696,9 +696,9 @@ var prop =
         obj[name];
 ```
 
-While we're dealing with object properties, let's also define the opposite utility: `setProp(..)` for setting a property value onto an object.
+Já que estamos lidando com propriedades de objeto, vamos também definir a utilidade oposta: `setProp(..)`, para definir o valor de uma propriedade num objeto.
 
-However, we want to be careful not to just mutate an existing object but rather create a clone of the object to make the change to, and then return it. The reasons for such care will be discussed at length in [Chapter 5](ch5.md).
+Porém, queremos tomar cuidado para não simplesmente mutar um objeto existente, mas criar um clone do objeto, fazer a mudança no clone e retorná-lo. As razões para esse cuidado serão discutidas em detalhe no [Capítulo 5](ch5.md).
 
 <a name="setprop"></a>
 
@@ -710,15 +710,15 @@ function setProp(name,obj,val) {
 }
 ```
 
-Now, to define an `extractName(..)` that pulls a `"name"` property off an object, we'll partially apply `prop(..)`:
+Agora, para definir um `extractName(..)` que puxa uma propriedade `"name"` de um objeto, vamos aplicar parcialmente `prop(..)`:
 
 ```js
 var extractName = partial( prop, "name" );
 ```
 
-**Note:** Don't miss that `extractName(..)` here hasn't actually extracted anything yet. We partially applied `prop(..)` to make a function that's waiting to extract the `"name"` property from whatever object we pass into it. We could also have done it with `curry(prop)("name")`.
+**Nota:** Não deixe passar que o `extractName(..)` aqui ainda não extraiu nada de fato. Aplicamos parcialmente `prop(..)` para criar uma função que está esperando para extrair a propriedade `"name"` do objeto que passarmos. Também poderíamos ter feito isso com `curry(prop)("name")`.
 
-Next, let's narrow the focus on our example's nested lookup calls to this:
+Em seguida, vamos estreitar o foco das chamadas de busca aninhadas do nosso exemplo para isto:
 
 ```js
 getLastOrder( function orderFound(order){
@@ -726,27 +726,27 @@ getLastOrder( function orderFound(order){
 } );
 ```
 
-How can we define `outputPersonName(..)`? To visualize what we need, think about the desired flow of data:
+Como podemos definir `outputPersonName(..)`? Para visualizar o que precisamos, pense no fluxo de dados desejado:
 
 ```txt
 output <-- extractName <-- person
 ```
 
-`outputPersonName(..)` needs to be a function that takes an (object) value, passes it into `extractName(..)`, then passes that value to `output(..)`.
+`outputPersonName(..)` precisa ser uma função que recebe um valor (objeto), passa esse valor para `extractName(..)` e depois passa o resultado para `output(..)`.
 
-Hopefully you recognized that as a `compose(..)` operation. So we can define `outputPersonName(..)` as:
+Espero que você tenha reconhecido que isso é uma operação de `compose(..)`. Então podemos definir `outputPersonName(..)` assim:
 
 ```js
 var outputPersonName = compose( output, extractName );
 ```
 
-The `outputPersonName(..)` function we just created is the callback provided to `getPerson(..)`. So we can define a function called `processPerson(..)` that presets the callback argument, using `partialRight(..)`:
+A função `outputPersonName(..)` que acabamos de criar é o callback fornecido para `getPerson(..)`. Então podemos definir uma função chamada `processPerson(..)` que predefine o argumento de callback, usando `partialRight(..)`:
 
 ```js
 var processPerson = partialRight( getPerson, outputPersonName );
 ```
 
-Let's reconstruct the nested lookups example again with our new function:
+Vamos reconstruir o exemplo de buscas aninhadas com a nossa nova função:
 
 ```js
 getLastOrder( function orderFound(order){
@@ -754,15 +754,15 @@ getLastOrder( function orderFound(order){
 } );
 ```
 
-Phew, we're making good progress!
+Ufa, estamos avançando bem!
 
-But we need to keep going and remove the `order` "point". The next step is to observe that `personId` can be extracted from an object (like `order`) via `prop(..)`, just like we did with `name` on the `person` object:
+Mas precisamos continuar e remover o "ponto" `order`. O próximo passo é observar que `personId` pode ser extraído de um objeto (como `order`) via `prop(..)`, do mesmo jeito que fizemos com `name` no objeto `person`:
 
 ```js
 var extractPersonId = partial( prop, "personId" );
 ```
 
-To construct the object (of the form `{ id: .. }`) that needs to be passed to `processPerson(..)`, let's make another utility for wrapping a value in an object at a specified property name, called `makeObjProp(..)`:
+Para construir o objeto (da forma `{ id: .. }`) que precisa ser passado para `processPerson(..)`, vamos criar outra utilidade para envolver um valor num objeto, numa propriedade com nome especificado, chamada `makeObjProp(..)`:
 
 ```js
 function makeObjProp(name,value) {
@@ -775,28 +775,28 @@ var makeObjProp =
         setProp( name, {}, value );
 ```
 
-**Tip:** This utility is known as `objOf(..)` in the Ramda library.
+**Dica:** Esta utilidade é conhecida como `objOf(..)` na biblioteca Ramda.
 
-Just as we did with `prop(..)` to make `extractName(..)`, we'll partially apply `makeObjProp(..)` to build a function `personData(..)` that makes our data object:
+Assim como fizemos com `prop(..)` para criar `extractName(..)`, vamos aplicar parcialmente `makeObjProp(..)` para construir uma função `personData(..)` que monta o nosso objeto de dados:
 
 ```js
 var personData = partial( makeObjProp, "id" );
 ```
 
-To use `processPerson(..)` to perform the lookup of a person attached to an `order` value, the conceptual flow of data through operations we need is:
+Para usar `processPerson(..)` e realizar a busca de uma pessoa vinculada a um valor `order`, o fluxo conceitual de dados pelas operações de que precisamos é:
 
 ```txt
 processPerson <-- personData <-- extractPersonId <-- order
 ```
 
-So we'll just use `compose(..)` again to define a `lookupPerson(..)` utility:
+Então vamos usar `compose(..)` de novo para definir uma utilidade `lookupPerson(..)`:
 
 ```js
 var lookupPerson =
     compose( processPerson, personData, extractPersonId );
 ```
 
-And... that's it! Putting the whole example back together without any "points":
+E... é isso! Juntando o exemplo inteiro de novo, sem nenhum "ponto":
 
 ```js
 var getPerson = partial( ajax, "http://some.api/person" );
@@ -814,11 +814,11 @@ var lookupPerson =
 getLastOrder( lookupPerson );
 ```
 
-Wow. Point-free. And `compose(..)` turned out to be really helpful in two places!
+Uau. Point-free. E o `compose(..)` acabou sendo muito útil em dois lugares!
 
-I think in this case, even though the steps to derive our final answer were a bit drawn out, the end result is much more readable code, because we've ended up explicitly calling out each step.
+Acho que, neste caso, mesmo com os passos para chegar à resposta final tendo sido um pouco longos, o resultado é um código bem mais legível, porque acabamos nomeando explicitamente cada etapa.
 
-And even if you didn't like seeing/naming all those intermediate steps, you can preserve point-free but wire the expressions together without individual variables:
+E mesmo que você não tenha gostado de ver e nomear todas essas etapas intermediárias, dá para manter o point-free e ligar as expressões sem variáveis individuais:
 
 ```js
 partial( ajax, "http://some.api/order", { id: -1 } )
@@ -834,19 +834,19 @@ partial( ajax, "http://some.api/order", { id: -1 } )
 );
 ```
 
-This snippet is less verbose for sure, but I think it's less readable than the previous snippet where each operation is its own variable. Either way, composition helped us with our point-free style.
+Esse trecho é menos verboso, sem dúvida, mas acho que é menos legível que o anterior, em que cada operação tem sua própria variável. De um jeito ou de outro, a composição ajudou no nosso estilo point-free.
 
-## Summary
+## Resumo
 
-Function composition is a pattern for defining a function that routes the output of one function call into another function call, and its output to another, and so on.
+Composição de funções é um padrão para definir uma função que encaminha a saída de uma chamada de função para outra chamada, e a saída desta para outra, e assim por diante.
 
-Because JS functions can only return single values, the pattern essentially dictates that all functions in the composition (except perhaps the first called) need to be unary, taking only a single input from the output of the previous function.
+Como funções em JS só podem retornar um único valor, o padrão essencialmente exige que todas as funções da composição (exceto talvez a primeira chamada) sejam unárias, recebendo só uma entrada vinda da saída da função anterior.
 
-Instead of listing out each step as a discrete call in our code, function composition using a utility like `compose(..)` or `pipe(..)` abstracts that implementation detail so the code is more readable, allowing us to focus on *what* the composition will be used to accomplish, not *how* it will be performed.
+Em vez de listar cada etapa como uma chamada discreta no código, a composição de funções com uma utilidade como `compose(..)` ou `pipe(..)` abstrai esse detalhe de implementação, para que o código fique mais legível e possamos focar no *que* a composição vai realizar, e não em *como* isso será feito.
 
-Composition is declarative data flow, meaning our code describes the flow of data in an explicit, obvious, and readable way.
+Composição é fluxo de dados declarativo, ou seja, nosso código descreve o fluxo de dados de forma explícita, óbvia e legível.
 
-In many ways, composition is the most important foundational pattern, in large part because it's the only way to route data through our programs aside from using side effects; the next chapter explores why such should be avoided wherever possible.
+De muitas maneiras, a composição é o padrão fundamental mais importante, em grande parte porque é o único jeito de encaminhar dados pelo programa além de usar efeitos colaterais; o próximo capítulo explora por que devemos evitá-los sempre que possível.
 
 ----
 
