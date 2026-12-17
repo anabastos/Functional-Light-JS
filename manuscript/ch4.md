@@ -301,7 +301,7 @@ Talvez você nunca implemente seu próprio `compose(..)` para usar em produção
 
 Então vamos examinar algumas opções diferentes de implementação de `compose(..)`. Também vamos ver que cada implementação tem seus prós e contras, especialmente em desempenho.
 
-Vamos olhar a [utilidade `reduce(..)` em detalhe no Capítulo 9]ch9.md/#redução, mas por ora basta saber que ela reduz uma lista (array) a um único valor finito. É tipo um loop chique.
+Vamos olhar a [utilidade `reduce(..)` em detalhe no Capítulo 9](ch9.md/#redução), mas por ora basta saber que ela reduz uma lista (array) a um único valor finito. É tipo um loop chique.
 
 Por exemplo, se você fizesse uma redução por soma numa lista de números (como `[1,2,3,4,5,6]`), você percorreria a lista somando conforme avança. A redução somaria `1` com `2`, somaria esse resultado com `3`, depois somaria esse resultado com `4`, e assim por diante, chegando à soma final: `21`.
 
@@ -478,7 +478,7 @@ Como você deve lembrar da nossa primeira implementação de [`partialRight(..)`
 
 A abstração pesa muito no nosso raciocínio sobre composição, então vamos examiná-la com mais detalhe.
 
-Assim como aplicação parcial e currying (veja o [Capítulo 3]ch3.md/#alguns-agora-outros-depois) permitem uma progressão de funções generalizadas para especializadas, podemos abstrair extraindo a generalidade comum entre duas ou mais tarefas. A parte geral é definida uma vez só, para evitar repetição. Para realizar a especialização de cada tarefa, a parte geral é parametrizada.
+Assim como aplicação parcial e currying (veja o [Capítulo 3](ch3.md/#alguns-agora-outros-depois)) permitem uma progressão de funções generalizadas para especializadas, podemos abstrair extraindo a generalidade comum entre duas ou mais tarefas. A parte geral é definida uma vez só, para evitar repetição. Para realizar a especialização de cada tarefa, a parte geral é parametrizada.
 
 Por exemplo, considere este código (obviamente forçado):
 
@@ -578,7 +578,7 @@ Lembre que, no começo do livro, eu disse que o objetivo da FP é criar código 
 
 Nosso objetivo maior não é implementar algo só uma vez, como no espírito do DRY. Na verdade, às vezes vamos até repetir código de propósito.
 
-Como [afirmamos no Capítulo 3]ch3.md/#por-que-currying-e-aplicação-parcial, o objetivo principal da abstração é implementar coisas separadas, separadamente. Estamos tentando melhorar o foco, porque isso melhora a legibilidade.
+Como [afirmamos no Capítulo 3](ch3.md/#por-que-currying-e-aplicação-parcial), o objetivo principal da abstração é implementar coisas separadas, separadamente. Estamos tentando melhorar o foco, porque isso melhora a legibilidade.
 
 Ao separar duas ideias, inserimos uma fronteira semântica entre elas, o que nos dá a capacidade de focar em cada lado independentemente do outro. Em muitos casos, essa fronteira semântica é algo como o nome de uma função. A implementação da função foca em *como* calcular alguma coisa, e o ponto de chamada que usa essa função pelo nome foca no *que* fazer com a saída dela. Abstraímos o *como* do *que*, para que fiquem separados e possam ser raciocinados separadamente.
 
@@ -658,7 +658,7 @@ Composição é uma ferramenta poderosa de abstração que transforma código im
 
 ## Revisitando os Pontos
 
-Agora que cobrimos composição a fundo (um truque que vai ser imensamente útil em muitas áreas da FP), vamos vê-la em ação revisitando o estilo point-free do [Capítulo 3, "Sem Pontos"]ch3.md/#sem-pontos, com um cenário bem mais complexo de refatorar:
+Agora que cobrimos composição a fundo (um truque que vai ser imensamente útil em muitas áreas da FP), vamos vê-la em ação revisitando o estilo point-free do [Capítulo 3, "Sem Pontos"](ch3.md/#sem-pontos), com um cenário bem mais complexo de refatorar:
 
 ```js
 // given: ajax( url, data, cb )

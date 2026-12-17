@@ -24,24 +24,24 @@ Mas o que eu quero é ser capaz de aplicar alguns principios básicos de FP ao s
 
 ## Livro
 
-[Índice]manuscript/README.md/#índice
+[Índice](manuscript/README.md/#índice)
 
-* [Preâmbulo]manuscript/foreword.md/#preâmbulo (por [Brian Lonsdorf, aka "Prof Frisby"](https://twitter.com/DrBoolean))
+* [Preâmbulo](manuscript/foreword.md/#preâmbulo) (por [Brian Lonsdorf, aka "Prof Frisby"](https://twitter.com/DrBoolean))
 * [Prefácio](manuscript/preface.md/#prefácio)
-* [Capítulo 1: Porquê Programação Funcional?]manuscript/ch1.md/#capítulo-1-por-que-programação-funcional
-* [Capítulo 2: A Natureza Das Funções]manuscript/ch2.md/#capítulo-2-a-natureza-das-funções
-* [Capítulo 3: Lidando Com Entradas De Funções]manuscript/ch3.md/#capítulo-3-lidando-com-entradas-de-funções
-* [Capítulo 4: Compondo Funções]manuscript/ch4.md/#capítulo-4-compondo-funções
-* [Capítulo 5: Reduzindo Efeitos Coláterais]manuscript/ch5.md/#capítulo-5-reduzindo-efeitos-colaterais
-* [Capítulo 6: Imutabilidade De Valores]manuscript/ch6.md/#capítulo-6-imutabilidade-de-valores
-* [Capítulo 7: Closure vs Objeto]manuscript/ch7.md/#capítulo-7-closure-vs-objeto
-* [Capítulo 8: Recursão]manuscript/ch8.md/#capítulo-8-recursão
-* [Capítulo 9: Operações Em Lista]manuscript/ch9.md/#capítulo-9-operações-em-lista
-* [Capítulo 10: Async Funcional]manuscript/ch10.md/#capítulo-10-async-funcional
-* [Capítulo 11: Juntando Tudo]manuscript/ch11.md/#capítulo-11-juntando-tudo
-* [Appendix A: Transduzindo]manuscript/apA.md/#apêndice-a-transduzindo
-* [Appendix B: A humilde monada]manuscript/apB.md/#apêndice-b-a-humilde-mônada
-* [Appendix C: Bibliotecas FP]manuscript/apC.md/#apêndice-c-bibliotecas-de-fp
+* [Capítulo 1: Porquê Programação Funcional?](manuscript/ch1.md/#capítulo-1-por-que-programação-funcional)
+* [Capítulo 2: A Natureza Das Funções](manuscript/ch2.md/#capítulo-2-a-natureza-das-funções)
+* [Capítulo 3: Lidando Com Entradas De Funções](manuscript/ch3.md/#capítulo-3-lidando-com-entradas-de-funções)
+* [Capítulo 4: Compondo Funções](manuscript/ch4.md/#capítulo-4-compondo-funções)
+* [Capítulo 5: Reduzindo Efeitos Coláterais](manuscript/ch5.md/#capítulo-5-reduzindo-efeitos-colaterais)
+* [Capítulo 6: Imutabilidade De Valores](manuscript/ch6.md/#capítulo-6-imutabilidade-de-valores)
+* [Capítulo 7: Closure vs Objeto](manuscript/ch7.md/#capítulo-7-closure-vs-objeto)
+* [Capítulo 8: Recursão](manuscript/ch8.md/#capítulo-8-recursão)
+* [Capítulo 9: Operações Em Lista](manuscript/ch9.md/#capítulo-9-operações-em-lista)
+* [Capítulo 10: Async Funcional](manuscript/ch10.md/#capítulo-10-async-funcional)
+* [Capítulo 11: Juntando Tudo](manuscript/ch11.md/#capítulo-11-juntando-tudo)
+* [Appendix A: Transduzindo](manuscript/apA.md/#apêndice-a-transduzindo)
+* [Appendix B: A humilde monada](manuscript/apB.md/#apêndice-b-a-humilde-mônada)
+* [Appendix C: Bibliotecas FP](manuscript/apC.md/#apêndice-c-bibliotecas-de-fp)
 
 ## Tradução
 

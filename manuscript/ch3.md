@@ -25,7 +25,7 @@ function unary(fn) {
 }
 ```
 
-Muitos funcionalistas costumam preferir a sintaxe mais curta de arrow function `=>` para esse tipo de código (veja [Capítulo 2, "Funções sem `function`"]ch2.md/#funções-sem-function), tipo:
+Muitos funcionalistas costumam preferir a sintaxe mais curta de arrow function `=>` para esse tipo de código (veja [Capítulo 2, "Funções sem `function`"](ch2.md/#funções-sem-function)), tipo:
 
 ```js
 var unary =
@@ -36,7 +36,7 @@ var unary =
 
 **Nota:** Sem dúvida é mais enxuto, até esparso. Mas, pessoalmente, acho que o que se ganha em simetria com a notação matemática se perde bem mais em legibilidade geral, com todas as funções sendo anônimas, e por esconder as fronteiras de escopo, tornando a decifração do closure um pouco mais críptica.
 
-Um exemplo muito citado para usar `unary(..)` é com o utilitário `map(..)` (veja [Capítulo 9, "Map"]ch9.md/#mapeamento) e `parseInt(..)`. O `map(..)` chama uma função mapeadora para cada item de uma lista e, a cada vez que invoca a mapeadora, passa três argumentos: `value`, `idx`, `arr`.
+Um exemplo muito citado para usar `unary(..)` é com o utilitário `map(..)` (veja [Capítulo 9, "Map"](ch9.md/#mapeamento)) e `parseInt(..)`. O `map(..)` chama uma função mapeadora para cada item de uma lista e, a cada vez que invoca a mapeadora, passa três argumentos: `value`, `idx`, `arr`.
 
 Normalmente isso não é grande coisa, a menos que você esteja tentando usar como mapeadora algo que se comporte errado se receber argumentos demais. Considere:
 
@@ -73,7 +73,7 @@ var identity =
 
 Esse utilitário parece tão simples que mal dá pra acreditar que serve pra algo. Mas até funções simples podem ser úteis no mundo da FP. Como dizem no teatro: não existem papéis pequenos, só atores pequenos.
 
-Por exemplo, imagine que você quer dividir uma string usando uma expressão regular, mas o array resultante pode vir com alguns valores vazios. Para descartar esses, podemos usar a operação de array `filter(..)` do JS (veja [Capítulo 9, "Filter"]ch9.md/#filtragem) com `identity(..)` como predicado:
+Por exemplo, imagine que você quer dividir uma string usando uma expressão regular, mas o array resultante pode vir com alguns valores vazios. Para descartar esses, podemos usar a operação de array `filter(..)` do JS (veja [Capítulo 9, "Filter"](ch9.md/#filtragem)) com `identity(..)` como predicado:
 
 ```js
 var words = "   Now is the time for all...  ".split( /\s|\b/ );
@@ -226,7 +226,7 @@ var gatherArgs =
 
 **Nota:** Na Ramda, esse utilitário é chamado de `unapply(..)`, já que é o oposto de `apply(..)`. Eu acho a terminologia "spread"/"gather" um pouco mais descritiva do que está acontecendo.
 
-Podemos usar esse utilitário para juntar argumentos individuais num único array, talvez porque queremos adaptar uma função com desestruturação de parâmetro de array a outro utilitário que passa argumentos separadamente. Vamos [cobrir `reduce(..)` com mais detalhe no Capítulo 9]ch9.md/#redução; em resumo, ele chama repetidamente sua função redutora com dois parâmetros individuais, que agora podemos *juntar*:
+Podemos usar esse utilitário para juntar argumentos individuais num único array, talvez porque queremos adaptar uma função com desestruturação de parâmetro de array a outro utilitário que passa argumentos separadamente. Vamos [cobrir `reduce(..)` com mais detalhe no Capítulo 9](ch9.md/#redução); em resumo, ele chama repetidamente sua função redutora com dois parâmetros individuais, que agora podemos *juntar*:
 
 ```js
 function combineFirstTwo([ v1, v2 ]) {
@@ -377,7 +377,7 @@ function add(x,y) {
 }
 ```
 
-Agora imagine que queremos pegar uma lista de números e somar um certo número a cada um deles. Vamos usar o utilitário `map(..)` (veja [Capítulo 9, "Map"]ch9.md/#mapeamento) embutido nos arrays do JS:
+Agora imagine que queremos pegar uma lista de números e somar um certo número a cada um deles. Vamos usar o utilitário `map(..)` (veja [Capítulo 9, "Map"](ch9.md/#mapeamento)) embutido nos arrays do JS:
 
 ```js
 [1,2,3,4,5].map( function adder(val){
@@ -837,7 +837,7 @@ Provavelmente o caso mais comum de uso de `uncurry(..)` não é com uma função
 
 ## A Ordem Importa
 
-No Capítulo 2, exploramos o [padrão de argumentos nomeados]ch2.md/#argumentos-nomeados. Uma vantagem principal dos argumentos nomeados é não precisar ficar equilibrando a ordem dos argumentos, o que melhora a legibilidade.
+No Capítulo 2, exploramos o [padrão de argumentos nomeados](ch2.md/#argumentos-nomeados). Uma vantagem principal dos argumentos nomeados é não precisar ficar equilibrando a ordem dos argumentos, o que melhora a legibilidade.
 
 Vimos as vantagens de usar currying/aplicação parcial para fornecer argumentos individuais a uma função separadamente. Mas a desvantagem é que essas técnicas são tradicionalmente baseadas em argumentos posicionais; a ordem dos argumentos é, portanto, uma dor de cabeça inevitável.
 
@@ -894,7 +894,7 @@ f2( { z: 3, x: 1 } );
 
 Mesmo com currying ou aplicação parcial, a ordem não importa mais! Agora podemos especificar quais argumentos queremos, na sequência que fizer sentido. Chega de `reverseArgs(..)` ou outras chatices. Legal!
 
-**Dica:** Se esse estilo de argumentos de função parecer útil ou interessante para você, dá uma olhada na cobertura da minha [biblioteca FPO no Apêndice C]apC.md/#bônus-fpo.
+**Dica:** Se esse estilo de argumentos de função parecer útil ou interessante para você, dá uma olhada na cobertura da minha [biblioteca FPO no Apêndice C](apC.md/#bônus-fpo).
 
 ### Espalhando Propriedades
 
@@ -1135,7 +1135,7 @@ Tomara que a prática de FP de codar em estilo point-free esteja começando a fa
 
 O que você acha? Pontos ou sem pontos pra você?
 
-**Nota:** Quer mais prática com codificação point-free? Vamos revisitar essa técnica no [Capítulo 4, "Revisitando Pontos"]ch4.md/#revisitando-os-pontos, com base no conhecimento recém-adquirido de composição de funções.
+**Nota:** Quer mais prática com codificação point-free? Vamos revisitar essa técnica no [Capítulo 4, "Revisitando Pontos"](ch4.md/#revisitando-os-pontos), com base no conhecimento recém-adquirido de composição de funções.
 
 ## Resumo
 

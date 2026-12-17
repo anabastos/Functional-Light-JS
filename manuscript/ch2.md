@@ -302,7 +302,7 @@ function foo(params) {
 }
 ```
 
-Mas aqui destacamos um princípio que só apresentamos brevemente no [Capítulo 1]ch1.md/#legibilidade: código declarativo comunica mais efetivamente do que código imperativo.
+Mas aqui destacamos um princípio que só apresentamos brevemente no [Capítulo 1](ch1.md/#legibilidade): código declarativo comunica mais efetivamente do que código imperativo.
 
 Código declarativo (por exemplo, a desestruturação no primeiro trecho de `foo(..)`, ou os usos do operador `...`) foca em qual deve ser o resultado de um trecho de código.
 
@@ -356,7 +356,7 @@ Estamos pulando o parâmetro `x` simplesmente omitindo-o. Ou poderíamos especif
 
 Argumentos nomeados são muito mais flexíveis, e atraentes do ponto de vista da legibilidade, especialmente quando a função em questão pode receber três, quatro ou mais entradas.
 
-**Dica:** Se esse estilo de argumentos de função parece útil ou interessante para você, dê uma olhada na cobertura da minha [biblioteca FPO no Apêndice C]apC.md/#bônus-fpo.
+**Dica:** Se esse estilo de argumentos de função parece útil ou interessante para você, dê uma olhada na cobertura da minha [biblioteca FPO no Apêndice C](apC.md/#bônus-fpo).
 
 ## Saída de função
 
@@ -672,7 +672,7 @@ addTo37( 13 );          // 50
 
 Normalmente, uma função `sum(..)` receberia tanto uma entrada `x` quanto uma `y` para somá-las. Mas neste exemplo recebemos e lembramos (via closure) o(s) valor(es) de `x` primeiro, enquanto o(s) valor(es) de `y` são especificados separadamente depois.
 
-**Nota:** Essa técnica de especificar entradas em chamadas de função sucessivas é muito comum em FP, e vem em duas formas: aplicação parcial e currying. Vamos mergulhar nelas mais a fundo no [Capítulo 3]ch3.md/#alguns-agora-outros-depois.
+**Nota:** Essa técnica de especificar entradas em chamadas de função sucessivas é muito comum em FP, e vem em duas formas: aplicação parcial e currying. Vamos mergulhar nelas mais a fundo no [Capítulo 3](ch3.md/#alguns-agora-outros-depois).
 
 Claro, como funções são só valores em JS, podemos lembrar valores de função via closure:
 

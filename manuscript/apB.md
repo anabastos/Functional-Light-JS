@@ -29,7 +29,7 @@ Vou usar a noção de estrutura de dados de forma bem solta aqui, e afirmar que 
 
 Uma mônada é uma estrutura de dados. É um tipo. É um conjunto de comportamentos projetados especificamente para tornar previsível o trabalho com um valor.
 
-Lembra que no [Capítulo 9 falamos sobre functors]ch9.md/#uma-palavra-functors: um valor junto com um utilitário parecido com `map` para realizar uma operação em todos os seus membros de dados constituintes. Uma mônada é um functor que inclui um comportamento adicional.
+Lembra que no [Capítulo 9 falamos sobre functors](ch9.md/#uma-palavra-functors): um valor junto com um utilitário parecido com `map` para realizar uma operação em todos os seus membros de dados constituintes. Uma mônada é um functor que inclui um comportamento adicional.
 
 ## Interface frouxa
 
@@ -82,7 +82,7 @@ Não se preocupe se a maior parte disso não fizer sentido agora. Não vamos nos
 
 Todas as instâncias de mônada terão os métodos `map(..)`, `chain(..)` (também chamado de `bind(..)` ou `flatMap(..)`) e `ap(..)`. O propósito desses métodos e do comportamento deles é fornecer uma forma padronizada de múltiplas instâncias de mônada interagirem entre si.
 
-Vamos ver primeiro a função monádica `map(..)`. Assim como `map(..)` num array (veja o [Capítulo 9]ch9.md/#mapeamento), que chama uma função de mapeamento com o(s) seu(s) valor(es) e produz um novo array, o `map(..)` de uma mônada chama uma função de mapeamento com o valor da mônada, e o que quer que seja retornado é embrulhado numa nova instância da mônada Just:
+Vamos ver primeiro a função monádica `map(..)`. Assim como `map(..)` num array (veja o [Capítulo 9](ch9.md/#mapeamento)), que chama uma função de mapeamento com o(s) seu(s) valor(es) e produz um novo array, o `map(..)` de uma mônada chama uma função de mapeamento com o valor da mônada, e o que quer que seja retornado é embrulhado numa nova instância da mônada Just:
 
 ```js
 var A = Just( 10 );
@@ -116,7 +116,7 @@ Viu a diferença? A função de mapeamento `v => [v,v+1]` resulta num array `[3,
 
 É o mesmo tipo de coisa que acontece com o `chain(..)` de uma mônada (frequentemente chamado de `flatMap(..)`). Em vez de obter uma mônada carregando o valor, como `map(..)` faz, `chain(..)` achata adicionalmente a mônada no valor subjacente. Na verdade, em vez de criar essa mônada intermediária só para achatá-la imediatamente, `chain(..)` costuma ser implementado de forma mais performática, pegando um atalho e nem criando a mônada. De um jeito ou de outro, o resultado final é o mesmo.
 
-Uma forma de ilustrar `chain(..)` desse modo é em combinação com o utilitário `identity(..)` (veja o [Capítulo 3]ch3.md/#um-a-um), para efetivamente extrair um valor de uma mônada:
+Uma forma de ilustrar `chain(..)` desse modo é em combinação com o utilitário `identity(..)` (veja o [Capítulo 3](ch3.md/#um-a-um)), para efetivamente extrair um valor de uma mônada:
 
 ```js
 var identity = v => v;
@@ -150,7 +150,7 @@ Agora, como poderíamos criar uma nova mônada em que os valores `10` e `3` tive
 
 Para usar `ap(..)`, dissemos que primeiro precisamos construir uma mônada que carregue uma função. Mais especificamente, precisamos de uma que carregue uma função que ela mesma carregue (lembre via closure) o valor em `A`. Deixe isso assentar por um instante.
 
-Para fazer uma mônada a partir de `A` que carregue uma função contendo um valor, chamamos `A.map(..)`, passando a ela uma função currificada que "lembra" o valor extraído (veja o [Capítulo 3]ch3.md/#um-de-cada-vez) como seu primeiro argumento. Vamos chamar essa nova mônada contendo função de `C`:
+Para fazer uma mônada a partir de `A` que carregue uma função contendo um valor, chamamos `A.map(..)`, passando a ela uma função currificada que "lembra" o valor extraído (veja o [Capítulo 3](ch3.md/#um-de-cada-vez)) como seu primeiro argumento. Vamos chamar essa nova mônada contendo função de `C`:
 
 ```js
 function sum(x,y) { return x + y; }

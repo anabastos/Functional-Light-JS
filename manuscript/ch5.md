@@ -163,7 +163,7 @@ Minha conclusão: `PI` aqui não viola o espírito de minimizar/evitar efeitos (
 
 Nos dois casos, `PI` e `bar` não fazem parte do estado do programa. São referências fixas, não reatribuídas. Se elas não mudam ao longo do programa, não precisamos nos preocupar em rastreá-las como estado que muda. Como tal, não prejudicam nossa legibilidade. E não podem ser fonte de bugs relacionados a variáveis mudando de formas inesperadas.
 
-**Nota:** o uso de `const` aqui não sustenta, na minha opinião, o argumento de que `PI` está absolvido como causa colateral; `var PI` levaria à mesma conclusão. O que importa é a ausência de reatribuição de `PI`, não a incapacidade de fazê-lo. Vamos discutir [`const` no Capítulo 6]ch6.md/#reatribuição.
+**Nota:** o uso de `const` aqui não sustenta, na minha opinião, o argumento de que `PI` está absolvido como causa colateral; `var PI` levaria à mesma conclusão. O que importa é a ausência de reatribuição de `PI`, não a incapacidade de fazê-lo. Vamos discutir [`const` no Capítulo 6](ch6.md/#reatribuição).
 
 #### Aleatoriedade
 
@@ -1039,7 +1039,7 @@ O sucesso dessa técnica vai depender da minúcia da *cópia* que você faz do v
 
 ### `this` Revisitado
 
-Outra variação da causa/efeito colateral por referência é com funções cientes de `this` tendo `this` como entrada implícita. Veja [Capítulo 2, "O Que É This"]ch2.md/#o-que-é-this para mais informações sobre por que a palavra-chave `this` é problemática para programadores funcionais.
+Outra variação da causa/efeito colateral por referência é com funções cientes de `this` tendo `this` como entrada implícita. Veja [Capítulo 2, "O Que É This"](ch2.md/#o-que-é-this) para mais informações sobre por que a palavra-chave `this` é problemática para programadores funcionais.
 
 Considere:
 
