@@ -27,7 +27,7 @@ function isShortEnough(str) {
 }
 ```
 
-No [Capítulo 3, usamos essas funções predicado](ch3.md/#user-content-shortlongenough) para testar uma única palavra. Depois, no Capítulo 9, aprendemos a repetir esses testes [usando operações em lista como `filter(..)`]ch9.md/#filtragem. Por exemplo:
+No [Capítulo 3, usamos essas funções predicado](ch3.md/#user-content-shortlongenough) para testar uma única palavra. Depois, no Capítulo 9, aprendemos a repetir esses testes [usando operações em lista como `filter(..)`](ch9.md/#filtragem). Por exemplo:
 
 ```js
 var words = [ "You", "have", "written", "something", "very",
@@ -67,7 +67,7 @@ function isCorrectLength(str) {
 
 Mas esse não é o jeito FP!
 
-No [Capítulo 9, falamos sobre fusão]ch9.md/#fusão — compor funções de mapeamento adjacentes. Lembre-se:
+No [Capítulo 9, falamos sobre fusão](ch9.md/#fusão) — compor funções de mapeamento adjacentes. Lembre-se:
 
 ```js
 words
@@ -109,7 +109,7 @@ Vamos lá.
 
 ### Expressando map/filter como reduce
 
-O primeiro truque que precisamos fazer é expressar nossas chamadas `filter(..)` e `map(..)` como chamadas `reduce(..)`. Lembre [como fizemos isso no Capítulo 9]ch9.md/#mapeamento-como-redução:
+O primeiro truque que precisamos fazer é expressar nossas chamadas `filter(..)` e `map(..)` como chamadas `reduce(..)`. Lembre [como fizemos isso no Capítulo 9](ch9.md/#mapeamento-como-redução):
 
 ```js
 function strUppercase(str) { return str.toUpperCase(); }

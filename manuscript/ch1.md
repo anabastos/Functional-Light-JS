@@ -246,7 +246,7 @@ Aqui estão algumas bibliotecas FP populares para JavaScript que são um ótimo 
 * [functional.js](http://functionaljs.com/)
 * [Immutable.js](https://github.com/facebook/immutable-js)
 
-[O Apêndice C examina essas bibliotecas com mais profundidade]apC.md/#coisas-para-investigar, e outras também.
+[O Apêndice C examina essas bibliotecas com mais profundidade](apC.md/#coisas-para-investigar), e outras também.
 
 ## Resumo
 

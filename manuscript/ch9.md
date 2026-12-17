@@ -17,7 +17,7 @@ Mas tem algo **ainda mais importante para captar**. Com código imperativo, cada
 
 Ao encadear e/ou compor operações em lista, os resultados intermediários são rastreados implicitamente e, em grande parte, protegidos desses perigos.
 
-**Nota:** Mais do que nos capítulos anteriores, para manter os muitos trechos de código a seguir o mais curtos possível, vamos usar bastante a forma ES6 `=>`. Mas meu [conselho sobre `=>` do Capítulo 2]ch2.md/#funções-sem-function continua valendo para código em geral.
+**Nota:** Mais do que nos capítulos anteriores, para manter os muitos trechos de código a seguir o mais curtos possível, vamos usar bastante a forma ES6 `=>`. Mas meu [conselho sobre `=>` do Capítulo 2](ch2.md/#funções-sem-function) continua valendo para código em geral.
 
 ## Processamento de listas não-FP
 
@@ -86,7 +86,7 @@ function map(mapperFn,arr) {
 
 A `mapperFn(..)` recebe naturalmente o item da lista a mapear/transformar, mas também um `idx` e o `arr`. Fazemos isso para manter consistência com o `map(..)` nativo de array. Essas informações extras podem ser muito úteis em alguns casos.
 
-Mas em outros casos você pode querer usar uma `mapperFn(..)` que receba só o item da lista, porque os argumentos extras podem mudar o comportamento dela. No [Capítulo 3, "Tudo por um"]ch3.md/#todos-por-um, apresentamos `unary(..)`, que limita uma função a aceitar um único argumento (não importa quantos sejam passados).
+Mas em outros casos você pode querer usar uma `mapperFn(..)` que receba só o item da lista, porque os argumentos extras podem mudar o comportamento dela. No [Capítulo 3, "Tudo por um"](ch3.md/#todos-por-um), apresentamos `unary(..)`, que limita uma função a aceitar um único argumento (não importa quantos sejam passados).
 
 Lembre do [exemplo do Capítulo 3](ch3.md/#user-content-mapunary) sobre limitar `parseInt(..)` a um único argumento para usá-lo com segurança como `mapperFn(..)`, que também podemos usar com o `map(..)` independente:
 
@@ -95,7 +95,7 @@ map( ["1","2","3"], unary( parseInt ) );
 // [1,2,3]
 ```
 
-**Nota:** As operações do protótipo de array do JavaScript (`map(..)`, `filter(..)` e `reduce(..)`) aceitam todas um último argumento opcional para servir de vínculo `this` da função. Como discutimos no [Capítulo 2, "O que é this?"]ch2.md/#o-que-é-this, código baseado em `this` deve em geral ser evitado sempre que possível, para ficar consistente com as boas práticas de FP. Por isso, nossas implementações de exemplo neste capítulo não dão suporte a esse recurso de vínculo de `this`.
+**Nota:** As operações do protótipo de array do JavaScript (`map(..)`, `filter(..)` e `reduce(..)`) aceitam todas um último argumento opcional para servir de vínculo `this` da função. Como discutimos no [Capítulo 2, "O que é this?"](ch2.md/#o-que-é-this), código baseado em `this` deve em geral ser evitado sempre que possível, para ficar consistente com as boas práticas de FP. Por isso, nossas implementações de exemplo neste capítulo não dão suporte a esse recurso de vínculo de `this`.
 
 Além das óbvias operações numéricas ou de string que você poderia fazer numa lista desses respectivos tipos de valor, aqui vão outros exemplos de operações de mapeamento. Podemos usar `map(..)` para transformar uma lista de funções numa lista dos valores de retorno delas:
 
@@ -306,7 +306,7 @@ isEven( 2 );        // false
 
 Eca.
 
-Lembre que no [Capítulo 3, "Sem pontos"]ch3.md/#sem-pontos, definimos um operador `not(..)` que nega uma função predicado. Considere:
+Lembre que no [Capítulo 3, "Sem pontos"](ch3.md/#sem-pontos), definimos um operador `not(..)` que nega uma função predicado. Considere:
 
 ```js
 var isEven = not( isOdd );
@@ -438,7 +438,7 @@ fn( 9 );            // 11016  (9 * 3 * 17 * 6 * 4)
 fn( 10 );           // 12240  (10 * 3 * 17 * 6 * 4)
 ```
 
-`pipeReducer(..)` infelizmente não é point-free (veja [Capítulo 3, "Sem pontos"]ch3.md/#sem-pontos), mas não podemos simplesmente passar `pipe(..)` como o próprio redutor, porque ela é variádica; os argumentos extras (`idx` e `arr`) que `reduce(..)` passa para a função redutora seriam um problema.
+`pipeReducer(..)` infelizmente não é point-free (veja [Capítulo 3, "Sem pontos"](ch3.md/#sem-pontos)), mas não podemos simplesmente passar `pipe(..)` como o próprio redutor, porque ela é variádica; os argumentos extras (`idx` e `arr`) que `reduce(..)` passa para a função redutora seriam um problema.
 
 Antes falamos de usar `unary(..)` para limitar uma `mapperFn(..)` ou `predicateFn(..)` a um único argumento. Pode ser útil ter um `binary(..)` que faça algo parecido mas limite a dois argumentos, para uma função `reducerFn(..)`:
 

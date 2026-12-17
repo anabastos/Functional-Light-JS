@@ -115,7 +115,7 @@ function fib(n) {
 
 Vamos usar `fib(..)` de várias formas ao longo deste capítulo para ilustrar ideias sobre recursão, mas uma desvantagem dessa forma específica é que há um bocado de trabalho duplicado. `fib(n-1)` e `fib(n-2)` não compartilham nada do seu trabalho entre si, mas se sobrepõem quase completamente, por todo o espaço de inteiros até `0`.
 
-Tocamos brevemente em memoização no [Capítulo 5, "Efeitos de performance"]ch5.md/#efeitos-de-desempenho. Aqui, a memoização permitiria que o `fib(..)` de qualquer número fosse calculado só uma vez, em vez de recalculado muitas vezes. Não vamos aprofundar esse tópico aqui, mas essa ressalva de performance é importante ter em mente com qualquer algoritmo, recursivo ou não.
+Tocamos brevemente em memoização no [Capítulo 5, "Efeitos de performance"](ch5.md/#efeitos-de-desempenho). Aqui, a memoização permitiria que o `fib(..)` de qualquer número fosse calculado só uma vez, em vez de recalculado muitas vezes. Não vamos aprofundar esse tópico aqui, mas essa ressalva de performance é importante ter em mente com qualquer algoritmo, recursivo ou não.
 
 ### Recursão mútua
 
@@ -624,7 +624,7 @@ function fib(n,cont = identity) {
 }
 ```
 
-Preste muita atenção no que acontece aqui. Primeiro, definimos a função de continuação `cont(..)` com valor padrão sendo nosso [`identity(..)` do Capítulo 3]ch3.md/#um-a-um; lembre que ela simplesmente retorna o que quer que seja passado a ela.
+Preste muita atenção no que acontece aqui. Primeiro, definimos a função de continuação `cont(..)` com valor padrão sendo nosso [`identity(..)` do Capítulo 3](ch3.md/#um-a-um); lembre que ela simplesmente retorna o que quer que seja passado a ela.
 
 Além disso, não uma, mas duas funções de continuação entram na mistura. A primeira recebe o argumento `n2`, que no fim recebe o cálculo do valor de `fib(n-2)`. A continuação interna seguinte recebe o argumento `n1`, que no fim é o valor de `fib(n-1)`. Quando os dois valores, `n2` e `n1`, são conhecidos, eles podem ser somados (`n2 + n1`), e esse valor é passado para o próximo passo de continuação `cont(..)`.
 

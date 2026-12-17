@@ -36,7 +36,7 @@ E o que isso tem a ver com programação funcional? Puxe uma cadeira e fique mat
 
 ## Falando a mesma língua
 
-Primeiro, vamos garantir que todos estejamos falando a mesma língua quando nos referimos a closures e objetos. Obviamente estamos no contexto de como o JavaScript lida com esses dois mecanismos, e falando especificamente de closure de função simples (veja [Capítulo 2, "Mantendo o escopo"]ch2.md/#mantendo-o-escopo) e de objetos simples (coleções de pares chave-valor).
+Primeiro, vamos garantir que todos estejamos falando a mesma língua quando nos referimos a closures e objetos. Obviamente estamos no contexto de como o JavaScript lida com esses dois mecanismos, e falando especificamente de closure de função simples (veja [Capítulo 2, "Mantendo o escopo"](ch2.md/#mantendo-o-escopo)) e de objetos simples (coleções de pares chave-valor).
 
 Para fins de registro, aqui vai uma ilustração de uma closure de função simples:
 
@@ -375,7 +375,7 @@ Aqui vão algumas seleções de um trecho daquele post:
 >
 > Em outras palavras, duas coisas A e B seriam isomorfas se você pudesse mapear (converter) de A para B e depois voltar para A com o mapeamento inverso.
 
-Lembre-se de que no [Capítulo 2, "Revisão rápida de matemática"]ch2.md/#uma-rápida-revisão-de-matemática, discutimos a definição matemática de função como um mapeamento entre entradas e saídas. Apontamos que isso tecnicamente se chama morfismo. Um isomorfismo é um caso especial de morfismo bijetivo (ou seja, de duas vias), que exige não só que o mapeamento possa ir em qualquer das duas direções, mas também que o comportamento seja idêntico em qualquer das formas.
+Lembre-se de que no [Capítulo 2, "Revisão rápida de matemática"](ch2.md/#uma-rápida-revisão-de-matemática), discutimos a definição matemática de função como um mapeamento entre entradas e saídas. Apontamos que isso tecnicamente se chama morfismo. Um isomorfismo é um caso especial de morfismo bijetivo (ou seja, de duas vias), que exige não só que o mapeamento possa ir em qualquer das duas direções, mas também que o comportamento seja idêntico em qualquer das formas.
 
 Mas em vez de pensar em números, vamos relacionar isomorfismo com código. Citando de novo meu post de blog:
 
@@ -585,7 +585,7 @@ Esse tipo de garantia contribui fortemente para nossa confiança na pureza de um
 
 Por outro lado, `xPublic.x` é uma propriedade pública, e qualquer parte do programa que obtenha uma referência a `xPublic` tem a capacidade, por padrão, de reatribuir `xPublic.x` para algum outro valor. São muitas linhas de código a considerar!
 
-É por isso que no [Capítulo 6, olhamos `Object.freeze(..)`]ch6.md/#está-congelando-aqui como um meio rápido e sujo de tornar todas as propriedades de um objeto somente leitura (`writable: false`), para que não possam ser reatribuídas de forma imprevisível.
+É por isso que no [Capítulo 6, olhamos `Object.freeze(..)`](ch6.md/#está-congelando-aqui) como um meio rápido e sujo de tornar todas as propriedades de um objeto somente leitura (`writable: false`), para que não possam ser reatribuídas de forma imprevisível.
 
 Infelizmente, `Object.freeze(..)` é tanto tudo-ou-nada quanto irreversível.
 

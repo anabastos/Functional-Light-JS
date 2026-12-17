@@ -9,7 +9,7 @@ Sempre que possível, recomendo que você *não* reinvente a roda. Se encontrar 
 
 ## Coisas para investigar
 
-Vamos ampliar a [lista de bibliotecas de FP que você deveria conhecer, do Capítulo 1]ch1.md/#bibliotecas. Não vamos cobrir todas (há muita sobreposição), mas aqui estão as que provavelmente deveriam estar no seu radar:
+Vamos ampliar a [lista de bibliotecas de FP que você deveria conhecer, do Capítulo 1](ch1.md/#bibliotecas). Não vamos cobrir todas (há muita sobreposição), mas aqui estão as que provavelmente deveriam estar no seu radar:
 
 * [Ramda](http://ramdajs.com): utilitários gerais de FP
 * [Sanctuary](https://github.com/sanctuary-js/sanctuary): companheira da Ramda para tipos de FP
@@ -80,7 +80,7 @@ A Ramda é uma biblioteca muito popular e poderosa. É um ótimo ponto de partid
 
 O Lodash é uma das bibliotecas mais populares de todo o ecossistema JS. Eles publicam uma versão "amigável a FP" da API como ["lodash/fp"](https://github.com/lodash/lodash/wiki/FP-Guide).
 
-No [Capítulo 9, vimos como compor operações em lista independentes]ch9.md/#compondo-utilitários-independentes (`map(..)`, `filter(..)` e `reduce(..)`). Veja como poderíamos fazer isso com o "lodash/fp":
+No [Capítulo 9, vimos como compor operações em lista independentes](ch9.md/#compondo-utilitários-independentes) (`map(..)`, `filter(..)` e `reduce(..)`). Veja como poderíamos fazer isso com o "lodash/fp":
 
 ```js
 var sum = (x,y) => x + y;
@@ -141,7 +141,7 @@ Mas eu gosto muito do design de funções independentes em vez de métodos nos v
 
 ## Bônus: FPO
 
-No [Capítulo 2, apresentamos um padrão]ch2.md/#argumentos-nomeados para lidar com argumentos chamado "argumentos nomeados", que em JS significa usar um objeto no ponto de chamada para mapear propriedades para parâmetros desestruturados da função:
+No [Capítulo 2, apresentamos um padrão](ch2.md/#argumentos-nomeados) para lidar com argumentos chamado "argumentos nomeados", que em JS significa usar um objeto no ponto de chamada para mapear propriedades para parâmetros desestruturados da função:
 
 ```js
 function foo( {x,y} = {} ) {
@@ -153,7 +153,7 @@ foo( {
 } );                    // undefined 3
 ```
 
-Depois, no [Capítulo 3, falamos sobre estender]ch3.md/#a-ordem-importa nossas ideias de currying e aplicação parcial para funcionar com argumentos nomeados, assim:
+Depois, no [Capítulo 3, falamos sobre estender](ch3.md/#a-ordem-importa) nossas ideias de currying e aplicação parcial para funcionar com argumentos nomeados, assim:
 
 ```js
 function foo({ x, y, z } = {}) {
@@ -218,7 +218,7 @@ Se a forma de argumentos nomeados da FPO para FP te agradar, talvez dê uma olha
 
 As iterações de FP (`map(..)`, `filter(..)` etc.) são quase sempre modeladas como operações síncronas, o que significa que percorremos ansiosamente todos os passos da iteração imediatamente. Aliás, outros padrões de FP como composição e até transdução também são iterações, e também são modelados exatamente assim.
 
-Mas o que acontece se um ou mais passos de uma iteração precisarem ser concluídos de forma assíncrona? Você pode pular para a conclusão de que Observables (veja o [Capítulo 10]ch10.md/#observables) é a resposta natural, mas não é o que precisamos.
+Mas o que acontece se um ou mais passos de uma iteração precisarem ser concluídos de forma assíncrona? Você pode pular para a conclusão de que Observables (veja o [Capítulo 10](ch10.md/#observables)) é a resposta natural, mas não é o que precisamos.
 
 Deixe-me ilustrar rapidamente.
 
@@ -249,7 +249,7 @@ Infelizmente, esse "truque" só funciona se você for executar todos os passos a
 
 E algumas operações naturalmente exigem assincronia serial, como por exemplo um `reduce(..)` assíncrono, que claramente precisa funcionar da esquerda para a direita, um de cada vez; esses passos não podem ser executados concorrentemente e ainda fazer a operação ter algum sentido.
 
-Como eu disse, Observables (veja o [Capítulo 10]ch10.md/#observables) não é a resposta para esse tipo de tarefa. O motivo é que a coordenação de assincronia de um Observable acontece entre operações separadas, não entre passos/iterações em um único nível de operação.
+Como eu disse, Observables (veja o [Capítulo 10](ch10.md/#observables)) não é a resposta para esse tipo de tarefa. O motivo é que a coordenação de assincronia de um Observable acontece entre operações separadas, não entre passos/iterações em um único nível de operação.
 
 Outra forma de visualizar essa distinção é que Observables suportam "assincronia vertical", enquanto o que estou falando seria "assincronia horizontal".
 
